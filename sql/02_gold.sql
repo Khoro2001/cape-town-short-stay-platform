@@ -2,13 +2,15 @@
 
 create schema if not exists gold;
 
--- A listing counts as "active" when it has a price and at least one review in the last 12 months.
+-- A listing counts as "active" when it has a price and a guest review in the 6 months before the
+-- release. Listings with no recent guests are often paused or already removed from Airbnb.
 create or replace view gold.active_listings as
 select *,
        case when bedrooms is null or bedrooms <= 1 then '0-1'
             when bedrooms >= 5 then '5+' else bedrooms::varchar end as bed_band
 from silver.listings
-where price_zar between 150 and 100000 and reviews_ltm > 0;
+where price_zar between 150 and 100000 and reviews_ltm > 0
+  and last_review >= snapshot_date - interval 6 month;
 
 -- Forward 30 and 90 night position per listing (unavailable = booked or blocked by the host).
 create or replace table gold.listing_forward as
@@ -173,7 +175,7 @@ select a.listing_id, a.listing_url, a.listing_name, a.suburb, a.room_type, a.bed
        round(a.price_zar / nullif(p.comp_p50, 0), 2) as price_index,
        a.rating, a.reviews_ltm, a.est_nights_booked, a.est_revenue_zar,
        f.unavailable_90, k.forward_unavailable_90 as suburb_unavailable_90,
-       a.lat, a.lon,
+       a.lat, a.lon, a.last_review,
        round(greatest(p.comp_p50 - a.price_zar, 0) * coalesce(a.est_nights_booked, 0)) as revenue_gap_zar,
        concat_ws(', ',
          case when a.price_zar < p.comp_p25 then 'priced below comps' end,
@@ -185,6 +187,9 @@ join gold.listing_pricing p using (listing_id)
 left join gold.listing_forward f using (listing_id)
 join gold.suburb_kpis k on k.suburb = a.suburb
 where a.host_listing_count = 1
+  -- live leads only: a guest review in the 90 days before the release and a calendar that is not fully blocked
+  and a.last_review >= a.snapshot_date - interval 90 day
+  and coalesce(f.unavailable_365, 0) < 0.95
   and (a.price_zar < p.comp_p25 or a.rating < 4.6)
   -- far below comps usually means a different product, not a mispriced one
   and a.price_zar >= 0.5 * p.comp_p50

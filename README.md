@@ -26,7 +26,7 @@ The demo company is **Table Bay Stays**. Its 30 properties and their owners are 
 | Suburb map | 258 suburbs on a map, coloured by price, forward bookings, nights booked or multi-listing hosts, with live layers of hotels, guest houses, beaches and attractions from OpenStreetMap. Each suburb has a scorecard with comp prices by bedroom count, the competing hotels and attractions within 2 km, the distance to the nearest beach and its top guest complaints |
 | Pricing tool | Takes a suburb, type, size and rate. Shows where the rate sits against comparable active listings (25th, median, 75th percentile), the revenue at typical occupancy, and the real listings behind the comparison |
 | Portfolio | Checks each managed property against its comps. Flags it as underpriced, overpriced or in range, and works out the revenue left on the table. Rates can be edited |
-| Owner leads | A Kanban pipeline (New → Contacted → Proposal sent → Signed / Lost) of the top 400 real listings run by single-listing hosts that are priced below their comps or rated under 4.6, in suburbs that are filling up fast. Each card shows the revenue gap a year. Cards have notes and can become tasks |
+| Owner leads | A Kanban pipeline (New → Contacted → Proposal sent → Signed / Lost) of the top 400 real listings run by single-listing hosts that are priced below their comps or rated under 4.6, in suburbs that are filling up fast. Only listings with a guest review in the 90 days before the release and an open calendar count, so dormant listings that hosts have since removed are left out. Each card shows the revenue gap a year. Cards have notes and can become tasks |
 | Tasks | Follow-ups linked to properties and leads, with due dates and overdue flags |
 | Guest insights | Topics guests mention, and how often each is a complaint, from 338,000 reviews in the last 24 months, citywide or per suburb |
 | Owner report | A printable report for each owner: rates against the market, recommendations and local guest themes |
@@ -59,6 +59,7 @@ OpenStreetMap Overpass API ──► hotels, guest houses, beaches, attractions 
 The warehouse is cached between runs, so a release is only processed once.
 
 **Gold.** `sql/02_gold.sql` builds the business tables:
+- **Active listings.** A listing only counts as active with a guest review in the six months before the release, so paused or removed listings don't distort prices.
 - **Comparable sets.** For every suburb, room type and bedroom band, the narrowest set with at least 8 active listings is used: the suburb itself, then suburbs within 3 km, then the whole city.
 - **Pricing.** Each listing and each managed property is priced against its comparable set.
 - **Suburb scorecards.**

@@ -199,7 +199,7 @@
     <div class="grid g23">
       <div class="card">
         <h2>Price a property</h2>
-        <p class="sub">Compares a nightly rate with active listings of the same type and size nearby (listed in the last year with a review in the last 12 months).</p>
+        <p class="sub">Compares a nightly rate with active listings of the same type and size nearby: listings with a guest review in the six months before the latest release.</p>
         <div class="form">
           <label>Suburb <select id="pSuburb"></select></label>
           <label>Type <select id="pType"><option>Entire home/apt</option><option>Private room</option></select></label>
@@ -230,7 +230,7 @@
   <section id="s-leads">
     <div class="card noprint">
       <h2>Owner-acquisition pipeline</h2>
-      <p class="sub">Leads are real active Cape Town listings run by single-listing hosts, priced below their comps or rated under 4.6, in suburbs where the next 90 days are filling faster than the city median. The revenue gap is what the listing would add a year at the comp median price with its current bookings. Drag cards between stages; notes and stages are saved in this browser. Host names are never shown.</p>
+      <p class="sub">Leads are real Cape Town listings run by single-listing hosts, priced below their comps or rated under 4.6, in suburbs where the next 90 days are filling faster than the city median. Only listings with a guest review in the 90 days before the latest release, and a calendar that is still open, are shown. The data is a snapshot, so a host can still have taken a listing off Airbnb since then: open it before calling. The revenue gap is what the listing would add a year at the comp median price with its current bookings. Drag cards between stages; notes and stages are saved in this browser. Host names are never shown.</p>
       <div class="form">
         <label>Suburb <select id="lSuburb"><option value="">All</option></select></label>
         <label>Search <input id="lSearch" placeholder="listing name or id"></label>
@@ -570,7 +570,7 @@ function renderLeads() {
       <b>${esc(o.listing_name)}</b>
       <div class="meta">${esc(o.suburb)} · ${o.bedrooms ?? "–"} bed · rated ${o.rating ?? "–"}<br>
       ${money(o.price_zar)} vs ${money(o.comp_p50)} comp median<br>
-      <span class="gap">+${money(o.revenue_gap_zar)} a year</span> · ${esc(o.reasons)}
+      <span class="gap">+${money(o.revenue_gap_zar)} a year</span> · ${esc(o.reasons)}<br>Last guest review ${fmtDate(o.last_review)}
       ${(st[o.listing_id] || {}).notes?.length ? `<br>📝 ${st[o.listing_id].notes.length} note(s)` : ""}</div></div>`).join("") + "</div>").join("");
   k.querySelectorAll(".lead").forEach(el => {
     el.ondragstart = e => e.dataTransfer.setData("text/plain", el.dataset.id);
@@ -596,6 +596,7 @@ function openLead(id) {
       <tr><td>Price now</td><td class="r">${money(o.price_zar)}</td></tr>
       <tr><td>Comparable median</td><td class="r">${money(o.comp_p50)} (index ${o.price_index})</td></tr>
       <tr><td>Rating · reviews last 12 months</td><td class="r">${o.rating ?? "–"} · ${o.reviews_ltm}</td></tr>
+      <tr><td>Last guest review</td><td class="r">${fmtDate(o.last_review)}</td></tr>
       <tr><td>Nights booked last year (estimate)</td><td class="r">${num(o.est_nights_booked)}</td></tr>
       <tr><td>Revenue last year (estimate)</td><td class="r">${money(o.est_revenue_zar)}</td></tr>
       <tr><td>Next 90 days booked: listing · suburb</td><td class="r">${pct(o.unavailable_90)} · ${pct(o.suburb_unavailable_90)}</td></tr>
@@ -682,7 +683,7 @@ function renderReport() {
     <h3>Guest themes in these suburbs</h3>
     ${[...new Set(rows.map(r => r.suburb))].map(s => { const t = D.review_themes.filter(x => x.suburb === s && x.mentions >= 10).sort((a, b) => b.complaints / b.mentions - a.complaints / a.mentions)[0];
       return t ? `<p>${esc(s)}: the most common complaint is <b>${t.theme.toLowerCase()}</b> (${pct(t.complaints / t.mentions)} of mentions).</p>` : ""; }).join("")}
-    <p class="sub">Comparable listings are active Cape Town listings of the same type and size on Inside Airbnb (CC BY 4.0). Revenue uses the median nights booked for those listings; it is an estimate, not a forecast.</p>`;
+    <p class="sub">Comparable listings are Cape Town listings of the same type and size on Inside Airbnb (CC BY 4.0) with a guest review in the six months before the release. Revenue uses the median nights booked for those listings; it is an estimate, not a forecast.</p>`;
 }
 
 /* ---------- data ---------- */
