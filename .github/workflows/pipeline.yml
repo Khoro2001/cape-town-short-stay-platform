@@ -1,0 +1,50 @@
+name: Transform and publish
+on:
+  workflow_run:
+    workflows: ["Ingest Cape Town releases"]
+    types: [completed]
+  schedule:
+    - cron: "17 15 * * 1-5"    # weekdays after the ECB publishes reference rates
+  workflow_dispatch: {}
+permissions:
+  contents: write
+concurrency:
+  group: publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install duckdb==2.0.1 pytest==8.3.3
+      - name: Check out the bronze archive
+        run: git fetch --depth=1 origin bronze && git worktree add bronze origin/bronze
+      - name: Restore the warehouse
+        uses: actions/cache/restore@v4
+        with:
+          path: warehouse/ct.duckdb
+          key: warehouse-${{ hashFiles('bronze/snapshots/*/manifest.json') }}
+          restore-keys: warehouse-
+      - name: Tests
+        run: python -m pytest -q tests
+      - name: Live exchange rates
+        run: python pipeline/fx.py docs/data/fx.json
+      - name: Load new releases, build silver and gold, check quality
+        run: python pipeline/transform.py bronze warehouse/ct.duckdb docs/data powerbi/data
+      - name: Save the warehouse
+        uses: actions/cache/save@v4
+        with:
+          path: warehouse/ct.duckdb
+          key: warehouse-${{ hashFiles('bronze/snapshots/*/manifest.json') }}-${{ github.run_id }}
+      - name: Publish
+        run: |
+          git config user.name "Khoro2001"
+          git config user.email "Khoro2001@users.noreply.github.com"
+          git add docs/data powerbi/data
+          git diff --cached --quiet && exit 0
+          git commit -m "Publish market data for release $(python -c 'import json;print(json.load(open("docs/data/meta.json"))["release"])')"
+          git pull --rebase -q origin main && git push origin HEAD:main
