@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "lineReviews",
+  "position": {
+    "x": 20,
+    "y": 96,
+    "z": 7000,
+    "width": 620,
+    "height": 290,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "monthly_reviews"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "monthly_reviews.month",
+              "nativeQueryRef": "month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "monthly_reviews"
+                    }
+                  },
+                  "Property": "Reviews"
+                }
+              },
+              "queryRef": "monthly_reviews.Reviews",
+              "nativeQueryRef": "Reviews"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Guest stays by month (reviews)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

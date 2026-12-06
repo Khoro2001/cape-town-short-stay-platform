@@ -1,0 +1,20 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["listings", "suburbs", "portfolio", "opportunities", "monthly_reviews", "forward_by_month", "review_themes", "host_segments", "quality"]
+
+ref table listings
+ref table suburbs
+ref table portfolio
+ref table opportunities
+ref table monthly_reviews
+ref table forward_by_month
+ref table review_themes
+ref table host_segments
+ref table quality
+

@@ -1,0 +1,181 @@
+table portfolio
+	lineageTag: 30c93ea3-8b53-59c4-84e4-34680f35c029
+
+	measure Properties = COUNTROWS ( portfolio )
+		formatString: #,0
+		lineageTag: 34a91af2-3ea4-5089-9653-abff7064ee67
+
+	measure Underpriced = CALCULATE ( COUNTROWS ( portfolio ), FILTER ( portfolio, portfolio[nightly_rate] < portfolio[comp_p25] ) )
+		formatString: #,0
+		lineageTag: fc5739a8-25db-5f1f-9ccb-4cf2a4af5a5e
+
+	measure Overpriced = CALCULATE ( COUNTROWS ( portfolio ), FILTER ( portfolio, portfolio[nightly_rate] > portfolio[comp_p75] ) )
+		formatString: #,0
+		lineageTag: 307f5619-7ce1-598e-9a9b-c2979f98501f
+
+	measure 'Projected Revenue' = SUMX ( portfolio, portfolio[nightly_rate] * portfolio[comp_nights] )
+		formatString: R #,0
+		lineageTag: d36f3b05-3738-5db4-95c4-219ce40e67d1
+
+	measure 'Revenue Upside' = SUMX ( portfolio, MAX ( portfolio[comp_p25] - portfolio[nightly_rate], 0 ) * portfolio[comp_nights] )
+		formatString: R #,0
+		lineageTag: 286498bd-e3cd-599a-8493-1fa6d92fed5d
+
+	measure 'Management Fees' = SUMX ( portfolio, portfolio[nightly_rate] * portfolio[comp_nights] * portfolio[fee_pct] / 100 )
+		formatString: R #,0
+		lineageTag: 889014d7-a837-5baa-a193-8d51a2419b4b
+
+	column id
+		dataType: string
+		lineageTag: e6bb0cde-e4fb-5ccf-bbd4-6fa7d376de48
+		summarizeBy: none
+		sourceColumn: id
+
+		annotation SummarizationSetBy = User
+
+	column name
+		dataType: string
+		lineageTag: aa8c0015-6f3a-599d-8cc3-0c8bdfcd7a08
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = User
+
+	column suburb
+		dataType: string
+		lineageTag: a02ab220-a1e0-541f-aeb4-a9eb36dfc143
+		summarizeBy: none
+		sourceColumn: suburb
+
+		annotation SummarizationSetBy = User
+
+	column room_type
+		dataType: string
+		lineageTag: 8ed9a102-5669-5893-9caa-81fa2fff709b
+		summarizeBy: none
+		sourceColumn: room_type
+
+		annotation SummarizationSetBy = User
+
+	column bedrooms
+		dataType: int64
+		lineageTag: f89ee54a-e5d6-58dc-87d3-8c32eb30e208
+		summarizeBy: none
+		sourceColumn: bedrooms
+
+		annotation SummarizationSetBy = User
+
+	column nightly_rate
+		dataType: double
+		formatString: #,0
+		lineageTag: 4315fe8d-5f48-56ae-b43a-514f6520e544
+		summarizeBy: none
+		sourceColumn: nightly_rate
+
+		annotation SummarizationSetBy = User
+
+	column owner
+		dataType: string
+		lineageTag: 25e970e4-9850-5e36-8036-492e55276fd3
+		summarizeBy: none
+		sourceColumn: owner
+
+		annotation SummarizationSetBy = User
+
+	column fee_pct
+		dataType: double
+		lineageTag: d3b5438f-bcaa-5fec-9419-90475327f1aa
+		summarizeBy: none
+		sourceColumn: fee_pct
+
+		annotation SummarizationSetBy = User
+
+	column since
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		lineageTag: 2c9dbc90-6eee-5bc1-b701-a5a3ce25ad08
+		summarizeBy: none
+		sourceColumn: since
+
+		annotation SummarizationSetBy = User
+
+	column bed_band
+		dataType: string
+		lineageTag: 05c5da43-aca0-507c-853a-cc212b7e214b
+		summarizeBy: none
+		sourceColumn: bed_band
+
+		annotation SummarizationSetBy = User
+
+	column comps
+		dataType: int64
+		lineageTag: 9182b12f-3711-59ee-89cd-96ddc5e928ee
+		summarizeBy: none
+		sourceColumn: comps
+
+		annotation SummarizationSetBy = User
+
+	column comp_level
+		dataType: string
+		lineageTag: 3904240f-a961-5eaa-b29d-8c71e5dd87bc
+		summarizeBy: none
+		sourceColumn: comp_level
+
+		annotation SummarizationSetBy = User
+
+	column comp_p25
+		dataType: double
+		formatString: #,0
+		lineageTag: 47c250ac-792c-506c-9766-591381f3252d
+		summarizeBy: none
+		sourceColumn: comp_p25
+
+		annotation SummarizationSetBy = User
+
+	column comp_p50
+		dataType: double
+		formatString: #,0
+		lineageTag: acf737c3-1986-562f-8a11-fca683b9306b
+		summarizeBy: none
+		sourceColumn: comp_p50
+
+		annotation SummarizationSetBy = User
+
+	column comp_p75
+		dataType: double
+		formatString: #,0
+		lineageTag: c952207f-99e3-566d-8870-efa9297ee7b9
+		summarizeBy: none
+		sourceColumn: comp_p75
+
+		annotation SummarizationSetBy = User
+
+	column comp_nights
+		dataType: double
+		lineageTag: 17ed775c-33d0-5c1b-b546-4fa71e56c5ef
+		summarizeBy: none
+		sourceColumn: comp_nights
+
+		annotation SummarizationSetBy = User
+
+	column forward_unavailable_90
+		dataType: double
+		formatString: 0%
+		lineageTag: a0bbb76e-5ef5-5feb-9cc4-8fe20c56ecd8
+		summarizeBy: none
+		sourceColumn: forward_unavailable_90
+
+		annotation SummarizationSetBy = User
+
+	partition portfolio = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/cape-town-short-stay-platform/main/powerbi/data/portfolio.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"id", "name", "suburb", "room_type", "bedrooms", "nightly_rate", "owner", "fee_pct", "since", "bed_band", "comps", "comp_level", "comp_p25", "comp_p50", "comp_p75", "comp_nights", "forward_unavailable_90"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"id", type text}, {"name", type text}, {"suburb", type text}, {"room_type", type text}, {"bedrooms", Int64.Type}, {"nightly_rate", type number}, {"owner", type text}, {"fee_pct", type number}, {"since", type date}, {"bed_band", type text}, {"comps", Int64.Type}, {"comp_level", type text}, {"comp_p25", type number}, {"comp_p50", type number}, {"comp_p75", type number}, {"comp_nights", type number}, {"forward_unavailable_90", type number}}, "en-US")
+				in
+				    Typed
+

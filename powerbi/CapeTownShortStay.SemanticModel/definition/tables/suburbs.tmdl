@@ -1,0 +1,133 @@
+table suburbs
+	lineageTag: 999845b7-c0f4-5bfd-9e72-2259107ddb96
+
+	column suburb
+		dataType: string
+		lineageTag: b273cd21-7356-5dad-94e4-2cbd6efe725d
+		summarizeBy: none
+		sourceColumn: suburb
+
+		annotation SummarizationSetBy = User
+
+	column listings
+		dataType: int64
+		lineageTag: 7400e539-7b89-5109-bbb4-775fe9e03cfd
+		summarizeBy: none
+		sourceColumn: listings
+
+		annotation SummarizationSetBy = User
+
+	column active_listings
+		dataType: int64
+		lineageTag: 62ee6834-8f49-57f3-8d94-4d22b8872cb8
+		summarizeBy: none
+		sourceColumn: active_listings
+
+		annotation SummarizationSetBy = User
+
+	column entire_home_share
+		dataType: double
+		formatString: 0%
+		lineageTag: bc59c56d-6a48-5ee2-86ac-56a4c5ee3be7
+		summarizeBy: none
+		sourceColumn: entire_home_share
+
+		annotation SummarizationSetBy = User
+
+	column median_price
+		dataType: double
+		formatString: #,0
+		lineageTag: 495de1bd-2406-5622-b8cc-26e307943725
+		summarizeBy: none
+		sourceColumn: median_price
+
+		annotation SummarizationSetBy = User
+
+	column median_nights_booked
+		dataType: double
+		lineageTag: 024486c8-a50e-50f3-ac1a-ea8a0c13d3bb
+		summarizeBy: none
+		sourceColumn: median_nights_booked
+
+		annotation SummarizationSetBy = User
+
+	column est_revenue_zar
+		dataType: double
+		formatString: #,0
+		lineageTag: 8a3de23c-3755-5da0-b604-308651cba0a1
+		summarizeBy: none
+		sourceColumn: est_revenue_zar
+
+		annotation SummarizationSetBy = User
+
+	column avg_rating
+		dataType: double
+		lineageTag: b56d5218-b54a-5501-9b3f-ca64216f3804
+		summarizeBy: none
+		sourceColumn: avg_rating
+
+		annotation SummarizationSetBy = User
+
+	column licensed_share
+		dataType: double
+		formatString: 0%
+		lineageTag: 48ecec7d-780e-5c2e-a79f-29883ad86acb
+		summarizeBy: none
+		sourceColumn: licensed_share
+
+		annotation SummarizationSetBy = User
+
+	column multi_listing_host_share
+		dataType: double
+		formatString: 0%
+		lineageTag: a59b4f91-d477-542b-8ebe-32e2b9ed666d
+		summarizeBy: none
+		sourceColumn: multi_listing_host_share
+
+		annotation SummarizationSetBy = User
+
+	column forward_unavailable_90
+		dataType: double
+		formatString: 0%
+		lineageTag: 81bc3785-219c-590a-b81e-b04a175328a2
+		summarizeBy: none
+		sourceColumn: forward_unavailable_90
+
+		annotation SummarizationSetBy = User
+
+	column reviews_12m
+		dataType: int64
+		lineageTag: f90c6657-83e5-59d6-bd83-dec2f165f355
+		summarizeBy: none
+		sourceColumn: reviews_12m
+
+		annotation SummarizationSetBy = User
+
+	column lat
+		dataType: double
+		lineageTag: 7de6c471-9cfd-5303-9b36-b53896bacaef
+		summarizeBy: none
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = User
+
+	column lon
+		dataType: double
+		lineageTag: b5a775e1-4eeb-56dc-a2da-a12902679ac1
+		summarizeBy: none
+		sourceColumn: lon
+
+		annotation SummarizationSetBy = User
+
+	partition suburbs = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/cape-town-short-stay-platform/main/powerbi/data/suburbs.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"suburb", "listings", "active_listings", "entire_home_share", "median_price", "median_nights_booked", "est_revenue_zar", "avg_rating", "licensed_share", "multi_listing_host_share", "forward_unavailable_90", "reviews_12m", "lat", "lon"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"suburb", type text}, {"listings", Int64.Type}, {"active_listings", Int64.Type}, {"entire_home_share", type number}, {"median_price", type number}, {"median_nights_booked", type number}, {"est_revenue_zar", type number}, {"avg_rating", type number}, {"licensed_share", type number}, {"multi_listing_host_share", type number}, {"forward_unavailable_90", type number}, {"reviews_12m", Int64.Type}, {"lat", type number}, {"lon", type number}}, "en-US")
+				in
+				    Typed
+

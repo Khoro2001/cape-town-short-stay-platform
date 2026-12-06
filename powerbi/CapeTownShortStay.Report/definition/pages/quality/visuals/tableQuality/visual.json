@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tableQuality",
+  "position": {
+    "x": 20,
+    "y": 96,
+    "z": 1000,
+    "width": 1240,
+    "height": 604,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "quality"
+                    }
+                  },
+                  "Property": "rule"
+                }
+              },
+              "queryRef": "quality.rule",
+              "nativeQueryRef": "rule"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "quality"
+                    }
+                  },
+                  "Property": "severity"
+                }
+              },
+              "queryRef": "quality.severity",
+              "nativeQueryRef": "severity"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "quality"
+                    }
+                  },
+                  "Property": "failures"
+                }
+              },
+              "queryRef": "quality.failures",
+              "nativeQueryRef": "failures"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Quality checks from the latest pipeline run'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

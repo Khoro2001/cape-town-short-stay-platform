@@ -1,0 +1,44 @@
+table monthly_reviews
+	lineageTag: dccef7a5-5a05-54e5-b8f1-4200f286393f
+
+	measure Reviews = SUM ( monthly_reviews[reviews] )
+		formatString: #,0
+		lineageTag: 6c7c2d6c-90fe-5b7f-8d72-1a15f76cbc5c
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: fa69e41d-5be1-5604-bd20-7bfb915e8bee
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = User
+
+	column reviews
+		dataType: int64
+		lineageTag: ef0944c2-7787-50d0-8306-aa97af6c3b1b
+		summarizeBy: none
+		sourceColumn: reviews
+
+		annotation SummarizationSetBy = User
+
+	column listings_reviewed
+		dataType: int64
+		lineageTag: 34a189eb-1788-531a-b146-71ddf1b3aba2
+		summarizeBy: none
+		sourceColumn: listings_reviewed
+
+		annotation SummarizationSetBy = User
+
+	partition monthly_reviews = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/cape-town-short-stay-platform/main/powerbi/data/monthly_reviews.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"month", "reviews", "listings_reviewed"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"month", type date}, {"reviews", Int64.Type}, {"listings_reviewed", Int64.Type}}, "en-US")
+				in
+				    Typed
+

@@ -1,0 +1,12 @@
+relationship b3df1b72-0b35-5a04-9556-32b3ed572c5a
+	fromColumn: listings.suburb
+	toColumn: suburbs.suburb
+
+relationship c37d324e-9c7b-540f-87c4-64f887a55483
+	fromColumn: portfolio.suburb
+	toColumn: suburbs.suburb
+
+relationship 42086af0-11f1-5bdb-9848-f58b9de603ba
+	fromColumn: opportunities.suburb
+	toColumn: suburbs.suburb
+

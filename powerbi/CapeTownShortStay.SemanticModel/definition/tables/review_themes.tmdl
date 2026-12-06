@@ -1,0 +1,63 @@
+table review_themes
+	lineageTag: f42f8e0c-6ffa-5508-a744-5c59e1241689
+
+	measure 'Mention Rate' = DIVIDE ( SUM ( review_themes[mentions] ), SUM ( review_themes[reviews] ) )
+		formatString: 0.0%
+		lineageTag: befd44a4-716f-59a1-bda3-ee6a5632c117
+
+	measure 'Complaint Rate' = DIVIDE ( SUM ( review_themes[complaints] ), SUM ( review_themes[mentions] ) )
+		formatString: 0.0%
+		lineageTag: 5bc40ca8-7338-5f34-90a3-638c57c54f77
+
+	column theme
+		dataType: string
+		lineageTag: e008f977-c482-5401-9ac3-4ed5d9454fb3
+		summarizeBy: none
+		sourceColumn: theme
+
+		annotation SummarizationSetBy = User
+
+	column suburb
+		dataType: string
+		lineageTag: b25a11da-e1b3-53f8-9f58-865ebdb6690e
+		summarizeBy: none
+		sourceColumn: suburb
+
+		annotation SummarizationSetBy = User
+
+	column mentions
+		dataType: int64
+		lineageTag: cf88aa3c-b89e-59c7-b46a-531e7011f963
+		summarizeBy: none
+		sourceColumn: mentions
+
+		annotation SummarizationSetBy = User
+
+	column complaints
+		dataType: int64
+		lineageTag: e8a53f8b-a030-59df-8a51-03b05ec69cdd
+		summarizeBy: none
+		sourceColumn: complaints
+
+		annotation SummarizationSetBy = User
+
+	column reviews
+		dataType: int64
+		lineageTag: d84663e5-6f5b-57ee-9a4a-32bb6ee69b84
+		summarizeBy: none
+		sourceColumn: reviews
+
+		annotation SummarizationSetBy = User
+
+	partition review_themes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/cape-town-short-stay-platform/main/powerbi/data/review_themes.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"theme", "suburb", "mentions", "complaints", "reviews"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"theme", type text}, {"suburb", type text}, {"mentions", Int64.Type}, {"complaints", Int64.Type}, {"reviews", Int64.Type}}, "en-US")
+				in
+				    Typed
+

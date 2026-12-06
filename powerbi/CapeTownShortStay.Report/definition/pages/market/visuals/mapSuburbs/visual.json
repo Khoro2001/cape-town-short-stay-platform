@@ -1,0 +1,114 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "mapSuburbs",
+  "position": {
+    "x": 20,
+    "y": 402,
+    "z": 9000,
+    "width": 620,
+    "height": 298,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "map",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "suburbs"
+                    }
+                  },
+                  "Property": "suburb"
+                }
+              },
+              "queryRef": "suburbs.suburb",
+              "nativeQueryRef": "suburb"
+            }
+          ]
+        },
+        "X": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "suburbs"
+                    }
+                  },
+                  "Property": "lon"
+                }
+              },
+              "queryRef": "suburbs.lon",
+              "nativeQueryRef": "lon"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "suburbs"
+                    }
+                  },
+                  "Property": "lat"
+                }
+              },
+              "queryRef": "suburbs.lat",
+              "nativeQueryRef": "lat"
+            }
+          ]
+        },
+        "Size": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "suburbs"
+                    }
+                  },
+                  "Property": "listings"
+                }
+              },
+              "queryRef": "suburbs.listings",
+              "nativeQueryRef": "listings"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Listings by suburb'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

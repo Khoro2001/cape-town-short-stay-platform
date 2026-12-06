@@ -1,0 +1,60 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "cardFees",
+  "position": {
+    "x": 1116,
+    "y": 16,
+    "z": 6000,
+    "width": 144,
+    "height": 64,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "card",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "portfolio"
+                    }
+                  },
+                  "Property": "Management Fees"
+                }
+              },
+              "queryRef": "portfolio.Management Fees",
+              "nativeQueryRef": "Management Fees"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fees a year'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

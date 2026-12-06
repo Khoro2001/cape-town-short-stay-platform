@@ -1,0 +1,61 @@
+table host_segments
+	lineageTag: 7385af48-06e9-5364-9cdc-2b49a157f263
+
+	measure 'Host Listings' = SUM ( host_segments[listings] )
+		formatString: #,0
+		lineageTag: cc4b74e1-01b2-51e2-8f63-ce998eea7ed2
+
+	column segment
+		dataType: string
+		lineageTag: e204dfed-8a33-5670-aaf8-c4bbcfca9981
+		summarizeBy: none
+		sourceColumn: segment
+		sortByColumn: sort_key
+
+		annotation SummarizationSetBy = User
+
+	column sort_key
+		dataType: int64
+		lineageTag: a9e80e34-932c-5348-9c40-f38f9218e703
+		summarizeBy: none
+		sourceColumn: sort_key
+
+		annotation SummarizationSetBy = User
+
+	column hosts
+		dataType: int64
+		lineageTag: 3ff0ea8f-0635-5d2a-b884-3f11c0a57818
+		summarizeBy: none
+		sourceColumn: hosts
+
+		annotation SummarizationSetBy = User
+
+	column listings
+		dataType: int64
+		lineageTag: 12159115-c842-56c8-85c1-cac8fae5c756
+		summarizeBy: none
+		sourceColumn: listings
+
+		annotation SummarizationSetBy = User
+
+	column est_revenue_zar
+		dataType: double
+		formatString: #,0
+		lineageTag: 14ee5ec6-c7bd-5855-a396-cb885a7e66d2
+		summarizeBy: none
+		sourceColumn: est_revenue_zar
+
+		annotation SummarizationSetBy = User
+
+	partition host_segments = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/cape-town-short-stay-platform/main/powerbi/data/host_segments.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"segment", "sort_key", "hosts", "listings", "est_revenue_zar"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"segment", type text}, {"sort_key", Int64.Type}, {"hosts", Int64.Type}, {"listings", Int64.Type}, {"est_revenue_zar", type number}}, "en-US")
+				in
+				    Typed
+

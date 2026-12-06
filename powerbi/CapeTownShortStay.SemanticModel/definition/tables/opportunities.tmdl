@@ -1,0 +1,165 @@
+table opportunities
+	lineageTag: 292ecf21-1e83-5725-b794-bcf390cb1665
+
+	measure Leads = COUNTROWS ( opportunities )
+		formatString: #,0
+		lineageTag: e02aec0d-f081-5986-a013-ecaf43f871ce
+
+	measure 'Lead Revenue Gap' = SUM ( opportunities[revenue_gap_zar] )
+		formatString: R #,0
+		lineageTag: 005af4cc-a78a-54c4-8bb3-8ece0a2d6767
+
+	column listing_id
+		dataType: int64
+		lineageTag: 68d19ba4-6af6-588f-b041-8f150396f267
+		summarizeBy: none
+		sourceColumn: listing_id
+
+		annotation SummarizationSetBy = User
+
+	column listing_url
+		dataType: string
+		lineageTag: 0043ae8d-0390-5698-8c09-194a2e314e9e
+		summarizeBy: none
+		sourceColumn: listing_url
+
+		annotation SummarizationSetBy = User
+
+	column listing_name
+		dataType: string
+		lineageTag: f94c7b68-c8d0-5450-884f-9e858d7b76dc
+		summarizeBy: none
+		sourceColumn: listing_name
+
+		annotation SummarizationSetBy = User
+
+	column suburb
+		dataType: string
+		lineageTag: eb67f616-31f7-5f58-91de-a147933b75c9
+		summarizeBy: none
+		sourceColumn: suburb
+
+		annotation SummarizationSetBy = User
+
+	column room_type
+		dataType: string
+		lineageTag: d680ed1f-9334-56ba-9ad9-bb82b0a8204a
+		summarizeBy: none
+		sourceColumn: room_type
+
+		annotation SummarizationSetBy = User
+
+	column bedrooms
+		dataType: int64
+		lineageTag: 9a6a7025-f929-506b-9af7-b0b0a68fec89
+		summarizeBy: none
+		sourceColumn: bedrooms
+
+		annotation SummarizationSetBy = User
+
+	column price_zar
+		dataType: double
+		formatString: #,0
+		lineageTag: b08be341-774c-51f3-954e-93d2a5e44b5a
+		summarizeBy: none
+		sourceColumn: price_zar
+
+		annotation SummarizationSetBy = User
+
+	column comp_p50
+		dataType: double
+		formatString: #,0
+		lineageTag: e6ff005a-19a6-57c5-9478-c329c4e627b1
+		summarizeBy: none
+		sourceColumn: comp_p50
+
+		annotation SummarizationSetBy = User
+
+	column price_index
+		dataType: double
+		lineageTag: 887c5359-74cd-5746-8ca4-2fb273326c0e
+		summarizeBy: none
+		sourceColumn: price_index
+
+		annotation SummarizationSetBy = User
+
+	column rating
+		dataType: double
+		lineageTag: 74a7a01a-97f4-59c7-a7ab-9e6fba6b9d89
+		summarizeBy: none
+		sourceColumn: rating
+
+		annotation SummarizationSetBy = User
+
+	column reviews_ltm
+		dataType: int64
+		lineageTag: 49601089-dbc1-5036-a0be-f6c5d4b750aa
+		summarizeBy: none
+		sourceColumn: reviews_ltm
+
+		annotation SummarizationSetBy = User
+
+	column est_nights_booked
+		dataType: int64
+		lineageTag: 647d8e66-717c-509d-af1f-c7668a8b42d5
+		summarizeBy: none
+		sourceColumn: est_nights_booked
+
+		annotation SummarizationSetBy = User
+
+	column est_revenue_zar
+		dataType: double
+		formatString: #,0
+		lineageTag: 19b33a59-176c-5125-a014-e28f60e10196
+		summarizeBy: none
+		sourceColumn: est_revenue_zar
+
+		annotation SummarizationSetBy = User
+
+	column unavailable_90
+		dataType: double
+		formatString: 0%
+		lineageTag: 619de7a4-1dee-5396-a046-3431f9e28eea
+		summarizeBy: none
+		sourceColumn: unavailable_90
+
+		annotation SummarizationSetBy = User
+
+	column suburb_unavailable_90
+		dataType: double
+		formatString: 0%
+		lineageTag: 324a4630-66e6-5b2d-b386-c4ae22d8d063
+		summarizeBy: none
+		sourceColumn: suburb_unavailable_90
+
+		annotation SummarizationSetBy = User
+
+	column revenue_gap_zar
+		dataType: double
+		formatString: #,0
+		lineageTag: 412d1b4d-edc8-582f-9ba0-ecc97160c6a4
+		summarizeBy: none
+		sourceColumn: revenue_gap_zar
+
+		annotation SummarizationSetBy = User
+
+	column reasons
+		dataType: string
+		lineageTag: de1ab6e6-492c-52a9-9dd3-ed568da00d3f
+		summarizeBy: none
+		sourceColumn: reasons
+
+		annotation SummarizationSetBy = User
+
+	partition opportunities = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/cape-town-short-stay-platform/main/powerbi/data/opportunities.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"listing_id", "listing_url", "listing_name", "suburb", "room_type", "bedrooms", "price_zar", "comp_p50", "price_index", "rating", "reviews_ltm", "est_nights_booked", "est_revenue_zar", "unavailable_90", "suburb_unavailable_90", "revenue_gap_zar", "reasons"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"listing_id", Int64.Type}, {"listing_url", type text}, {"listing_name", type text}, {"suburb", type text}, {"room_type", type text}, {"bedrooms", Int64.Type}, {"price_zar", type number}, {"comp_p50", type number}, {"price_index", type number}, {"rating", type number}, {"reviews_ltm", Int64.Type}, {"est_nights_booked", Int64.Type}, {"est_revenue_zar", type number}, {"unavailable_90", type number}, {"suburb_unavailable_90", type number}, {"revenue_gap_zar", type number}, {"reasons", type text}}, "en-US")
+				in
+				    Typed
+

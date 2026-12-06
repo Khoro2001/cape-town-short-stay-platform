@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "barHosts",
+  "position": {
+    "x": 660,
+    "y": 402,
+    "z": 10000,
+    "width": 600,
+    "height": 298,
+    "tabOrder": 10000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "host_segments"
+                    }
+                  },
+                  "Property": "segment"
+                }
+              },
+              "queryRef": "host_segments.segment",
+              "nativeQueryRef": "segment"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "host_segments"
+                    }
+                  },
+                  "Property": "Host Listings"
+                }
+              },
+              "queryRef": "host_segments.Host Listings",
+              "nativeQueryRef": "Host Listings"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Listings by host portfolio size'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

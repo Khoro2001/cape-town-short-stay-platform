@@ -1,0 +1,200 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tableLeads",
+  "position": {
+    "x": 20,
+    "y": 96,
+    "z": 3000,
+    "width": 1240,
+    "height": 604,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "opportunities"
+                    }
+                  },
+                  "Property": "listing_id"
+                }
+              },
+              "queryRef": "opportunities.listing_id",
+              "nativeQueryRef": "listing_id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "opportunities"
+                    }
+                  },
+                  "Property": "listing_name"
+                }
+              },
+              "queryRef": "opportunities.listing_name",
+              "nativeQueryRef": "listing_name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "opportunities"
+                    }
+                  },
+                  "Property": "suburb"
+                }
+              },
+              "queryRef": "opportunities.suburb",
+              "nativeQueryRef": "suburb"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "opportunities"
+                    }
+                  },
+                  "Property": "bedrooms"
+                }
+              },
+              "queryRef": "opportunities.bedrooms",
+              "nativeQueryRef": "bedrooms"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "opportunities"
+                    }
+                  },
+                  "Property": "price_zar"
+                }
+              },
+              "queryRef": "opportunities.price_zar",
+              "nativeQueryRef": "price_zar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "opportunities"
+                    }
+                  },
+                  "Property": "comp_p50"
+                }
+              },
+              "queryRef": "opportunities.comp_p50",
+              "nativeQueryRef": "comp_p50"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "opportunities"
+                    }
+                  },
+                  "Property": "rating"
+                }
+              },
+              "queryRef": "opportunities.rating",
+              "nativeQueryRef": "rating"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "opportunities"
+                    }
+                  },
+                  "Property": "est_nights_booked"
+                }
+              },
+              "queryRef": "opportunities.est_nights_booked",
+              "nativeQueryRef": "est_nights_booked"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "opportunities"
+                    }
+                  },
+                  "Property": "unavailable_90"
+                }
+              },
+              "queryRef": "opportunities.unavailable_90",
+              "nativeQueryRef": "unavailable_90"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "opportunities"
+                    }
+                  },
+                  "Property": "revenue_gap_zar"
+                }
+              },
+              "queryRef": "opportunities.revenue_gap_zar",
+              "nativeQueryRef": "revenue_gap_zar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "opportunities"
+                    }
+                  },
+                  "Property": "reasons"
+                }
+              },
+              "queryRef": "opportunities.reasons",
+              "nativeQueryRef": "reasons"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Single-listing hosts priced below comps or rated under 4.6'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "Table Bay Stays",
+  "dataColors": ["#1F7A8C", "#C2456B", "#0F2A3A", "#7FB8C4", "#C98A12", "#23845A", "#8E6BB0", "#B9C7CF"],
+  "background": "#FFFFFF",
+  "foreground": "#14212B",
+  "tableAccent": "#1F7A8C",
+  "good": "#23845A",
+  "neutral": "#C98A12",
+  "bad": "#C0453A",
+  "textClasses": {
+    "title": { "fontFace": "Segoe UI Semibold", "fontSize": 14, "color": "#0F2A3A" },
+    "header": { "fontFace": "Segoe UI Semibold", "fontSize": 12, "color": "#0F2A3A" },
+    "label": { "fontFace": "Segoe UI", "fontSize": 10, "color": "#3E4C59" }
+  }
+}

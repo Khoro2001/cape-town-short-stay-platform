@@ -1,0 +1,53 @@
+table forward_by_month
+	lineageTag: ee5bcf41-30fb-51d0-b202-152bb9f9d9bd
+
+	measure 'Nights Unavailable' = DIVIDE ( SUMX ( forward_by_month, forward_by_month[nights] * forward_by_month[unavailable_share] ), SUM ( forward_by_month[nights] ) )
+		formatString: 0%
+		lineageTag: 9d28f6a1-654d-570c-a5f0-1c60e133a9e0
+
+	column month
+		dataType: dateTime
+		formatString: mmm yyyy
+		lineageTag: fe7b9b7b-bf9d-5f3f-8edf-2ee5ce0225a9
+		summarizeBy: none
+		sourceColumn: month
+
+		annotation SummarizationSetBy = User
+
+	column suburb
+		dataType: string
+		lineageTag: 4befec07-2721-58c4-a390-dcc8be36be43
+		summarizeBy: none
+		sourceColumn: suburb
+
+		annotation SummarizationSetBy = User
+
+	column nights
+		dataType: int64
+		lineageTag: 9bd7c869-ee65-5899-860d-5d85370eb69a
+		summarizeBy: none
+		sourceColumn: nights
+
+		annotation SummarizationSetBy = User
+
+	column unavailable_share
+		dataType: double
+		formatString: 0%
+		lineageTag: d4a6b89d-b318-57d4-897e-950ea0fc4875
+		summarizeBy: none
+		sourceColumn: unavailable_share
+
+		annotation SummarizationSetBy = User
+
+	partition forward_by_month = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/cape-town-short-stay-platform/main/powerbi/data/forward_by_month.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"month", "suburb", "nights", "unavailable_share"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"month", type date}, {"suburb", type text}, {"nights", Int64.Type}, {"unavailable_share", type number}}, "en-US")
+				in
+				    Typed
+

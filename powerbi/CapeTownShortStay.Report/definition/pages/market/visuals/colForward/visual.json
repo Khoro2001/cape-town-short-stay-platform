@@ -1,0 +1,78 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "colForward",
+  "position": {
+    "x": 660,
+    "y": 96,
+    "z": 8000,
+    "width": 600,
+    "height": 290,
+    "tabOrder": 8000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forward_by_month"
+                    }
+                  },
+                  "Property": "month"
+                }
+              },
+              "queryRef": "forward_by_month.month",
+              "nativeQueryRef": "month"
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "forward_by_month"
+                    }
+                  },
+                  "Property": "Nights Unavailable"
+                }
+              },
+              "queryRef": "forward_by_month.Nights Unavailable",
+              "nativeQueryRef": "Nights Unavailable"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Nights already booked ahead, by month'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

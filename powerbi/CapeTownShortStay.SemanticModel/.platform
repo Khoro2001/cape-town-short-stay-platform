@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CapeTownShortStay"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "07df71bf-69a5-5594-92f3-801935320193"
+  }
+}

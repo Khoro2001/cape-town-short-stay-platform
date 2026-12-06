@@ -1,0 +1,43 @@
+table quality
+	lineageTag: 17d2e528-c001-594e-865d-9bd4a1b754ae
+
+	measure 'Failed Rules' = CALCULATE ( COUNTROWS ( quality ), quality[failures] > 0 )
+		formatString: #,0
+		lineageTag: 7dbb9909-04cb-5b4c-b5e6-b42ce434ab80
+
+	column rule
+		dataType: string
+		lineageTag: bb695cfe-1120-5ec3-8a49-e7ecbcaffe56
+		summarizeBy: none
+		sourceColumn: rule
+
+		annotation SummarizationSetBy = User
+
+	column severity
+		dataType: string
+		lineageTag: 9cbbe5ed-071f-53e1-9206-3928dc5397d0
+		summarizeBy: none
+		sourceColumn: severity
+
+		annotation SummarizationSetBy = User
+
+	column failures
+		dataType: int64
+		lineageTag: fb232f5d-e2df-5887-b4c0-033e7525df1f
+		summarizeBy: none
+		sourceColumn: failures
+
+		annotation SummarizationSetBy = User
+
+	partition quality = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/cape-town-short-stay-platform/main/powerbi/data/quality.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"rule", "severity", "failures"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"rule", type text}, {"severity", type text}, {"failures", Int64.Type}}, "en-US")
+				in
+				    Typed
+

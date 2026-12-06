@@ -1,0 +1,186 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tableSuburbs",
+  "position": {
+    "x": 20,
+    "y": 96,
+    "z": 1000,
+    "width": 1240,
+    "height": 604,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "suburbs"
+                    }
+                  },
+                  "Property": "suburb"
+                }
+              },
+              "queryRef": "suburbs.suburb",
+              "nativeQueryRef": "suburb"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "suburbs"
+                    }
+                  },
+                  "Property": "listings"
+                }
+              },
+              "queryRef": "suburbs.listings",
+              "nativeQueryRef": "listings"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "suburbs"
+                    }
+                  },
+                  "Property": "active_listings"
+                }
+              },
+              "queryRef": "suburbs.active_listings",
+              "nativeQueryRef": "active_listings"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "suburbs"
+                    }
+                  },
+                  "Property": "entire_home_share"
+                }
+              },
+              "queryRef": "suburbs.entire_home_share",
+              "nativeQueryRef": "entire_home_share"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "suburbs"
+                    }
+                  },
+                  "Property": "median_price"
+                }
+              },
+              "queryRef": "suburbs.median_price",
+              "nativeQueryRef": "median_price"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "suburbs"
+                    }
+                  },
+                  "Property": "median_nights_booked"
+                }
+              },
+              "queryRef": "suburbs.median_nights_booked",
+              "nativeQueryRef": "median_nights_booked"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "suburbs"
+                    }
+                  },
+                  "Property": "est_revenue_zar"
+                }
+              },
+              "queryRef": "suburbs.est_revenue_zar",
+              "nativeQueryRef": "est_revenue_zar"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "suburbs"
+                    }
+                  },
+                  "Property": "forward_unavailable_90"
+                }
+              },
+              "queryRef": "suburbs.forward_unavailable_90",
+              "nativeQueryRef": "forward_unavailable_90"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "suburbs"
+                    }
+                  },
+                  "Property": "avg_rating"
+                }
+              },
+              "queryRef": "suburbs.avg_rating",
+              "nativeQueryRef": "avg_rating"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "suburbs"
+                    }
+                  },
+                  "Property": "multi_listing_host_share"
+                }
+              },
+              "queryRef": "suburbs.multi_listing_host_share",
+              "nativeQueryRef": "multi_listing_host_share"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Suburb scorecard'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

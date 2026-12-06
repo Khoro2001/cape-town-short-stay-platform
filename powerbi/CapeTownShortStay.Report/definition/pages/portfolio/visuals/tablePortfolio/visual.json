@@ -1,0 +1,214 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.0.0/schema.json",
+  "name": "tablePortfolio",
+  "position": {
+    "x": 20,
+    "y": 96,
+    "z": 7000,
+    "width": 1240,
+    "height": 604,
+    "tabOrder": 7000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "portfolio"
+                    }
+                  },
+                  "Property": "id"
+                }
+              },
+              "queryRef": "portfolio.id",
+              "nativeQueryRef": "id"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "portfolio"
+                    }
+                  },
+                  "Property": "name"
+                }
+              },
+              "queryRef": "portfolio.name",
+              "nativeQueryRef": "name"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "portfolio"
+                    }
+                  },
+                  "Property": "owner"
+                }
+              },
+              "queryRef": "portfolio.owner",
+              "nativeQueryRef": "owner"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "portfolio"
+                    }
+                  },
+                  "Property": "suburb"
+                }
+              },
+              "queryRef": "portfolio.suburb",
+              "nativeQueryRef": "suburb"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "portfolio"
+                    }
+                  },
+                  "Property": "bedrooms"
+                }
+              },
+              "queryRef": "portfolio.bedrooms",
+              "nativeQueryRef": "bedrooms"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "portfolio"
+                    }
+                  },
+                  "Property": "nightly_rate"
+                }
+              },
+              "queryRef": "portfolio.nightly_rate",
+              "nativeQueryRef": "nightly_rate"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "portfolio"
+                    }
+                  },
+                  "Property": "comp_p25"
+                }
+              },
+              "queryRef": "portfolio.comp_p25",
+              "nativeQueryRef": "comp_p25"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "portfolio"
+                    }
+                  },
+                  "Property": "comp_p50"
+                }
+              },
+              "queryRef": "portfolio.comp_p50",
+              "nativeQueryRef": "comp_p50"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "portfolio"
+                    }
+                  },
+                  "Property": "comp_p75"
+                }
+              },
+              "queryRef": "portfolio.comp_p75",
+              "nativeQueryRef": "comp_p75"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "portfolio"
+                    }
+                  },
+                  "Property": "comps"
+                }
+              },
+              "queryRef": "portfolio.comps",
+              "nativeQueryRef": "comps"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "portfolio"
+                    }
+                  },
+                  "Property": "comp_level"
+                }
+              },
+              "queryRef": "portfolio.comp_level",
+              "nativeQueryRef": "comp_level"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "portfolio"
+                    }
+                  },
+                  "Property": "forward_unavailable_90"
+                }
+              },
+              "queryRef": "portfolio.forward_unavailable_90",
+              "nativeQueryRef": "forward_unavailable_90"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Managed properties against comparable listings (properties fictional, market real)'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,232 @@
+table listings
+	lineageTag: 9c0241b1-f579-5247-af90-6f898776570a
+
+	measure Listings = COUNTROWS ( listings )
+		formatString: #,0
+		lineageTag: 43bd43bb-2d1f-55e8-ab1b-32f6eb708ec2
+
+	measure 'Active Listings' = CALCULATE ( COUNTROWS ( listings ), listings[reviews_ltm] > 0, listings[price_zar] >= 150, listings[price_zar] <= 100000 )
+		formatString: #,0
+		lineageTag: f59db76d-1415-50b8-a3ca-61a7ef1b62b7
+
+	measure 'Median Price' = CALCULATE ( MEDIAN ( listings[price_zar] ), listings[reviews_ltm] > 0, listings[price_zar] >= 150, listings[price_zar] <= 100000 )
+		formatString: R #,0
+		lineageTag: daeb1552-9734-57bf-bacd-d849652dbdb1
+
+	measure 'Market Revenue' = SUM ( listings[est_revenue_zar] )
+		formatString: R #,0
+		lineageTag: e23a4031-e682-56fe-99d5-22a4fea76181
+
+	measure 'Median Nights Booked' = CALCULATE ( MEDIAN ( listings[est_nights_booked] ), listings[reviews_ltm] > 0, listings[price_zar] >= 150, listings[price_zar] <= 100000 )
+		formatString: #,0
+		lineageTag: 0cff26a4-d494-5f3a-953e-f64fe2202748
+
+	measure 'Booked Next 90 Days' = AVERAGE ( listings[unavailable_90] )
+		formatString: 0%
+		lineageTag: 3d9b9b52-1667-56ac-ba24-1fe3806d9ff7
+
+	measure 'Avg Rating' = AVERAGE ( listings[rating] )
+		formatString: 0.00
+		lineageTag: bb956278-5aa3-5ddf-a17c-8537c6e427e2
+
+	measure 'Superhost Share' = DIVIDE ( CALCULATE ( COUNTROWS ( listings ), listings[is_superhost] = TRUE () ), [Listings] )
+		formatString: 0%
+		lineageTag: 3b0c3e4d-c7d9-5321-8b15-816aa8828ab2
+
+	measure 'Priced Below Comps' = CALCULATE ( COUNTROWS ( listings ), listings[reviews_ltm] > 0, listings[price_zar] >= 150, listings[price_zar] <= 100000, listings[price_zar] < listings[comp_p50] * 0.8 )
+		formatString: #,0
+		lineageTag: b895c4c9-bcc0-5fd9-a0cc-c0344dd4a35c
+
+	column listing_id
+		dataType: int64
+		lineageTag: fd7cb9ab-a896-5dda-ab86-a9c859c09887
+		summarizeBy: none
+		sourceColumn: listing_id
+
+		annotation SummarizationSetBy = User
+
+	column suburb
+		dataType: string
+		lineageTag: 8e3b50fd-591f-5327-8fe0-728ff01ef861
+		summarizeBy: none
+		sourceColumn: suburb
+
+		annotation SummarizationSetBy = User
+
+	column ward
+		dataType: string
+		lineageTag: 643d4263-480f-5756-8688-69f618c2a8a2
+		summarizeBy: none
+		sourceColumn: ward
+
+		annotation SummarizationSetBy = User
+
+	column room_type
+		dataType: string
+		lineageTag: f2e3a9c4-b747-5508-b1d3-b40fd52a662c
+		summarizeBy: none
+		sourceColumn: room_type
+
+		annotation SummarizationSetBy = User
+
+	column property_type
+		dataType: string
+		lineageTag: 36897f5f-5c99-5b04-aebe-7b7649c55a5a
+		summarizeBy: none
+		sourceColumn: property_type
+
+		annotation SummarizationSetBy = User
+
+	column bedrooms
+		dataType: int64
+		lineageTag: 7f105d2b-c7aa-5556-bed0-220430bc6e15
+		summarizeBy: none
+		sourceColumn: bedrooms
+
+		annotation SummarizationSetBy = User
+
+	column accommodates
+		dataType: int64
+		lineageTag: 8446f8fe-fd85-5766-a2d0-6f0bb18fb728
+		summarizeBy: none
+		sourceColumn: accommodates
+
+		annotation SummarizationSetBy = User
+
+	column price_zar
+		dataType: double
+		formatString: #,0
+		lineageTag: b998271c-f03f-52fd-b1f0-12356fcea9d9
+		summarizeBy: none
+		sourceColumn: price_zar
+
+		annotation SummarizationSetBy = User
+
+	column rating
+		dataType: double
+		lineageTag: 74cd75d2-5c7e-5cf4-8b08-90443a5e4dd0
+		summarizeBy: none
+		sourceColumn: rating
+
+		annotation SummarizationSetBy = User
+
+	column reviews_ltm
+		dataType: int64
+		lineageTag: 60b24ee1-f5d3-50cd-bb6b-3252601d0feb
+		summarizeBy: none
+		sourceColumn: reviews_ltm
+
+		annotation SummarizationSetBy = User
+
+	column est_nights_booked
+		dataType: int64
+		lineageTag: dd72e3b6-adb0-55b2-ab3a-f3fa76834ff8
+		summarizeBy: none
+		sourceColumn: est_nights_booked
+
+		annotation SummarizationSetBy = User
+
+	column est_revenue_zar
+		dataType: double
+		formatString: #,0
+		lineageTag: 483b3ff5-ff63-5dc9-a992-17805635f12a
+		summarizeBy: none
+		sourceColumn: est_revenue_zar
+
+		annotation SummarizationSetBy = User
+
+	column lat
+		dataType: double
+		lineageTag: b95a8ddc-dc5f-58b0-8ef2-af30531a91e5
+		summarizeBy: none
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = User
+
+	column lon
+		dataType: double
+		lineageTag: 62579aba-7fe1-5de4-8ebc-f204ab8b1dc3
+		summarizeBy: none
+		sourceColumn: lon
+
+		annotation SummarizationSetBy = User
+
+	column unavailable_30
+		dataType: double
+		formatString: 0%
+		lineageTag: c343f783-457b-5028-8ef8-fd343fe0409b
+		summarizeBy: none
+		sourceColumn: unavailable_30
+
+		annotation SummarizationSetBy = User
+
+	column unavailable_90
+		dataType: double
+		formatString: 0%
+		lineageTag: ef8a204f-5a4f-535c-ba85-1e6ac8753fef
+		summarizeBy: none
+		sourceColumn: unavailable_90
+
+		annotation SummarizationSetBy = User
+
+	column is_superhost
+		dataType: boolean
+		lineageTag: 6156c60d-d661-5310-9391-6d2fbef2caa6
+		summarizeBy: none
+		sourceColumn: is_superhost
+
+		annotation SummarizationSetBy = User
+
+	column has_licence
+		dataType: boolean
+		lineageTag: 908770c0-29d6-57a0-acfa-99af9a37fe14
+		summarizeBy: none
+		sourceColumn: has_licence
+
+		annotation SummarizationSetBy = User
+
+	column host_listing_count
+		dataType: int64
+		lineageTag: 8120a942-41b8-567c-b769-17f9a2d3c9b9
+		summarizeBy: none
+		sourceColumn: host_listing_count
+
+		annotation SummarizationSetBy = User
+
+	column instant_bookable
+		dataType: boolean
+		lineageTag: 1761db7d-1445-5ac4-a60f-f30065ddc6ab
+		summarizeBy: none
+		sourceColumn: instant_bookable
+
+		annotation SummarizationSetBy = User
+
+	column comp_p50
+		dataType: double
+		formatString: #,0
+		lineageTag: 1ea20ffc-aaf6-5254-966f-19e9ad2f0691
+		summarizeBy: none
+		sourceColumn: comp_p50
+
+		annotation SummarizationSetBy = User
+
+	column comp_level
+		dataType: string
+		lineageTag: 7cee8ecd-b4da-5a37-a495-0a5f14d7ecb6
+		summarizeBy: none
+		sourceColumn: comp_level
+
+		annotation SummarizationSetBy = User
+
+	partition listings = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/cape-town-short-stay-platform/main/powerbi/data/listings.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"listing_id", "suburb", "ward", "room_type", "property_type", "bedrooms", "accommodates", "price_zar", "rating", "reviews_ltm", "est_nights_booked", "est_revenue_zar", "lat", "lon", "unavailable_30", "unavailable_90", "is_superhost", "has_licence", "host_listing_count", "instant_bookable", "comp_p50", "comp_level"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"listing_id", Int64.Type}, {"suburb", type text}, {"ward", type text}, {"room_type", type text}, {"property_type", type text}, {"bedrooms", Int64.Type}, {"accommodates", Int64.Type}, {"price_zar", type number}, {"rating", type number}, {"reviews_ltm", Int64.Type}, {"est_nights_booked", Int64.Type}, {"est_revenue_zar", type number}, {"lat", type number}, {"lon", type number}, {"unavailable_30", type number}, {"unavailable_90", type number}, {"is_superhost", type logical}, {"has_licence", type logical}, {"host_listing_count", Int64.Type}, {"instant_bookable", type logical}, {"comp_p50", type number}, {"comp_level", type text}}, "en-US")
+				in
+				    Typed
+
