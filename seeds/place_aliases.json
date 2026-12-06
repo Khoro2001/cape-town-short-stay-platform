@@ -1,0 +1,35 @@
+{
+  "drop": [
+    "Outside",
+    "Cape Winelands",
+    "Helderberg",
+    "Malmesbury",
+    "Paarl",
+    "Northern Paarl",
+    "Klapmuts",
+    "Kalbaskraal",
+    "Pella WC"
+  ],
+  "rename": {
+    "Belville": "Bellville",
+    "Blouberg": "Bloubergstrand",
+    "Blouberg Strand": "Bloubergstrand",
+    "Montaque Gardens": "Montague Gardens",
+    "Dieprivier": "Diep River",
+    "Paardeneiland": "Paarden Eiland",
+    "Gordon’s Bay": "Gordons Bay",
+    "Gordons Bay Central": "Gordons Bay",
+    "Kalkbaai": "Kalk Bay",
+    "Malay Quarter": "Bo-Kaap",
+    "Eersterivier": "Eerste River",
+    "Endhoven": "Eindhoven",
+    "Cape Town": "City Centre",
+    "Roggebaai": "Foreshore",
+    "Hiddingh": "Gardens",
+    "Drieankerbaai": "Three Anchor Bay",
+    "Grottobaai": "Grotto Bay",
+    "Saint James": "St James",
+    "Khayelitsha T3-V2": "Khayelitsha",
+    "Khayelitsha T3-V5": "Khayelitsha"
+  }
+}
