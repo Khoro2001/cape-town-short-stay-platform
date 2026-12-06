@@ -1,6 +1,6 @@
 # Cape Town Short-Stay Platform
 
-A data platform and CRM for a short-term rental management company in Cape Town. It is built on real, raw market data: every Airbnb listing, calendar night and guest review in the city, published by [Inside Airbnb](https://insideairbnb.com). Daily rand exchange rates come from the European Central Bank.
+A data platform and CRM for a short-term rental management company in Cape Town. It is built on real, raw market data: every Airbnb listing, calendar night and guest review in the city, published by [Inside Airbnb](https://insideairbnb.com). Daily rand exchange rates come from the European Central Bank, and live map data (hotels, guest houses, beaches and attractions) comes from the OpenStreetMap API.
 
 **Live app:** https://khoro2001.github.io/cape-town-short-stay-platform/
 
@@ -23,7 +23,7 @@ The demo company is **Table Bay Stays**. Its 30 properties and their owners are 
 | Screen | What it does |
 | --- | --- |
 | Market overview | Active listings, market revenue, stays by month (from reviews), nights already booked for each coming month, and who supplies the market |
-| Suburb map | 258 suburbs on a map, coloured by price, forward bookings, nights booked or multi-listing hosts. Each suburb has a scorecard with comp prices by bedroom count and its top guest complaints |
+| Suburb map | 258 suburbs on a map, coloured by price, forward bookings, nights booked or multi-listing hosts, with live layers of hotels, guest houses, beaches and attractions from OpenStreetMap. Each suburb has a scorecard with comp prices by bedroom count, the competing hotels and attractions within 2 km, the distance to the nearest beach and its top guest complaints |
 | Pricing tool | Takes a suburb, type, size and rate. Shows where the rate sits against comparable active listings (25th, median, 75th percentile), the revenue at typical occupancy, and the real listings behind the comparison |
 | Portfolio | Checks each managed property against its comps. Flags it as underpriced, overpriced or in range, and works out the revenue left on the table. Rates can be edited |
 | Owner leads | A Kanban pipeline (New → Contacted → Proposal sent → Signed / Lost) of the top 400 real listings run by single-listing hosts that are priced below their comps or rated under 4.6, in suburbs that are filling up fast. Each card shows the revenue gap a year. Cards have notes and can become tasks |
@@ -44,6 +44,7 @@ Prices can be shown in rand, dollars, euros or pounds using that day's rates. CR
 Inside Airbnb ──► discover ──► bronze (raw, contract-checked, archived) ──► silver (DuckDB) ──► gold ──► quality gate ──► app + Power BI
 GeoNames ───────► suburb reference data ─────────────────────────────────┘
 ECB via Frankfurter ──► daily rand exchange rates ─────────────────────────────────────────────────────────► app
+OpenStreetMap Overpass API ──► hotels, guest houses, beaches, attractions ──► gold (suburb map context) ──► app + Power BI
 ```
 
 **Discover and ingest (daily).** `discover.py` reads the Inside Airbnb download page and finds every Cape Town release. `ingest.py` downloads any release not yet archived. Before anything is kept, each file is checked against a contract: required columns and a minimum row count. The raw files are then committed, with byte counts, SHA-256 checksums and row counts, to an orphan `bronze` branch. That gives a permanent, auditable archive of every release, including releases that Inside Airbnb later takes off its site.
@@ -78,7 +79,7 @@ The warehouse is cached between runs, so a release is only processed once.
 
 If any error-level rule fails, nothing is published. Warnings, such as listings without a price, are published and shown in the app.
 
-**Live data.** On weekdays the workflow fetches the European Central Bank's reference rates for the rand against the dollar, euro and pound, and appends them to a year of history.
+**Live data.** On weekdays the workflow fetches the European Central Bank's reference rates for the rand against the dollar, euro and pound, and appends them to a year of history. On every run `osm.py` queries the OpenStreetMap Overpass API for about 1,000 hotels, guest houses, hostels, serviced apartments, beaches, attractions, museums and viewpoints in Cape Town. It tries several public Overpass servers in turn and keeps the last good file if all of them fail. Gold then counts the competing hotels and guest houses and the attractions within 2 km of each suburb, and the distance to the nearest named beach.
 
 **Orchestration.** GitHub Actions runs the whole pipeline:
 - `ingest.yml` checks daily for new releases.
@@ -104,7 +105,7 @@ If any error-level rule fails, nothing is published. Warnings, such as listings 
 - **pytest**: pipeline tests on a two-release fixture (price parsing, SCD2 history, incremental reviews, suburb mapping, forward calendar, quality gate, review themes)
 - **HTML, CSS and JavaScript, Chart.js, Leaflet**: the CRM web app on GitHub Pages
 - **Power BI (PBIP: TMDL and PBIR)**: report as code
-- **Data:** Inside Airbnb, GeoNames, and European Central Bank rates via Frankfurter
+- **Data:** Inside Airbnb, GeoNames, European Central Bank rates via Frankfurter, and the OpenStreetMap Overpass API
 
 ## Folder structure
 
@@ -119,6 +120,7 @@ cape-town-short-stay-platform/
 │   ├── ingest.py             downloads, contract-checks and archives raw releases
 │   ├── places.py             builds the suburb reference from GeoNames
 │   ├── fx.py                 daily rand exchange rates with a year of history
+│   ├── osm.py                live map data from the OpenStreetMap Overpass API
 │   └── transform.py          loads bronze into DuckDB, runs the SQL, quality gate, publishes
 ├── sql/
 │   ├── 01_silver.sql         cleaned listings, suburb mapping, SCD2 history, calendar, reviews
@@ -158,4 +160,5 @@ The `bronze` branch holds `snapshots/<release date>/` with the raw `listings.csv
 - Listings, calendar and reviews: [Inside Airbnb](https://insideairbnb.com/get-the-data/), Cape Town, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - Suburb names and locations: [GeoNames](https://www.geonames.org), licensed under CC BY 4.0
 - Exchange rates: European Central Bank reference rates via [Frankfurter](https://frankfurter.dev)
+- Hotels, guest houses, beaches and attractions: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, licensed under the ODbL, via the Overpass API
 - Map tiles: © OpenStreetMap contributors, © CARTO

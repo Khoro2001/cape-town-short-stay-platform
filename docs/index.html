@@ -135,10 +135,12 @@
             <option value="median_nights_booked">Nights booked a year (median)</option>
             <option value="multi_listing_host_share">Share run by multi-listing hosts</option>
           </select></label>
-        <label><span>&nbsp;</span><span><input type="checkbox" id="showLeads" checked> Show owner leads</span></label>
+        <label><span>&nbsp;</span><span><input type="checkbox" id="showLeads" checked> Owner leads</span></label>
+        <label><span>&nbsp;</span><span><input type="checkbox" id="showStays"> Hotels &amp; guest houses</span></label>
+        <label><span>&nbsp;</span><span><input type="checkbox" id="showSights"> Beaches &amp; attractions</span></label>
       </div>
       <div id="map"></div>
-      <p class="sub" style="margin-top:8px">Circle size is the number of listings. Each listing is placed in its nearest named suburb from the GeoNames gazetteer. Click a suburb for its scorecard.</p>
+      <p class="sub" style="margin-top:8px">Circle size is the number of listings. Each listing is placed in its nearest named suburb from the GeoNames gazetteer. Click a suburb for its scorecard. Dots: <b style="color:#C2456B">●</b> owner leads, <b style="color:#C98A12">●</b> hotels and guest houses, <b style="color:#2E8BC0">●</b> beaches, <b style="color:#23845A">●</b> attractions. Hotels, guest houses, beaches and attractions come live from the OpenStreetMap API and refresh daily.</p>
     </div>
     <div class="card"><h2>All suburbs</h2><p class="sub">Click a column to sort.</p>
       <div class="scroll"><table id="tSuburbs"></table></div></div>
@@ -239,7 +241,7 @@
         <div><b>3. Silver</b>DuckDB types and cleans every release, maps listings to suburbs, tracks price changes between releases (SCD type 2) and loads only new reviews.</div>
         <div><b>4. Gold</b>Comps, forward calendar, suburb scorecards, review themes, leads and portfolio pricing.</div>
         <div><b>5. Quality gate</b>Publishing stops if any error-level rule fails.</div>
-        <div><b>6. Live</b>Rand exchange rates refresh every weekday.</div>
+        <div><b>6. Live</b>Rand exchange rates every weekday, and hotels, guest houses, beaches and attractions from the OpenStreetMap API every day.</div>
       </div></div>
     <div class="grid g2">
       <div class="card"><h2>Quality checks, latest run</h2><table id="tQuality"></table></div>
@@ -256,7 +258,7 @@
 
 <script>
 const D = {};
-const files = ["meta","suburbs","comp_stats","monthly_reviews","forward_by_month","host_segments","review_themes","opportunities","portfolio","listing_history","fx"];
+const files = ["osm_places","meta","suburbs","comp_stats","monthly_reviews","forward_by_month","host_segments","review_themes","opportunities","portfolio","listing_history","fx"];
 const store = { get(k, d) { try { return JSON.parse(localStorage.getItem("tbs." + k)) ?? d; } catch (e) { return d; } },
                 set(k, v) { try { localStorage.setItem("tbs." + k, JSON.stringify(v)); } catch (e) {} } };
 let ccy = store.get("ccy", "ZAR");
@@ -345,7 +347,8 @@ function renderOverview() {
 }
 
 /* ---------- map ---------- */
-let map, layer, leadLayer;
+let map, layer, leadLayer, osmLayer;
+const OSM_STYLE = { accommodation: { color: "#C98A12", r: 3.5 }, beach: { color: "#2E8BC0", r: 5 }, attraction: { color: "#23845A", r: 4 } };
 function color(v, lo, hi) {
   const t = Math.max(0, Math.min(1, (v - lo) / (hi - lo || 1)));
   const a = [214, 234, 238], b = [15, 42, 58];
@@ -356,7 +359,7 @@ function renderMap() {
     map = L.map("map", { scrollWheelZoom:false }).setView([-33.96, 18.48], 11);
     L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom:18, attribution:"&copy; OpenStreetMap contributors &copy; CARTO" }).addTo(map);
     document.getElementById("mapMetric").onchange = drawMap;
-    document.getElementById("showLeads").onchange = drawMap;
+    ["showLeads", "showStays", "showSights"].forEach(id => document.getElementById(id).onchange = drawMap);
   }
   drawMap();
   setTimeout(() => map.invalidateSize(), 50);
@@ -365,18 +368,28 @@ function renderMap() {
     { h:"Entire homes", k:"entire_home_share", r:1, f:x => pct(x.entire_home_share) }, { h:"Median price", k:"median_price", r:1, f:x => money(x.median_price) },
     { h:"Nights booked / yr", k:"median_nights_booked", r:1, f:x => num(x.median_nights_booked) }, { h:"Revenue / yr", k:"est_revenue_zar", r:1, f:x => big(x.est_revenue_zar) },
     { h:"Next 90 days", k:"forward_unavailable_90", r:1, f:x => pct(x.forward_unavailable_90) }, { h:"Rating", k:"avg_rating", r:1 },
-    { h:"Licensed", k:"licensed_share", r:1, f:x => pct(x.licensed_share) }, { h:"Multi-listing hosts", k:"multi_listing_host_share", r:1, f:x => pct(x.multi_listing_host_share) }],
+    { h:"Multi-listing hosts", k:"multi_listing_host_share", r:1, f:x => pct(x.multi_listing_host_share) },
+    { h:"Hotels ≤2 km", k:"hotels_2km", r:1 }, { h:"Attractions ≤2 km", k:"attractions_2km", r:1 },
+    { h:"Beach (km)", k:"km_to_beach", r:1, f:x => x.km_to_beach ?? "–" }],
     { key:"listings", click: id => openSuburb(id), idKey:"suburb" });
 }
 function drawMap() {
   const k = document.getElementById("mapMetric").value;
   const vals = D.suburbs.filter(s => s[k] != null && s.listings >= 10).map(s => s[k]).sort((a, b) => a - b);
   const lo = vals[Math.floor(vals.length * .05)], hi = vals[Math.floor(vals.length * .95)];
-  if (layer) layer.remove(); if (leadLayer) leadLayer.remove();
+  if (layer) layer.remove(); if (leadLayer) leadLayer.remove(); if (osmLayer) osmLayer.remove();
   layer = L.layerGroup(D.suburbs.filter(s => s.listings >= 3).map(s => L.circleMarker([s.lat, s.lon], {
       radius: 3 + Math.sqrt(s.listings) * .55, weight:1, color:"#fff", fillOpacity:.85, fillColor: s[k] == null ? "#ccc" : color(s[k], lo, hi) })
     .bindTooltip(`<b>${esc(s.suburb)}</b><br>${num(s.listings)} listings · ${money(s.median_price)} median<br>${pct(s.forward_unavailable_90)} of next 90 days booked`)
     .on("click", () => openSuburb(s.suburb)))).addTo(map);
+  const stays = document.getElementById("showStays").checked, sights = document.getElementById("showSights").checked;
+  if (stays || sights) {
+    osmLayer = L.layerGroup(D.osm_places.places.filter(p => p.group === "accommodation" ? stays : sights).map(p => {
+      const st = OSM_STYLE[p.group];
+      return L.circleMarker([p.lat, p.lon], { radius: st.r, weight: 1, color: "#fff", fillColor: st.color, fillOpacity: .95 })
+        .bindTooltip(`<b>${esc(p.name || "Unnamed " + p.kind.toLowerCase())}</b><br>${p.kind}${p.stars ? " · " + esc(p.stars) + " stars" : ""}${p.rooms ? " · " + p.rooms + " rooms" : ""}`);
+    })).addTo(map);
+  }
   if (document.getElementById("showLeads").checked) {
     const leads = store.get("leads", {});
     leadLayer = L.layerGroup(D.opportunities.slice(0, 150).map(o => L.circleMarker([o.lat, o.lon], { radius:4, weight:1, color:"#fff", fillColor:"#C2456B", fillOpacity:1 })
@@ -394,6 +407,8 @@ function openSuburb(name) {
       <div class="kpi"><div class="l">Next 90 days booked</div><div class="v">${pct(s.forward_unavailable_90)}</div></div>
       <div class="kpi"><div class="l">Nights booked a year</div><div class="v">${num(s.median_nights_booked)}</div></div>
       <div class="kpi"><div class="l">Market revenue a year</div><div class="v">${big(s.est_revenue_zar)}</div></div></div>
+    <h3>Around here (OpenStreetMap, live)</h3>
+    <p class="sub">${num(s.hotels_2km)} hotels and ${num(s.guest_houses_2km)} guest houses, hostels or serviced apartments within 2 km · ${num(s.attractions_2km)} attractions, museums or viewpoints within 2 km · nearest named beach ${s.km_to_beach != null ? s.km_to_beach + " km" : "over 50 km"} away</p>
     <h3>Entire homes by size</h3>
     <table><tr><th>Bedrooms</th><th class="r">Comps</th><th class="r">25th</th><th class="r">Median</th><th class="r">75th</th><th>Set</th></tr>
     ${rows.map(c => `<tr><td>${c.bed_band}</td><td class="r">${c.comps}</td><td class="r">${money(c.p25)}</td><td class="r">${money(c.p50)}</td><td class="r">${money(c.p75)}</td><td><span class="pill">${c.comp_level}</span></td></tr>`).join("")}</table>
@@ -659,7 +674,7 @@ async function init() {
   await Promise.all(files.map(async f => { D[f] = await (await fetch(`data/${f}.json`)).json(); }));
   const m = D.meta, fx = D.fx.at(-1);
   document.getElementById("subtitle").textContent = `Cape Town · ${num(m.listings)} listings · Inside Airbnb release of ${fmtDate(m.release)}`;
-  document.getElementById("fresh").innerHTML = `<b style="color:#fff">Data</b><br>Market release: ${fmtDate(m.release)}<br>Pipeline run: ${new Date(m.built_at).toLocaleString("en-ZA")}<br>Exchange rates: ${fmtDate(fx.date)}<br>Quality: ${m.quality.filter(q => q.severity === "error" && q.failures).length ? "failed" : "all error checks pass"}`;
+  document.getElementById("fresh").innerHTML = `<b style="color:#fff">Data</b><br>Market release: ${fmtDate(m.release)}<br>Pipeline run: ${new Date(m.built_at).toLocaleString("en-ZA")}<br>Exchange rates: ${fmtDate(fx.date)}<br>Map data: ${fmtDate(D.osm_places.fetched_at)} (${num(D.osm_places.places.length)} places)<br>Quality: ${m.quality.filter(q => q.severity === "error" && q.failures).length ? "failed" : "all error checks pass"}`;
   const ccySel = document.getElementById("ccy"); ccySel.value = ccy;
   ccySel.onchange = () => { ccy = ccySel.value; store.set("ccy", ccy); document.getElementById("fxnote").textContent = ccy === "ZAR" ? "" : `R1 = ${sym[ccy]}${rate().toFixed(4)}`; route(); };
   ccySel.onchange();
