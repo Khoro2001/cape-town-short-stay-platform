@@ -1,0 +1,19 @@
+name: Refresh reference data
+on:
+  schedule:
+    - cron: "13 3 1 * *"       # monthly: suburb names change rarely
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  places:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python pipeline/places.py seeds/places.json
+      - name: Commit
+        run: |
+          git config user.name "Khoro2001"
+          git config user.email "Khoro2001@users.noreply.github.com"
+          git add seeds/places.json
+          git diff --cached --quiet || (git commit -m "Refresh Cape Town suburbs from OpenStreetMap" && git push)
