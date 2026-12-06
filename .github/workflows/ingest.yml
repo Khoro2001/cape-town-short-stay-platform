@@ -1,0 +1,27 @@
+name: Ingest Cape Town releases
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python pipeline/discover.py manifest.json && cat manifest.json
+      - name: Download the latest release's raw files
+        run: |
+          d=$(python -c "import json;print(sorted(json.load(open('manifest.json'))['releases'])[-1])")
+          mkdir -p raw/$d
+          for f in data/listings.csv.gz data/calendar.csv.gz data/reviews.csv.gz visualisations/neighbourhoods.geojson visualisations/neighbourhoods.csv; do
+            curl -sSfL -A "cape-town-short-stay-platform" -o raw/$d/$(basename $f) "https://data.insideairbnb.com/south-africa/wc/cape-town/$d/$f" || echo "missing $f"
+          done
+          ls -la raw/$d
+      - name: Fetch rand exchange rates
+        run: curl -sSf "https://api.frankfurter.app/latest?from=ZAR&to=USD,EUR,GBP" | tee raw/fx.json || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raw
+          retention-days: 5
+          path: |
+            raw/
+            manifest.json
