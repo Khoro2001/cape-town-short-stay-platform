@@ -16,4 +16,4 @@ jobs:
           git config user.name "Khoro2001"
           git config user.email "Khoro2001@users.noreply.github.com"
           git add seeds/places.json
-          git diff --cached --quiet || (git commit -m "Refresh Cape Town suburbs from OpenStreetMap" && git push)
+          git diff --cached --quiet || (git commit -m "Refresh Cape Town suburbs from GeoNames" && git push)
