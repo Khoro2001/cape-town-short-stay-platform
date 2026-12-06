@@ -31,6 +31,7 @@ def main(out: Path):
                 places.append({"name": row[1], "kind": code, "lat": round(lat, 5), "lon": round(lon, 5),
                                "population": int(row[14] or 0), "geonameid": int(row[0])})
     places.sort(key=lambda p: p["name"])
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps({"source": "GeoNames (CC BY 4.0), https://www.geonames.org", "places": places}, indent=1))
     print(len(places), "places")
 
