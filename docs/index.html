@@ -3,10 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com" data-theme>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin data-theme>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" data-theme>
 <title>Table Bay Stays | Cape Town Short-Stay Platform</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script id="chart-theme">if (window.Chart) { Chart.defaults.font.family = "Manrope, system-ui, sans-serif"; Chart.defaults.color = "#5E6B76"; Chart.defaults.borderColor = "rgba(15,42,58,.08)"; }</script>
 <style>
   :root { --ink:#14212B; --muted:#5E6B76; --line:#E1E6EA; --bg:#F3F5F6; --card:#fff; --nav:#0F2A3A;
           --sea:#1F7A8C; --sea2:#7FB8C4; --protea:#C2456B; --good:#23845A; --amber:#C98A12; --bad:#C0453A; }
@@ -106,6 +110,20 @@
     .form label { flex: 1 1 140px; }
     .form input, .form select { width: 100% !important; }
   }
+</style>
+<style id="theme">
+  body { font-family:Manrope, system-ui, sans-serif; background:#EEF3F5; }
+  nav { background:linear-gradient(180deg, #0F2A3A 0%, #12384D 70%, #1A4B63 100%); }
+  nav .brand { font-size:19px; font-weight:800; letter-spacing:-.01em; }
+  nav::after { content:""; display:block; height:70px; margin:18px -12px -18px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 228 70' preserveAspectRatio='none'%3E%3Cpath d='M0 70 L0 52 L18 40 L34 30 L46 24 L60 21 L150 19 L162 22 L176 30 L190 34 L204 44 L216 52 L228 56 L228 70 Z' fill='%231F7A8C' fill-opacity='.55'/%3E%3Cpath d='M0 70 L0 62 C40 56 80 66 120 60 C160 54 200 64 228 60 L228 70 Z' fill='%237FB8C4' fill-opacity='.35'/%3E%3C/svg%3E") bottom/100% 100% no-repeat; }
+  .top h1 { font-weight:800; letter-spacing:-.02em; font-size:22px; }
+  .kpi { border:0; border-radius:14px; box-shadow:0 1px 0 #D6E0E5; }
+  .kpi .v { font-weight:800; letter-spacing:-.02em; }
+  .card { border:0; border-radius:14px; box-shadow:0 1px 0 #D6E0E5; }
+  .card h2 { font-weight:800; letter-spacing:-.01em; }
+  .col { background:#E1EAEE; }
+  @media (max-width:760px) { nav::after { display:none; } }
 </style>
 </head>
 <body>
@@ -305,7 +323,7 @@ const pct = (v, dp = 0) => v == null ? "–" : (v * 100).toFixed(dp) + "%";
 const num = v => v == null ? "–" : Math.round(v).toLocaleString("en-ZA");
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 const fmtDate = s => new Date(s).toLocaleDateString("en-ZA", { day:"numeric", month:"short", year:"numeric" });
-Chart.defaults.font.family = 'Inter, "Segoe UI", system-ui, sans-serif'; Chart.defaults.color = "#5E6B76";
+Chart.defaults.font.family = 'Manrope, system-ui, sans-serif'; Chart.defaults.color = "#5E6B76";
 
 function chart(id, cfg) { if (charts[id]) charts[id].destroy(); charts[id] = new Chart(document.getElementById(id), cfg); }
 
