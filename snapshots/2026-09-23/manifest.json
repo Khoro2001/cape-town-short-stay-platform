@@ -1,0 +1,26 @@
+{
+  "release": "2026-09-23",
+  "source": "https://insideairbnb.com/get-the-data/",
+  "archived_at": "2026-12-06T13:17:52+00:00",
+  "files": {
+    "listings.csv.gz": {
+      "bytes": 16380806,
+      "sha256": "d8d05c7453e3a08aa40727a519cac87cdd793e74fcf20adae45c70a6fb2bce37",
+      "rows": 27760
+    },
+    "calendar.csv.gz": {
+      "bytes": 24275129,
+      "sha256": "6c3208b9629650e386cc98657ad20571b1763dcd297539a4a7300b4b962bf6d1",
+      "rows": 10132401
+    },
+    "reviews.csv.gz": {
+      "bytes": 84269501,
+      "sha256": "a355ed5a85e7a42bfc1b77440fc93edac2b42bd43d28abf0204113cef4417a3d",
+      "rows": 768995
+    },
+    "neighbourhoods.geojson": {
+      "bytes": 1653032,
+      "sha256": "c7b6afcc96dc324b5c6c99d2c1c0b8c904a5157a4f2c91c59558f44064eb499a"
+    }
+  }
+}
