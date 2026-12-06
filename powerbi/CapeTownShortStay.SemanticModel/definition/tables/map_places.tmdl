@@ -1,0 +1,79 @@
+table map_places
+	lineageTag: 4f7583df-0d18-5eff-a269-b028165e2d42
+
+	column osm
+		dataType: string
+		lineageTag: 3b22790b-2d6b-5bfd-8ffc-44fe2000a990
+		summarizeBy: none
+		sourceColumn: osm
+
+		annotation SummarizationSetBy = User
+
+	column group_name
+		dataType: string
+		lineageTag: 0fc059fc-d79c-5434-9fb1-fa13b1fafec5
+		summarizeBy: none
+		sourceColumn: group_name
+
+		annotation SummarizationSetBy = User
+
+	column kind
+		dataType: string
+		lineageTag: fc13f572-8077-5cca-977b-e539f2b5719f
+		summarizeBy: none
+		sourceColumn: kind
+
+		annotation SummarizationSetBy = User
+
+	column name
+		dataType: string
+		lineageTag: 62a079cd-8972-59c9-8d0f-965473713c0b
+		summarizeBy: none
+		sourceColumn: name
+
+		annotation SummarizationSetBy = User
+
+	column lat
+		dataType: double
+		lineageTag: 5f15212c-2dd0-5344-9014-4e57cab61c06
+		summarizeBy: none
+		sourceColumn: lat
+
+		annotation SummarizationSetBy = User
+
+	column lon
+		dataType: double
+		lineageTag: a20149d3-ef88-5bcc-af83-fa9038b9b684
+		summarizeBy: none
+		sourceColumn: lon
+
+		annotation SummarizationSetBy = User
+
+	column stars
+		dataType: string
+		lineageTag: 2b928b11-cb9d-50c6-934f-245cdf2926c8
+		summarizeBy: none
+		sourceColumn: stars
+
+		annotation SummarizationSetBy = User
+
+	column rooms
+		dataType: int64
+		lineageTag: 1f98b28c-9468-521f-a057-a70fb9d75339
+		summarizeBy: none
+		sourceColumn: rooms
+
+		annotation SummarizationSetBy = User
+
+	partition map_places = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/cape-town-short-stay-platform/main/powerbi/data/map_places.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Selected = Table.SelectColumns(Promoted, {"osm", "group_name", "kind", "name", "lat", "lon", "stars", "rooms"}, MissingField.UseNull),
+				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
+				    Typed = Table.TransformColumnTypes(Blanks, {{"osm", type text}, {"group_name", type text}, {"kind", type text}, {"name", type text}, {"lat", type number}, {"lon", type number}, {"stars", type text}, {"rooms", Int64.Type}}, "en-US")
+				in
+				    Typed
+

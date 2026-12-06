@@ -6,10 +6,11 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation PBI_QueryOrder = ["listings", "suburbs", "portfolio", "opportunities", "monthly_reviews", "forward_by_month", "review_themes", "host_segments", "quality"]
+annotation PBI_QueryOrder = ["listings", "suburbs", "map_places", "portfolio", "opportunities", "monthly_reviews", "forward_by_month", "review_themes", "host_segments", "quality"]
 
 ref table listings
 ref table suburbs
+ref table map_places
 ref table portfolio
 ref table opportunities
 ref table monthly_reviews

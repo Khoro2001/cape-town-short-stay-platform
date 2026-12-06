@@ -33,6 +33,9 @@ jobs:
         run: python -m pytest -q tests
       - name: Live exchange rates
         run: python pipeline/fx.py docs/data/fx.json
+      - name: Live map data (OpenStreetMap)
+        run: python pipeline/osm.py docs/data/osm_places.json
+        continue-on-error: true
       - name: Load new releases, build silver and gold, check quality
         run: python pipeline/transform.py bronze warehouse/ct.duckdb docs/data powerbi/data
       - name: Save the warehouse

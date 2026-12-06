@@ -35,6 +35,16 @@ def load_reference(con: duckdb.DuckDBPyConnection) -> None:
     con.execute("create or replace table ref.places (name varchar, lat double, lon double, population int)")
     con.executemany("insert into ref.places values (?, ?, ?, ?)", rows)
 
+    # Live map data from OpenStreetMap (refreshed daily). An empty table keeps the build
+    # working before the first fetch.
+    con.execute("""create or replace table ref.osm_places (
+        osm varchar, grp varchar, kind varchar, name varchar, lat double, lon double, stars varchar, rooms int)""")
+    osm = ROOT / "docs/data/osm_places.json"
+    if osm.exists():
+        con.executemany("insert into ref.osm_places values (?, ?, ?, ?, ?, ?, ?, ?)",
+                        [(p["osm"], p["group"], p["kind"], p["name"], p["lat"], p["lon"], p["stars"], p["rooms"])
+                         for p in json.loads(osm.read_text())["places"]])
+
     props = json.loads((SEEDS / "portfolio.json").read_text())["properties"]
     con.execute("""create or replace table ref.portfolio (
         id varchar, name varchar, suburb varchar, room_type varchar, bedrooms int,
@@ -136,7 +146,9 @@ def publish(con, out: Path, csv_out: Path, quality: list[dict], stats: dict) -> 
     dump("listings", {"columns": cols, "rows": [list(r) for r in data]})
 
     tables = {
-        "suburbs": "select * from gold.suburb_kpis order by listings desc",
+        "suburbs": "select k.*, m.* exclude (suburb) from gold.suburb_kpis k "
+                   "left join gold.suburb_map_context m using (suburb) order by k.listings desc",
+        "map_places": "select osm, grp as group_name, kind, name, lat, lon, stars, rooms from ref.osm_places",
         "comp_stats": "select * from gold.comp_stats order by suburb, room_type, bed_band",
         "monthly_reviews": "select * from gold.monthly_reviews order by month",
         "forward_by_month": "select * from gold.forward_by_month order by month, suburb nulls first",
@@ -150,7 +162,8 @@ def publish(con, out: Path, csv_out: Path, quality: list[dict], stats: dict) -> 
     }
     for name, sql in tables.items():
         data = rows(con, sql)
-        dump(name, data)
+        if name != "map_places":  # the map file is published as fetched
+            dump(name, data)
         if data:
             with open(csv_out / f"{name}.csv", "w", newline="") as fh:
                 w = csv.DictWriter(fh, fieldnames=list(data[0]))
@@ -191,6 +204,7 @@ def publish(con, out: Path, csv_out: Path, quality: list[dict], stats: dict) -> 
             "listings": "Inside Airbnb, Cape Town (CC BY 4.0), https://insideairbnb.com",
             "suburbs": "GeoNames (CC BY 4.0), https://www.geonames.org",
             "fx": "Frankfurter (European Central Bank reference rates), https://frankfurter.dev",
+            "map": "OpenStreetMap contributors (ODbL), via the Overpass API",
         },
     })
 

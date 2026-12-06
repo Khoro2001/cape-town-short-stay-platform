@@ -154,6 +154,48 @@
               },
               "queryRef": "suburbs.multi_listing_host_share",
               "nativeQueryRef": "multi_listing_host_share"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "suburbs"
+                    }
+                  },
+                  "Property": "hotels_2km"
+                }
+              },
+              "queryRef": "suburbs.hotels_2km",
+              "nativeQueryRef": "hotels_2km"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "suburbs"
+                    }
+                  },
+                  "Property": "attractions_2km"
+                }
+              },
+              "queryRef": "suburbs.attractions_2km",
+              "nativeQueryRef": "attractions_2km"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "suburbs"
+                    }
+                  },
+                  "Property": "km_to_beach"
+                }
+              },
+              "queryRef": "suburbs.km_to_beach",
+              "nativeQueryRef": "km_to_beach"
             }
           ]
         }

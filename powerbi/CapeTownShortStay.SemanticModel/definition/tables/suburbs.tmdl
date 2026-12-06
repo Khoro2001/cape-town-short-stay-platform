@@ -119,15 +119,47 @@ table suburbs
 
 		annotation SummarizationSetBy = User
 
+	column hotels_2km
+		dataType: int64
+		lineageTag: 9f5cdee4-d96e-5779-ba99-6ef004ce0344
+		summarizeBy: none
+		sourceColumn: hotels_2km
+
+		annotation SummarizationSetBy = User
+
+	column guest_houses_2km
+		dataType: int64
+		lineageTag: 1edd99e0-9d2f-55f0-b3bb-30721f1a6316
+		summarizeBy: none
+		sourceColumn: guest_houses_2km
+
+		annotation SummarizationSetBy = User
+
+	column attractions_2km
+		dataType: int64
+		lineageTag: f5a00354-d7a5-57cd-97fb-e1bfd1e91aa9
+		summarizeBy: none
+		sourceColumn: attractions_2km
+
+		annotation SummarizationSetBy = User
+
+	column km_to_beach
+		dataType: double
+		lineageTag: d75716f1-4b9b-5e32-8f7e-08b234e50f3d
+		summarizeBy: none
+		sourceColumn: km_to_beach
+
+		annotation SummarizationSetBy = User
+
 	partition suburbs = m
 		mode: import
 		source =
 				let
 				    Source = Csv.Document(Web.Contents("https://raw.githubusercontent.com/Khoro2001/cape-town-short-stay-platform/main/powerbi/data/suburbs.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
 				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
-				    Selected = Table.SelectColumns(Promoted, {"suburb", "listings", "active_listings", "entire_home_share", "median_price", "median_nights_booked", "est_revenue_zar", "avg_rating", "licensed_share", "multi_listing_host_share", "forward_unavailable_90", "reviews_12m", "lat", "lon"}, MissingField.UseNull),
+				    Selected = Table.SelectColumns(Promoted, {"suburb", "listings", "active_listings", "entire_home_share", "median_price", "median_nights_booked", "est_revenue_zar", "avg_rating", "licensed_share", "multi_listing_host_share", "forward_unavailable_90", "reviews_12m", "lat", "lon", "hotels_2km", "guest_houses_2km", "attractions_2km", "km_to_beach"}, MissingField.UseNull),
 				    Blanks = Table.ReplaceValue(Selected, "", null, Replacer.ReplaceValue, Table.ColumnNames(Selected)),
-				    Typed = Table.TransformColumnTypes(Blanks, {{"suburb", type text}, {"listings", Int64.Type}, {"active_listings", Int64.Type}, {"entire_home_share", type number}, {"median_price", type number}, {"median_nights_booked", type number}, {"est_revenue_zar", type number}, {"avg_rating", type number}, {"licensed_share", type number}, {"multi_listing_host_share", type number}, {"forward_unavailable_90", type number}, {"reviews_12m", Int64.Type}, {"lat", type number}, {"lon", type number}}, "en-US")
+				    Typed = Table.TransformColumnTypes(Blanks, {{"suburb", type text}, {"listings", Int64.Type}, {"active_listings", Int64.Type}, {"entire_home_share", type number}, {"median_price", type number}, {"median_nights_booked", type number}, {"est_revenue_zar", type number}, {"avg_rating", type number}, {"licensed_share", type number}, {"multi_listing_host_share", type number}, {"forward_unavailable_90", type number}, {"reviews_12m", Int64.Type}, {"lat", type number}, {"lon", type number}, {"hotels_2km", Int64.Type}, {"guest_houses_2km", Int64.Type}, {"attractions_2km", Int64.Type}, {"km_to_beach", type number}}, "en-US")
 				in
 				    Typed
 

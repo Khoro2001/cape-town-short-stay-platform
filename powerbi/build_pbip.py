@@ -44,7 +44,9 @@ TABLES = {
                  ("comp_p50", d), ("comp_level", s)],
     "suburbs": [("suburb", s), ("listings", i), ("active_listings", i), ("entire_home_share", d), ("median_price", d),
                 ("median_nights_booked", d), ("est_revenue_zar", d), ("avg_rating", d), ("licensed_share", d),
-                ("multi_listing_host_share", d), ("forward_unavailable_90", d), ("reviews_12m", i), ("lat", d), ("lon", d)],
+                ("multi_listing_host_share", d), ("forward_unavailable_90", d), ("reviews_12m", i), ("lat", d), ("lon", d),
+                ("hotels_2km", i), ("guest_houses_2km", i), ("attractions_2km", i), ("km_to_beach", d)],
+    "map_places": [("osm", s), ("group_name", s), ("kind", s), ("name", s), ("lat", d), ("lon", d), ("stars", s), ("rooms", i)],
     "portfolio": [("id", s), ("name", s), ("suburb", s), ("room_type", s), ("bedrooms", i), ("nightly_rate", d), ("owner", s),
                   ("fee_pct", d), ("since", dt), ("bed_band", s), ("comps", i), ("comp_level", s), ("comp_p25", d),
                   ("comp_p50", d), ("comp_p75", d), ("comp_nights", d), ("forward_unavailable_90", d)],
@@ -256,7 +258,7 @@ PAGES = {
         visual("tableSuburbs", "tableEx", 20, 96, 1240, 604, {"Values": [
             col(SB, "suburb"), col(SB, "listings"), col(SB, "active_listings"), col(SB, "entire_home_share"), col(SB, "median_price"),
             col(SB, "median_nights_booked"), col(SB, "est_revenue_zar"), col(SB, "forward_unavailable_90"), col(SB, "avg_rating"),
-            col(SB, "multi_listing_host_share")]}, "Suburb scorecard"),
+            col(SB, "multi_listing_host_share"), col(SB, "hotels_2km"), col(SB, "attractions_2km"), col(SB, "km_to_beach")]}, "Suburb scorecard"),
     ]),
     "portfolio": ("Portfolio", [
         slicer("slicerOwner", 20, 16, 240, 64, PF, "owner", "Owner"),

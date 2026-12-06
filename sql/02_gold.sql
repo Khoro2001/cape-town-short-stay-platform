@@ -97,6 +97,23 @@ select l.suburb,
 from l left join f using (suburb) left join rv using (suburb)
 group by l.suburb;
 
+-- Live map context per suburb from OpenStreetMap: competing hotels and guest houses
+-- nearby, attractions within 2 km, and the distance to the nearest named beach.
+create or replace table gold.suburb_map_context as
+with d as (
+    select c.suburb, o.grp, o.kind,
+           2 * 6371 * asin(sqrt(pow(sin(radians(o.lat - c.lat) / 2), 2) +
+               cos(radians(c.lat)) * cos(radians(o.lat)) * pow(sin(radians(o.lon - c.lon) / 2), 2))) as km
+    from gold.suburb_centres c cross join ref.osm_places o
+)
+select c.suburb,
+       count(*) filter (where d.grp = 'accommodation' and d.kind = 'Hotel' and d.km <= 2)           as hotels_2km,
+       count(*) filter (where d.grp = 'accommodation' and d.kind <> 'Hotel' and d.km <= 2)          as guest_houses_2km,
+       count(*) filter (where d.grp = 'attraction' and d.km <= 2)                                    as attractions_2km,
+       round(min(d.km) filter (where d.grp = 'beach'), 1)                                            as km_to_beach
+from gold.suburb_centres c left join d using (suburb)
+group by c.suburb;
+
 -- Monthly demand: reviews are left after a stay, so their count per month tracks stays.
 create or replace table gold.monthly_reviews as
 select date_trunc('month', review_date)::date as month, count(*) as reviews,
