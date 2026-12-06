@@ -1,27 +1,33 @@
 name: Ingest Cape Town releases
-on: workflow_dispatch
+on:
+  schedule:
+    - cron: "41 4 * * *"       # daily: picks up a new Inside Airbnb release the day it is published
+  workflow_dispatch: {}
 permissions:
-  contents: read
+  contents: write
+concurrency:
+  group: ingest
+  cancel-in-progress: false
 jobs:
   ingest:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python pipeline/discover.py manifest.json && cat manifest.json
-      - name: Download the latest release's raw files
+      - name: Check out the bronze archive
         run: |
-          d=$(python -c "import json;print(sorted(json.load(open('manifest.json'))['releases'])[-1])")
-          mkdir -p raw/$d
-          for f in data/listings.csv.gz data/calendar.csv.gz data/reviews.csv.gz visualisations/neighbourhoods.geojson visualisations/neighbourhoods.csv; do
-            curl -sSfL -A "cape-town-short-stay-platform" -o raw/$d/$(basename $f) "https://data.insideairbnb.com/south-africa/wc/cape-town/$d/$f" || echo "missing $f"
-          done
-          ls -la raw/$d
-      - name: Fetch rand exchange rates
-        run: curl -sSf "https://api.frankfurter.app/latest?from=ZAR&to=USD,EUR,GBP" | tee raw/fx.json || true
-      - uses: actions/upload-artifact@v4
-        with:
-          name: raw
-          retention-days: 5
-          path: |
-            raw/
-            manifest.json
+          if git ls-remote --exit-code origin refs/heads/bronze; then
+            git fetch --depth=1 origin bronze && git worktree add bronze origin/bronze
+            git -C bronze checkout -B bronze
+          else
+            git worktree add --orphan -b bronze bronze
+          fi
+      - name: Archive any new release (contract-checked)
+        working-directory: pipeline
+        run: python ingest.py ../bronze
+      - name: Commit new releases to the bronze branch
+        working-directory: bronze
+        run: |
+          git config user.name "Khoro2001"
+          git config user.email "Khoro2001@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -m "Archive Inside Airbnb Cape Town release(s)" && git push origin bronze)
