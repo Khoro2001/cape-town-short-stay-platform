@@ -135,7 +135,7 @@ themes(theme, mention, complaint) as (values
     ('Views',           'view',                                          'no view'),
     ('Power & load-shedding','load ?shedding|power cut|power outage|outage|inverter|generator|backup power', 'power cut|power outage|outage|no power|no electricity'),
     ('Wi-Fi',           'wifi|wi-fi|internet',                           'slow (wifi|wi-fi|internet)|no (wifi|wi-fi|internet)|(wifi|wi-fi|internet) (was|is) (slow|poor|bad|not working)'),
-    ('Noise',           'noise|noisy|quiet|loud',                        'noisy|loud|noise'),
+    ('Noise',           'noise|noisy|quiet|loud',                        'noisy|too loud|loud music|street noise|traffic noise|construction noise|noise from|hear everything'),
     ('Safety & security','safe|secure|security',                         'unsafe|not safe|break-in|broken into|stolen|theft'),
     ('Parking',         'parking|garage',                                'no parking|parking (was|is) (difficult|hard|a problem)'),
     ('Value',           'value|price|worth',                             'overpriced|not worth|expensive'),
@@ -169,6 +169,8 @@ left join gold.listing_forward f using (listing_id)
 join gold.suburb_kpis k on k.suburb = a.suburb
 where a.host_listing_count = 1
   and (a.price_zar < p.comp_p25 or a.rating < 4.6)
+  -- far below comps usually means a different product, not a mispriced one
+  and a.price_zar >= 0.5 * p.comp_p50
   and k.forward_unavailable_90 >= (select median(forward_unavailable_90) from gold.suburb_kpis)
   and a.room_type = 'Entire home/apt';
 

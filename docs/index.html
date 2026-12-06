@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table Bay Stays | Cape Town Short-Stay Platform</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root { --ink:#14212B; --muted:#5E6B76; --line:#E1E6EA; --bg:#F3F5F6; --card:#fff; --nav:#0F2A3A;
+          --sea:#1F7A8C; --sea2:#7FB8C4; --protea:#C2456B; --good:#23845A; --amber:#C98A12; --bad:#C0453A; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; color:var(--ink); background:var(--bg); display:flex; min-height:100vh; }
+  nav { width:228px; flex:none; background:var(--nav); color:#CFDCE3; padding:18px 12px; position:sticky; top:0; height:100vh; overflow:auto; align-self:flex-start; }
+  nav .brand { color:#fff; font-weight:700; font-size:17px; padding:4px 10px 2px; }
+  nav .tag { font-size:12px; color:#8FB0BF; padding:0 10px 16px; line-height:1.4; }
+  nav a { display:flex; justify-content:space-between; align-items:center; color:#CFDCE3; text-decoration:none; padding:9px 10px; border-radius:8px; font-size:14px; margin-bottom:2px; }
+  nav a:hover { background:#173B50; } nav a.on { background:var(--sea); color:#fff; }
+  nav a .count { font-size:11px; background:#244B61; color:#DDEAF0; border-radius:10px; padding:1px 7px; }
+  nav .fresh { font-size:12px; color:#8FB0BF; padding:16px 10px 0; line-height:1.5; border-top:1px solid #21445A; margin-top:14px; }
+  .wrap { flex:1; min-width:0; }
+  .top { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 26px; background:#fff; border-bottom:1px solid var(--line); position:sticky; top:0; z-index:1000; }
+  .top h1 { margin:0; font-size:20px; } .top .sub { margin:2px 0 0; }
+  .top .right { display:flex; gap:8px; align-items:center; font-size:13px; color:var(--muted); }
+  main { padding:20px 26px 40px; max-width:1380px; }
+  section { display:none; } section.on { display:block; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px; margin-bottom:16px; }
+  .card h2 { margin:0 0 4px; font-size:16px; }
+  .sub { color:var(--muted); font-size:13px; margin:0 0 12px; line-height:1.45; }
+  .grid { display:grid; gap:16px; } .g2 { grid-template-columns:1fr 1fr; } .g32 { grid-template-columns:3fr 2fr; } .g23 { grid-template-columns:2fr 3fr; }
+  .kpis { display:grid; grid-template-columns:repeat(6, 1fr); gap:12px; margin-bottom:16px; }
+  .kpi { background:#fff; border:1px solid var(--line); border-radius:12px; padding:13px 14px 11px; }
+  .kpi .l { font-size:12px; color:var(--muted); } .kpi .v { font-size:23px; font-weight:700; margin:4px 0 2px; } .kpi .n { font-size:12px; color:var(--muted); }
+  .chart { position:relative; height:280px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th { text-align:left; color:var(--muted); font-weight:600; border-bottom:1px solid var(--line); padding:7px 6px; cursor:default; white-space:nowrap; }
+  th.sort { cursor:pointer; } th.sort:hover { color:var(--ink); }
+  td { border-bottom:1px solid #EEF1F3; padding:7px 6px; vertical-align:top; }
+  .r { text-align:right; font-variant-numeric:tabular-nums; }
+  .scroll { max-height:520px; overflow:auto; }
+  .pill { display:inline-block; font-size:11px; padding:2px 8px; border-radius:20px; background:#EEF2F4; color:var(--muted); white-space:nowrap; }
+  .pill.under { background:#FBE9D2; color:#8A5A0B; } .pill.over { background:#F8E1DE; color:#93302A; } .pill.ok { background:#DFF2E8; color:#17663F; }
+  .pill.err { background:#F8E1DE; color:#93302A; } .pill.warn { background:#FBF0D6; color:#7A5A0A; }
+  select, input, textarea, button { font:inherit; font-size:13px; }
+  select, input, textarea { border:1px solid #CBD3D9; border-radius:8px; padding:7px 9px; background:#fff; color:var(--ink); }
+  button { border:0; border-radius:8px; padding:8px 13px; background:var(--sea); color:#fff; cursor:pointer; }
+  button.ghost { background:#EEF3F5; color:var(--ink); } button:hover { filter:brightness(.95); }
+  .form { display:flex; flex-wrap:wrap; gap:10px; align-items:end; margin-bottom:12px; }
+  .form label { display:flex; flex-direction:column; gap:4px; font-size:12px; color:var(--muted); }
+  #map { height:560px; border-radius:10px; }
+  .bar { height:10px; border-radius:6px; background:#E8EDF0; position:relative; margin:22px 0 8px; }
+  .bar .band { position:absolute; top:0; bottom:0; background:var(--sea2); border-radius:6px; }
+  .bar .mark { position:absolute; top:-7px; width:3px; height:24px; background:var(--protea); border-radius:2px; }
+  .bar .mid { position:absolute; top:-3px; width:2px; height:16px; background:var(--nav); }
+  .big { font-size:28px; font-weight:700; }
+  .kanban { display:grid; grid-template-columns:repeat(5, minmax(200px, 1fr)); gap:12px; overflow-x:auto; }
+  .col { background:#E9EEF1; border-radius:12px; padding:10px; min-height:420px; }
+  .col h3 { margin:2px 4px 10px; font-size:13px; display:flex; justify-content:space-between; }
+  .col.drag { outline:2px dashed var(--sea); }
+  .lead { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px; margin-bottom:8px; font-size:12.5px; cursor:grab; }
+  .lead b { font-size:13px; display:block; margin-bottom:3px; }
+  .lead .meta { color:var(--muted); line-height:1.45; }
+  .lead .gap { color:var(--good); font-weight:600; }
+  .task { display:flex; gap:10px; align-items:flex-start; padding:9px 4px; border-bottom:1px solid #EEF1F3; font-size:13px; }
+  .task.done span.t { text-decoration:line-through; color:var(--muted); }
+  .task .due { margin-left:auto; color:var(--muted); white-space:nowrap; } .task .due.late { color:var(--bad); font-weight:600; }
+  .drawer { position:fixed; right:0; top:0; bottom:0; width:420px; background:#fff; box-shadow:-8px 0 30px rgba(0,0,0,.12); z-index:2000; padding:20px; overflow:auto; display:none; }
+  .drawer.on { display:block; }
+  .note { background:#F6F8F9; border-radius:8px; padding:8px 10px; margin-bottom:6px; font-size:12.5px; }
+  .note small { color:var(--muted); display:block; }
+  .report h3 { margin:18px 0 6px; font-size:15px; }
+  .lineage { display:flex; gap:8px; align-items:stretch; flex-wrap:wrap; }
+  .lineage div { flex:1; min-width:150px; background:#F2F6F8; border-radius:10px; padding:10px 12px; font-size:12.5px; line-height:1.45; }
+  .lineage b { display:block; color:var(--sea); margin-bottom:3px; }
+  a { color:#1C6E82; }
+  @media print { nav, .top, .noprint { display:none !important; } body { background:#fff; } .card { border:0; } section { display:none !important; } section.on { display:block !important; } }
+  @media (max-width:1100px) { body { display:block; } nav { width:auto; height:auto; position:static; } .kpis { grid-template-columns:repeat(2,1fr); } .g2, .g32, .g23 { grid-template-columns:1fr; } .drawer { width:100%; } }
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand">Table Bay Stays</div>
+  <div class="tag">Short-stay management CRM for Cape Town, on Inside Airbnb market data</div>
+  <a href="#overview" data-s="overview">Market overview</a>
+  <a href="#map" data-s="map">Suburb map</a>
+  <a href="#pricing" data-s="pricing">Pricing tool</a>
+  <a href="#portfolio" data-s="portfolio">Portfolio <span class="count" id="nPortfolio"></span></a>
+  <a href="#leads" data-s="leads">Owner leads <span class="count" id="nLeads"></span></a>
+  <a href="#tasks" data-s="tasks">Tasks <span class="count" id="nTasks"></span></a>
+  <a href="#guests" data-s="guests">Guest insights</a>
+  <a href="#report" data-s="report">Owner report</a>
+  <a href="#data" data-s="data">Data &amp; quality</a>
+  <div class="fresh" id="fresh"></div>
+</nav>
+<div class="wrap">
+  <div class="top">
+    <div><h1 id="title">Market overview</h1><p class="sub" id="subtitle"></p></div>
+    <div class="right">Show prices in
+      <select id="ccy"><option>ZAR</option><option>USD</option><option>EUR</option><option>GBP</option></select>
+      <span id="fxnote"></span>
+    </div>
+  </div>
+  <main>
+
+  <!-- OVERVIEW -->
+  <section id="s-overview">
+    <div class="kpis" id="kpis"></div>
+    <div class="grid g2">
+      <div class="card"><h2>Guest stays by month</h2>
+        <p class="sub">Reviews left each month across Cape Town. Guests review after a stay, so this tracks how many stays happen.</p>
+        <div class="chart"><canvas id="cMonthly"></canvas></div></div>
+      <div class="card"><h2>What is already booked ahead</h2>
+        <p class="sub">Share of nights already unavailable (booked or blocked by the host) in each coming month, from the latest calendar.</p>
+        <div class="chart"><canvas id="cForward"></canvas></div></div>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h2>Who supplies the market</h2>
+        <p class="sub">Hosts grouped by how many listings they run. Single-listing owners are the pool a management company signs.</p>
+        <div class="chart"><canvas id="cHosts"></canvas></div></div>
+      <div class="card"><h2>Busiest suburbs</h2>
+        <p class="sub">Active listings and how full the next 90 days already are.</p>
+        <div class="scroll" style="max-height:280px"><table id="tTopSuburbs"></table></div></div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section id="s-map">
+    <div class="card">
+      <div class="form">
+        <label>Colour suburbs by
+          <select id="mapMetric">
+            <option value="median_price">Median nightly price</option>
+            <option value="forward_unavailable_90">Next 90 days already booked</option>
+            <option value="median_nights_booked">Nights booked a year (median)</option>
+            <option value="multi_listing_host_share">Share run by multi-listing hosts</option>
+          </select></label>
+        <label><span>&nbsp;</span><span><input type="checkbox" id="showLeads" checked> Show owner leads</span></label>
+      </div>
+      <div id="map"></div>
+      <p class="sub" style="margin-top:8px">Circle size is the number of listings. Each listing is placed in its nearest named suburb from the GeoNames gazetteer. Click a suburb for its scorecard.</p>
+    </div>
+    <div class="card"><h2>All suburbs</h2><p class="sub">Click a column to sort.</p>
+      <div class="scroll"><table id="tSuburbs"></table></div></div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="s-pricing">
+    <div class="grid g23">
+      <div class="card">
+        <h2>Price a property</h2>
+        <p class="sub">Compares a nightly rate with active listings of the same type and size nearby (listed in the last year with a review in the last 12 months).</p>
+        <div class="form">
+          <label>Suburb <select id="pSuburb"></select></label>
+          <label>Type <select id="pType"><option>Entire home/apt</option><option>Private room</option></select></label>
+          <label>Bedrooms <select id="pBeds"><option value="0-1">Studio or 1</option><option>2</option><option>3</option><option>4</option><option value="5+">5 or more</option></select></label>
+          <label>Your nightly rate (R) <input id="pRate" type="number" value="2000" step="50" style="width:120px"></label>
+        </div>
+        <div id="pOut"></div>
+      </div>
+      <div class="card">
+        <h2>Comparable listings</h2>
+        <p class="sub">The real listings behind the comparison, cheapest first. Links open the public listing.</p>
+        <div class="scroll" style="max-height:430px"><table id="tComps"></table></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="s-portfolio">
+    <div class="kpis" id="pfKpis"></div>
+    <div class="card">
+      <h2>Managed properties against the market</h2>
+      <p class="sub">The 30 properties and owners are fictional. Every comparison is real: each rate is checked against current Cape Town listings of the same type and size. Click a row to change the rate.</p>
+      <div class="scroll"><table id="tPortfolio"></table></div>
+    </div>
+  </section>
+
+  <!-- LEADS -->
+  <section id="s-leads">
+    <div class="card noprint">
+      <h2>Owner-acquisition pipeline</h2>
+      <p class="sub">Leads are real active Cape Town listings run by single-listing hosts, priced below their comps or rated under 4.6, in suburbs where the next 90 days are filling faster than the city median. The revenue gap is what the listing would add a year at the comp median price with its current bookings. Drag cards between stages; notes and stages are saved in this browser. Host names are never shown.</p>
+      <div class="form">
+        <label>Suburb <select id="lSuburb"><option value="">All</option></select></label>
+        <label>Search <input id="lSearch" placeholder="listing name or id"></label>
+        <label>Show <select id="lLimit"><option value="15">top 15 new</option><option value="40">top 40 new</option><option value="400">all new</option></select></label>
+      </div>
+    </div>
+    <div class="kanban" id="kanban"></div>
+  </section>
+
+  <!-- TASKS -->
+  <section id="s-tasks">
+    <div class="card">
+      <h2>Tasks</h2>
+      <p class="sub">Follow-ups for leads and properties. Saved in this browser.</p>
+      <div class="form">
+        <label>Task <input id="tText" style="width:320px" placeholder="e.g. Send pricing proposal"></label>
+        <label>Linked to <select id="tLink"></select></label>
+        <label>Due <input id="tDue" type="date"></label>
+        <button id="tAdd">Add task</button>
+      </div>
+      <div id="taskList"></div>
+    </div>
+  </section>
+
+  <!-- GUESTS -->
+  <section id="s-guests">
+    <div class="card">
+      <div class="form"><label>Suburb <select id="gSuburb"><option value="">All of Cape Town</option></select></label></div>
+      <div class="grid g2">
+        <div><h2>What guests talk about</h2>
+          <p class="sub">Share of reviews in the last 24 months that mention each topic.</p>
+          <div class="chart" style="height:340px"><canvas id="cThemes"></canvas></div></div>
+        <div><h2>What guests complain about</h2>
+          <p class="sub">Of the reviews that mention a topic, the share that raise it as a problem (for example "dirty", "noisy", "no hot water", "power outage").</p>
+          <div class="chart" style="height:340px"><canvas id="cComplaints"></canvas></div></div>
+      </div>
+      <p class="sub" id="gNote"></p>
+    </div>
+  </section>
+
+  <!-- REPORT -->
+  <section id="s-report">
+    <div class="card noprint"><div class="form">
+      <label>Owner <select id="rOwner"></select></label>
+      <button id="rPrint" class="ghost">Print or save as PDF</button>
+    </div></div>
+    <div class="card report" id="reportBody"></div>
+  </section>
+
+  <!-- DATA -->
+  <section id="s-data">
+    <div class="card"><h2>How the data gets here</h2>
+      <div class="lineage">
+        <div><b>1. Discover</b>Checks Inside Airbnb every day for a new Cape Town release.</div>
+        <div><b>2. Bronze</b>Downloads it, checks the columns and row counts, and archives the raw files with checksums on the <code>bronze</code> branch.</div>
+        <div><b>3. Silver</b>DuckDB types and cleans every release, maps listings to suburbs, tracks price changes between releases (SCD type 2) and loads only new reviews.</div>
+        <div><b>4. Gold</b>Comps, forward calendar, suburb scorecards, review themes, leads and portfolio pricing.</div>
+        <div><b>5. Quality gate</b>Publishing stops if any error-level rule fails.</div>
+        <div><b>6. Live</b>Rand exchange rates refresh every weekday.</div>
+      </div></div>
+    <div class="grid g2">
+      <div class="card"><h2>Quality checks, latest run</h2><table id="tQuality"></table></div>
+      <div class="card"><h2>Rand exchange rates</h2><p class="sub">1 rand in each currency, European Central Bank reference rates.</p><div class="chart" style="height:240px"><canvas id="cFx"></canvas></div></div>
+    </div>
+    <div class="card"><h2>Price changes tracked between releases</h2><p class="sub" id="histNote"></p><div class="scroll" style="max-height:300px"><table id="tHistory"></table></div></div>
+    <div class="card"><h2>Sources</h2><div id="sources" class="sub"></div></div>
+  </section>
+
+  </main>
+</div>
+
+<div class="drawer" id="drawer"></div>
+
+<script>
+const D = {};
+const files = ["meta","suburbs","comp_stats","monthly_reviews","forward_by_month","host_segments","review_themes","opportunities","portfolio","listing_history","fx"];
+const store = { get(k, d) { try { return JSON.parse(localStorage.getItem("tbs." + k)) ?? d; } catch (e) { return d; } },
+                set(k, v) { try { localStorage.setItem("tbs." + k, JSON.stringify(v)); } catch (e) {} } };
+let ccy = store.get("ccy", "ZAR");
+const charts = {};
+const SECTIONS = { overview:"Market overview", map:"Suburb map", pricing:"Pricing tool", portfolio:"Portfolio", leads:"Owner leads",
+                   tasks:"Tasks", guests:"Guest insights", report:"Owner report", data:"Data & quality" };
+const STAGES = ["New", "Contacted", "Proposal sent", "Signed", "Lost"];
+
+const rate = () => ccy === "ZAR" ? 1 : (D.fx.at(-1)[ccy] || 1);
+const sym = { ZAR:"R", USD:"$", EUR:"€", GBP:"£" };
+const money = (v, dp = 0) => v == null ? "–" : sym[ccy] + (v * rate()).toLocaleString("en-ZA", { maximumFractionDigits: dp, minimumFractionDigits: dp });
+const big = v => { if (v == null) return "–"; const x = v * rate(); return sym[ccy] + (x >= 1e9 ? (x/1e9).toFixed(2) + "bn" : x >= 1e6 ? (x/1e6).toFixed(1) + "m" : Math.round(x).toLocaleString("en-ZA")); };
+const pct = (v, dp = 0) => v == null ? "–" : (v * 100).toFixed(dp) + "%";
+const num = v => v == null ? "–" : Math.round(v).toLocaleString("en-ZA");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const fmtDate = s => new Date(s).toLocaleDateString("en-ZA", { day:"numeric", month:"short", year:"numeric" });
+Chart.defaults.font.family = 'Inter, "Segoe UI", system-ui, sans-serif'; Chart.defaults.color = "#5E6B76";
+
+function chart(id, cfg) { if (charts[id]) charts[id].destroy(); charts[id] = new Chart(document.getElementById(id), cfg); }
+
+function sortable(tableId, rows, cols, opts = {}) {
+  const t = document.getElementById(tableId);
+  let key = opts.key, dir = opts.dir || -1;
+  function draw() {
+    const r = key ? [...rows].sort((a, b) => ((a[key] ?? -1e15) > (b[key] ?? -1e15) ? 1 : -1) * dir) : rows;
+    t.innerHTML = "<tr>" + cols.map(c => `<th class="${c.r ? "r " : ""}${c.k ? "sort" : ""}" data-k="${c.k || ""}">${c.h}${key === c.k ? (dir > 0 ? " ▲" : " ▼") : ""}</th>`).join("") + "</tr>" +
+      r.slice(0, opts.limit || 2000).map(x => `<tr ${opts.click ? `data-id="${esc(x[opts.idKey])}" style="cursor:pointer"` : ""}>` +
+        cols.map(c => `<td class="${c.r ? "r" : ""}">${c.f ? c.f(x) : esc(x[c.k])}</td>`).join("") + "</tr>").join("");
+    t.querySelectorAll("th.sort").forEach(th => th.onclick = () => { const k = th.dataset.k; dir = key === k ? -dir : -1; key = k; draw(); });
+    if (opts.click) t.querySelectorAll("tr[data-id]").forEach(tr => tr.onclick = () => opts.click(tr.dataset.id));
+  }
+  draw();
+}
+
+/* ---------- comps ---------- */
+const bandOf = b => b == null || b <= 1 ? "0-1" : b >= 5 ? "5+" : String(b);
+function comps(suburb, type, band) { return D.comp_stats.find(c => c.suburb === suburb && c.room_type === type && c.bed_band === band); }
+function position(r, c) {
+  if (!c) return { cls:"", label:"no comps" };
+  if (r < c.p25) return { cls:"under", label:"underpriced" };
+  if (r > c.p75) return { cls:"over", label:"overpriced" };
+  return { cls:"ok", label:"in market range" };
+}
+
+/* ---------- overview ---------- */
+function renderOverview() {
+  const m = D.meta, s = D.suburbs;
+  const city = D.comp_stats;
+  const active = s.reduce((a, x) => a + x.active_listings, 0);
+  const rev = s.reduce((a, x) => a + (x.est_revenue_zar || 0), 0);
+  const fwd = D.forward_by_month.filter(x => x.suburb == null);
+  const next3 = fwd.slice(1, 4);
+  const fwd90 = next3.reduce((a, x) => a + x.unavailable_share * x.nights, 0) / next3.reduce((a, x) => a + x.nights, 0);
+  const allPrices = s.filter(x => x.median_price).map(x => [x.median_price, x.active_listings]);
+  const last12 = D.monthly_reviews.slice(-12).reduce((a, x) => a + x.reviews, 0);
+  const prev12 = D.monthly_reviews.slice(-24, -12).reduce((a, x) => a + x.reviews, 0);
+  const ent = D.comp_stats.find(c => c.suburb === "City Centre" && c.room_type === "Entire home/apt" && c.bed_band === "2");
+  document.getElementById("kpis").innerHTML = [
+    ["Listings", num(m.listings), `${num(m.active_listings)} active with a price`],
+    ["Active listings", num(active), "reviewed in the last 12 months"],
+    ["Market revenue", big(rev), "a year, Inside Airbnb estimate"],
+    ["Stays, last 12 months", num(last12), `${last12 >= prev12 ? "+" : ""}${pct(last12 / prev12 - 1, 1)} on the year before (reviews)`],
+    ["Booked ahead", pct(fwd90), "of nights in the next 3 months"],
+    ["Hosts with 1 listing", pct(D.host_segments[0].listings / D.host_segments.reduce((a, x) => a + x.listings, 0)), "of listings: the owner pool"],
+  ].map(k => `<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="n">${k[2]}</div></div>`).join("");
+
+  const mr = D.monthly_reviews;
+  chart("cMonthly", { type:"line", data:{ labels: mr.map(x => x.month.slice(0, 7)),
+    datasets:[{ label:"Reviews", data: mr.map(x => x.reviews), borderColor:"#1F7A8C", backgroundColor:"rgba(31,122,140,.12)", fill:true, pointRadius:0, tension:.25 }] },
+    options:{ maintainAspectRatio:false, plugins:{ legend:{ display:false } }, scales:{ x:{ ticks:{ maxTicksLimit:10 } }, y:{ beginAtZero:true } } } });
+  chart("cForward", { type:"bar", data:{ labels: fwd.map(x => new Date(x.month).toLocaleDateString("en-ZA", { month:"short", year:"2-digit" })),
+    datasets:[{ data: fwd.map(x => x.unavailable_share * 100), backgroundColor: fwd.map((x, i) => i === 0 ? "#B9C7CF" : "#1F7A8C"), borderRadius:4 }] },
+    options:{ maintainAspectRatio:false, plugins:{ legend:{ display:false }, tooltip:{ callbacks:{ label: c => c.raw.toFixed(1) + "% of nights unavailable" } } },
+      scales:{ y:{ beginAtZero:true, max:100, ticks:{ callback: v => v + "%" } } } } });
+  const hs = D.host_segments;
+  chart("cHosts", { type:"bar", data:{ labels: hs.map(x => x.segment === "1 listing" ? "1 listing" : x.segment + " listings"),
+    datasets:[{ label:"Listings", data: hs.map(x => x.listings), backgroundColor:"#1F7A8C", borderRadius:4 },
+              { label:"Hosts", data: hs.map(x => x.hosts), backgroundColor:"#C2456B", borderRadius:4 }] },
+    options:{ maintainAspectRatio:false, scales:{ y:{ beginAtZero:true } } } });
+  const top = [...s].sort((a, b) => b.active_listings - a.active_listings).slice(0, 20);
+  sortable("tTopSuburbs", top, [
+    { h:"Suburb", k:"suburb" }, { h:"Active", k:"active_listings", r:1, f:x => num(x.active_listings) },
+    { h:"Median price", k:"median_price", r:1, f:x => money(x.median_price) },
+    { h:"Next 90 days booked", k:"forward_unavailable_90", r:1, f:x => pct(x.forward_unavailable_90) },
+    { h:"Rating", k:"avg_rating", r:1 }]);
+}
+
+/* ---------- map ---------- */
+let map, layer, leadLayer;
+function color(v, lo, hi) {
+  const t = Math.max(0, Math.min(1, (v - lo) / (hi - lo || 1)));
+  const a = [214, 234, 238], b = [15, 42, 58];
+  return `rgb(${a.map((x, i) => Math.round(x + (b[i] - x) * t)).join(",")})`;
+}
+function renderMap() {
+  if (!map) {
+    map = L.map("map", { scrollWheelZoom:false }).setView([-33.96, 18.48], 11);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom:18, attribution:"&copy; OpenStreetMap contributors &copy; CARTO" }).addTo(map);
+    document.getElementById("mapMetric").onchange = drawMap;
+    document.getElementById("showLeads").onchange = drawMap;
+  }
+  drawMap();
+  setTimeout(() => map.invalidateSize(), 50);
+  sortable("tSuburbs", D.suburbs, [
+    { h:"Suburb", k:"suburb" }, { h:"Listings", k:"listings", r:1, f:x => num(x.listings) }, { h:"Active", k:"active_listings", r:1, f:x => num(x.active_listings) },
+    { h:"Entire homes", k:"entire_home_share", r:1, f:x => pct(x.entire_home_share) }, { h:"Median price", k:"median_price", r:1, f:x => money(x.median_price) },
+    { h:"Nights booked / yr", k:"median_nights_booked", r:1, f:x => num(x.median_nights_booked) }, { h:"Revenue / yr", k:"est_revenue_zar", r:1, f:x => big(x.est_revenue_zar) },
+    { h:"Next 90 days", k:"forward_unavailable_90", r:1, f:x => pct(x.forward_unavailable_90) }, { h:"Rating", k:"avg_rating", r:1 },
+    { h:"Licensed", k:"licensed_share", r:1, f:x => pct(x.licensed_share) }, { h:"Multi-listing hosts", k:"multi_listing_host_share", r:1, f:x => pct(x.multi_listing_host_share) }],
+    { key:"listings", click: id => openSuburb(id), idKey:"suburb" });
+}
+function drawMap() {
+  const k = document.getElementById("mapMetric").value;
+  const vals = D.suburbs.filter(s => s[k] != null && s.listings >= 10).map(s => s[k]).sort((a, b) => a - b);
+  const lo = vals[Math.floor(vals.length * .05)], hi = vals[Math.floor(vals.length * .95)];
+  if (layer) layer.remove(); if (leadLayer) leadLayer.remove();
+  layer = L.layerGroup(D.suburbs.filter(s => s.listings >= 3).map(s => L.circleMarker([s.lat, s.lon], {
+      radius: 3 + Math.sqrt(s.listings) * .55, weight:1, color:"#fff", fillOpacity:.85, fillColor: s[k] == null ? "#ccc" : color(s[k], lo, hi) })
+    .bindTooltip(`<b>${esc(s.suburb)}</b><br>${num(s.listings)} listings · ${money(s.median_price)} median<br>${pct(s.forward_unavailable_90)} of next 90 days booked`)
+    .on("click", () => openSuburb(s.suburb)))).addTo(map);
+  if (document.getElementById("showLeads").checked) {
+    const leads = store.get("leads", {});
+    leadLayer = L.layerGroup(D.opportunities.slice(0, 150).map(o => L.circleMarker([o.lat, o.lon], { radius:4, weight:1, color:"#fff", fillColor:"#C2456B", fillOpacity:1 })
+      .bindTooltip(`<b>Lead: ${esc(o.listing_name)}</b><br>${esc(o.suburb)} · ${money(o.price_zar)} vs ${money(o.comp_p50)} comps<br>${(leads[o.listing_id] || {}).stage || "New"}`))).addTo(map);
+  }
+}
+function openSuburb(name) {
+  const s = D.suburbs.find(x => x.suburb === name); if (!s) return;
+  const themes = D.review_themes.filter(t => t.suburb === name && t.mentions >= 5).sort((a, b) => b.complaints / b.mentions - a.complaints / a.mentions).slice(0, 4);
+  const rows = ["0-1", "2", "3", "4", "5+"].map(b => comps(name, "Entire home/apt", b)).filter(Boolean);
+  drawer(`<h2 style="margin-top:0">${esc(name)}</h2>
+    <p class="sub">${num(s.listings)} listings, ${num(s.active_listings)} active · ${pct(s.entire_home_share)} entire homes · rated ${s.avg_rating ?? "–"}</p>
+    <div class="kpis" style="grid-template-columns:1fr 1fr">
+      <div class="kpi"><div class="l">Median price</div><div class="v">${money(s.median_price)}</div></div>
+      <div class="kpi"><div class="l">Next 90 days booked</div><div class="v">${pct(s.forward_unavailable_90)}</div></div>
+      <div class="kpi"><div class="l">Nights booked a year</div><div class="v">${num(s.median_nights_booked)}</div></div>
+      <div class="kpi"><div class="l">Market revenue a year</div><div class="v">${big(s.est_revenue_zar)}</div></div></div>
+    <h3>Entire homes by size</h3>
+    <table><tr><th>Bedrooms</th><th class="r">Comps</th><th class="r">25th</th><th class="r">Median</th><th class="r">75th</th><th>Set</th></tr>
+    ${rows.map(c => `<tr><td>${c.bed_band}</td><td class="r">${c.comps}</td><td class="r">${money(c.p25)}</td><td class="r">${money(c.p50)}</td><td class="r">${money(c.p75)}</td><td><span class="pill">${c.comp_level}</span></td></tr>`).join("")}</table>
+    <h3>Top guest complaints here</h3>
+    ${themes.length ? themes.map(t => `<div class="note"><b>${t.theme}</b>: ${pct(t.complaints / t.mentions)} of ${num(t.mentions)} mentions are complaints</div>`).join("") : '<p class="sub">Too few reviews.</p>'}
+    <p><button onclick="location.hash='pricing';document.getElementById('pSuburb').value='${esc(name).replace(/'/g, "\\'")}';renderPricing();closeDrawer()">Price a property here</button></p>`);
+}
+function drawer(html) { const d = document.getElementById("drawer"); d.innerHTML = `<p style="text-align:right;margin:0"><button class="ghost" onclick="closeDrawer()">Close</button></p>` + html; d.classList.add("on"); }
+function closeDrawer() { document.getElementById("drawer").classList.remove("on"); }
+
+/* ---------- pricing ---------- */
+let listingsCache;
+async function listings() {
+  if (!listingsCache) {
+    const j = await (await fetch("data/listings.json")).json();
+    listingsCache = j.rows.map(r => Object.fromEntries(j.columns.map((c, i) => [c, r[i]])));
+  }
+  return listingsCache;
+}
+async function renderPricing() {
+  const sub = document.getElementById("pSuburb").value, type = document.getElementById("pType").value,
+        band = document.getElementById("pBeds").value, r = +document.getElementById("pRate").value / rate();
+  const c = comps(sub, type, band), out = document.getElementById("pOut");
+  if (!c) { out.innerHTML = '<p class="sub">Not enough comparable listings.</p>'; document.getElementById("tComps").innerHTML = ""; return; }
+  const p = position(r, c), lo = Math.min(c.p25 * .6, r * .9), hi = Math.max(c.p75 * 1.4, r * 1.1), x = v => ((v - lo) / (hi - lo) * 100).toFixed(1) + "%";
+  const nights = c.median_nights || 0;
+  out.innerHTML = `
+    <div style="display:flex;gap:28px;flex-wrap:wrap;align-items:baseline">
+      <div><div class="sub" style="margin:0">Comparable median</div><div class="big">${money(c.p50)}</div></div>
+      <div><div class="sub" style="margin:0">Middle half of the market</div><div class="big" style="font-size:20px">${money(c.p25)} – ${money(c.p75)}</div></div>
+      <div><span class="pill ${p.cls}" style="font-size:13px">${p.label}</span></div></div>
+    <div class="bar"><div class="band" style="left:${x(c.p25)};width:calc(${x(c.p75)} - ${x(c.p25)})"></div><div class="mid" style="left:${x(c.p50)}"></div><div class="mark" style="left:${x(r)}" title="Your rate"></div></div>
+    <p class="sub">Blue band: 25th to 75th percentile. Dark line: median. Pink: your rate. Based on ${c.comps} active listings (${c.comp_level === "suburb" ? "this suburb" : c.comp_level === "within 3 km" ? "this suburb and suburbs within 3 km" : "all of Cape Town: too few nearby"}).</p>
+    <table><tr><th></th><th class="r">Your rate</th><th class="r">At the median</th></tr>
+      <tr><td>Nights booked a year (typical for these comps)</td><td class="r">${num(nights)}</td><td class="r">${num(nights)}</td></tr>
+      <tr><td>Revenue a year at that occupancy</td><td class="r">${money(r * nights)}</td><td class="r">${money(c.p50 * nights)}</td></tr>
+      <tr><td>Typical rating of these comps</td><td class="r" colspan="2">${c.avg_rating ?? "–"}</td></tr></table>`;
+  const L = await listings(), near = new Set(c.comp_level === "suburb" ? [sub] : c.comp_level === "within 3 km" ? nearby(sub) : D.suburbs.map(s => s.suburb));
+  const list = L.filter(l => near.has(l.suburb) && l.room_type === type && bandOf(l.bedrooms) === band && l.reviews_ltm > 0 && l.price_zar >= 150 && l.price_zar <= 100000)
+                .sort((a, b) => a.price_zar - b.price_zar);
+  sortable("tComps", list, [
+    { h:"Listing", k:"listing_id", f:x => `<a href="https://www.airbnb.com/rooms/${x.listing_id}" target="_blank" rel="noopener">${x.listing_id}</a>` },
+    { h:"Suburb", k:"suburb" }, { h:"Beds", k:"bedrooms", r:1 }, { h:"Sleeps", k:"accommodates", r:1 },
+    { h:"Price", k:"price_zar", r:1, f:x => money(x.price_zar) }, { h:"Rating", k:"rating", r:1 },
+    { h:"Nights / yr", k:"est_nights_booked", r:1 }, { h:"Next 90 days", k:"unavailable_90", r:1, f:x => pct(x.unavailable_90) }], { limit:300 });
+}
+function nearby(sub) {
+  const s = D.suburbs.find(x => x.suburb === sub), R = 6371, rad = Math.PI / 180;
+  return D.suburbs.filter(o => { const dLat = (o.lat - s.lat) * rad, dLon = (o.lon - s.lon) * rad;
+    const a = Math.sin(dLat/2)**2 + Math.cos(s.lat*rad) * Math.cos(o.lat*rad) * Math.sin(dLon/2)**2; return 2 * R * Math.asin(Math.sqrt(a)) <= 3; }).map(o => o.suburb);
+}
+
+/* ---------- portfolio ---------- */
+function portfolioRows() {
+  const over = store.get("rates", {});
+  return D.portfolio.map(p => {
+    const rateNow = over[p.id] ?? p.nightly_rate, c = p.comp_p50 ? { p25:p.comp_p25, p50:p.comp_p50, p75:p.comp_p75 } : null;
+    const pos = position(rateNow, c), nights = p.comp_nights || 0;
+    const target = pos.cls === "under" ? p.comp_p25 : pos.cls === "over" ? p.comp_p75 : rateNow;
+    return { ...p, rate: rateNow, pos, nights, revenue: rateNow * nights, upside: Math.max(target - rateNow, 0) * nights, fee: rateNow * nights * p.fee_pct / 100 };
+  });
+}
+function renderPortfolio() {
+  const rows = portfolioRows();
+  const under = rows.filter(r => r.pos.cls === "under"), over = rows.filter(r => r.pos.cls === "over");
+  document.getElementById("pfKpis").innerHTML = [
+    ["Properties", rows.length, `${new Set(rows.map(r => r.owner)).size} owners`],
+    ["Projected revenue", big(rows.reduce((a, r) => a + r.revenue, 0)), "a year at comp occupancy"],
+    ["Management fees", big(rows.reduce((a, r) => a + r.fee, 0)), "a year"],
+    ["Underpriced", under.length, `${big(under.reduce((a, r) => a + r.upside, 0))} a year left on the table`],
+    ["Overpriced", over.length, "above the 75th percentile: bookings at risk"],
+    ["In range", rows.length - under.length - over.length, "between the 25th and 75th"],
+  ].map(k => `<div class="kpi"><div class="l">${k[0]}</div><div class="v">${k[1]}</div><div class="n">${k[2]}</div></div>`).join("");
+  sortable("tPortfolio", rows, [
+    { h:"Property", k:"name", f:x => `<b>${esc(x.name)}</b><br><span class="sub">${x.id} · ${esc(x.owner)}</span>` },
+    { h:"Suburb", k:"suburb" }, { h:"Beds", k:"bedrooms", r:1 },
+    { h:"Our rate", k:"rate", r:1, f:x => money(x.rate) },
+    { h:"Comp range", k:"comp_p50", r:1, f:x => `${money(x.comp_p25)} – ${money(x.comp_p75)}<br><span class="sub">median ${money(x.comp_p50)} · ${x.comps} comps, ${x.comp_level}</span>` },
+    { h:"Position", k:"rate", f:x => `<span class="pill ${x.pos.cls}">${x.pos.label}</span>` },
+    { h:"Next 90 days (suburb)", k:"forward_unavailable_90", r:1, f:x => pct(x.forward_unavailable_90) },
+    { h:"Revenue / yr", k:"revenue", r:1, f:x => money(x.revenue) },
+    { h:"Upside / yr", k:"upside", r:1, f:x => x.upside ? `<b style="color:var(--good)">${money(x.upside)}</b>` : "–" }],
+    { key:"upside", click: id => editRate(id), idKey:"id" });
+}
+function editRate(id) {
+  const p = portfolioRows().find(r => r.id === id);
+  drawer(`<h2 style="margin-top:0">${esc(p.name)}</h2><p class="sub">${esc(p.suburb)} · ${p.bedrooms} bedrooms · owner ${esc(p.owner)} · ${p.fee_pct}% fee since ${fmtDate(p.since)}</p>
+    <div class="form"><label>Nightly rate (R) <input id="newRate" type="number" step="50" value="${p.rate}"></label>
+    <button onclick="saveRate('${p.id}')">Save</button><button class="ghost" onclick="saveRate('${p.id}', true)">Reset</button></div>
+    <p class="sub">Comparable median ${money(p.comp_p50)}; middle half ${money(p.comp_p25)} – ${money(p.comp_p75)}.</p>
+    <p><button class="ghost" onclick="addTaskFor('${p.id}', 'Review rate with owner')">Add a task for this property</button></p>`);
+}
+function saveRate(id, reset) {
+  const r = store.get("rates", {}); if (reset) delete r[id]; else r[id] = +document.getElementById("newRate").value; store.set("rates", r);
+  closeDrawer(); renderPortfolio();
+}
+
+/* ---------- leads ---------- */
+function leadState() { return store.get("leads", {}); }
+function renderLeads() {
+  const st = leadState(), sub = document.getElementById("lSuburb").value, q = document.getElementById("lSearch").value.toLowerCase(),
+        limit = +document.getElementById("lLimit").value;
+  const all = D.opportunities.filter(o => (!sub || o.suburb === sub) && (!q || (o.listing_name || "").toLowerCase().includes(q) || String(o.listing_id).includes(q)));
+  const by = Object.fromEntries(STAGES.map(s => [s, []]));
+  all.forEach(o => by[(st[o.listing_id] || {}).stage || "New"].push(o));
+  by.New = by.New.slice(0, limit);
+  const k = document.getElementById("kanban");
+  k.innerHTML = STAGES.map(s => `<div class="col" data-stage="${s}"><h3>${s}<span class="pill">${by[s].length}</span></h3>` +
+    by[s].map(o => `<div class="lead" draggable="true" data-id="${o.listing_id}">
+      <b>${esc(o.listing_name)}</b>
+      <div class="meta">${esc(o.suburb)} · ${o.bedrooms ?? "–"} bed · rated ${o.rating ?? "–"}<br>
+      ${money(o.price_zar)} vs ${money(o.comp_p50)} comp median<br>
+      <span class="gap">+${money(o.revenue_gap_zar)} a year</span> · ${esc(o.reasons)}
+      ${(st[o.listing_id] || {}).notes?.length ? `<br>📝 ${st[o.listing_id].notes.length} note(s)` : ""}</div></div>`).join("") + "</div>").join("");
+  k.querySelectorAll(".lead").forEach(el => {
+    el.ondragstart = e => e.dataTransfer.setData("text/plain", el.dataset.id);
+    el.onclick = () => openLead(+el.dataset.id);
+  });
+  k.querySelectorAll(".col").forEach(col => {
+    col.ondragover = e => { e.preventDefault(); col.classList.add("drag"); };
+    col.ondragleave = () => col.classList.remove("drag");
+    col.ondrop = e => { e.preventDefault(); col.classList.remove("drag"); moveLead(+e.dataTransfer.getData("text/plain"), col.dataset.stage); };
+  });
+  counts();
+}
+function moveLead(id, stage) {
+  const st = leadState(); st[id] = { ...(st[id] || { notes: [] }), stage, moved: new Date().toISOString() };
+  (st[id].notes ||= []).push({ at: new Date().toISOString(), text: `Moved to ${stage}` });
+  store.set("leads", st); renderLeads();
+}
+function openLead(id) {
+  const o = D.opportunities.find(x => x.listing_id === id), s = leadState()[id] || { stage: "New", notes: [] };
+  drawer(`<h2 style="margin-top:0">${esc(o.listing_name)}</h2>
+    <p class="sub">Listing <a href="${esc(o.listing_url)}" target="_blank" rel="noopener">${o.listing_id}</a> · ${esc(o.suburb)} · ${esc(o.room_type)} · ${o.bedrooms ?? "–"} bedrooms</p>
+    <table>
+      <tr><td>Price now</td><td class="r">${money(o.price_zar)}</td></tr>
+      <tr><td>Comparable median</td><td class="r">${money(o.comp_p50)} (index ${o.price_index})</td></tr>
+      <tr><td>Rating · reviews last 12 months</td><td class="r">${o.rating ?? "–"} · ${o.reviews_ltm}</td></tr>
+      <tr><td>Nights booked last year (estimate)</td><td class="r">${num(o.est_nights_booked)}</td></tr>
+      <tr><td>Revenue last year (estimate)</td><td class="r">${money(o.est_revenue_zar)}</td></tr>
+      <tr><td>Next 90 days booked: listing · suburb</td><td class="r">${pct(o.unavailable_90)} · ${pct(o.suburb_unavailable_90)}</td></tr>
+      <tr><td><b>Revenue gap a year</b></td><td class="r"><b style="color:var(--good)">${money(o.revenue_gap_zar)}</b></td></tr></table>
+    <p class="sub">Why it's a lead: ${esc(o.reasons)}.</p>
+    <div class="form"><label>Stage <select id="ldStage">${STAGES.map(x => `<option ${x === s.stage ? "selected" : ""}>${x}</option>`).join("")}</select></label>
+      <button onclick="moveLead(${id}, document.getElementById('ldStage').value); openLead(${id})">Update</button></div>
+    <div class="form"><label style="flex:1">Note <textarea id="ldNote" rows="2" style="width:100%"></textarea></label><button onclick="addNote(${id})">Add note</button></div>
+    ${(s.notes || []).slice().reverse().map(n => `<div class="note"><small>${new Date(n.at).toLocaleString("en-ZA")}</small>${esc(n.text)}</div>`).join("")}
+    <p><button class="ghost" onclick="addTaskFor('L${id}', 'Contact owner of listing ${id}')">Add a follow-up task</button></p>`);
+}
+function addNote(id) {
+  const t = document.getElementById("ldNote").value.trim(); if (!t) return;
+  const st = leadState(); st[id] = st[id] || { stage: "New", notes: [] }; (st[id].notes ||= []).push({ at: new Date().toISOString(), text: t });
+  store.set("leads", st); openLead(id); renderLeads();
+}
+
+/* ---------- tasks ---------- */
+function seedTasks() {
+  const today = new Date(), d = n => new Date(today.getTime() + n * 864e5).toISOString().slice(0, 10);
+  const under = portfolioRows().filter(r => r.pos.cls === "under").slice(0, 2), lead = D.opportunities[0];
+  return [
+    ...under.map((p, i) => ({ id: "t" + i, text: `Raise rate on ${p.name} toward ${Math.round(p.comp_p25)}`, link: p.id, due: d(i + 1), done: false })),
+    { id: "t9", text: `Call owner of ${lead.listing_name}`, link: "L" + lead.listing_id, due: d(2), done: false },
+    { id: "t10", text: "Send December owner statements", link: "", due: d(5), done: false },
+  ];
+}
+function linkLabel(l) {
+  if (!l) return "General";
+  if (l.startsWith("L")) { const o = D.opportunities.find(x => x.listing_id === +l.slice(1)); return o ? "Lead: " + o.listing_name : "Lead " + l.slice(1); }
+  const p = D.portfolio.find(x => x.id === l); return p ? p.name : l;
+}
+function renderTasks() {
+  const tasks = store.get("tasks", null) || seedTasks(); store.set("tasks", tasks);
+  const today = new Date().toISOString().slice(0, 10);
+  document.getElementById("taskList").innerHTML = tasks.sort((a, b) => a.done - b.done || a.due.localeCompare(b.due)).map(t =>
+    `<div class="task ${t.done ? "done" : ""}"><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleTask('${t.id}')">
+      <span class="t">${esc(t.text)}<br><span class="sub">${esc(linkLabel(t.link))}</span></span>
+      <span class="due ${!t.done && t.due < today ? "late" : ""}">${t.due ? fmtDate(t.due) : ""}</span>
+      <button class="ghost" onclick="deleteTask('${t.id}')">Delete</button></div>`).join("") || '<p class="sub">No tasks.</p>';
+  document.getElementById("tLink").innerHTML = `<option value="">General</option>` + D.portfolio.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join("") +
+    Object.entries(leadState()).filter(([, v]) => v.stage !== "Lost").map(([k]) => `<option value="L${k}">${esc(linkLabel("L" + k))}</option>`).join("");
+  counts();
+}
+function addTaskFor(link, text) {
+  const tasks = store.get("tasks", []); tasks.push({ id: "t" + Date.now(), text, link, due: new Date(Date.now() + 2 * 864e5).toISOString().slice(0, 10), done: false });
+  store.set("tasks", tasks); closeDrawer(); location.hash = "tasks";
+}
+function toggleTask(id) { const t = store.get("tasks", []); const x = t.find(y => y.id === id); x.done = !x.done; store.set("tasks", t); renderTasks(); }
+function deleteTask(id) { store.set("tasks", store.get("tasks", []).filter(y => y.id !== id)); renderTasks(); }
+
+/* ---------- guests ---------- */
+function renderGuests() {
+  const sub = document.getElementById("gSuburb").value || null;
+  const t = D.review_themes.filter(x => x.suburb === sub).sort((a, b) => b.mentions - a.mentions);
+  const n = t[0]?.reviews || 0;
+  chart("cThemes", { type:"bar", data:{ labels: t.map(x => x.theme), datasets:[{ data: t.map(x => x.mentions / x.reviews * 100), backgroundColor:"#1F7A8C", borderRadius:4 }] },
+    options:{ indexAxis:"y", maintainAspectRatio:false, plugins:{ legend:{ display:false }, tooltip:{ callbacks:{ label: c => `${c.raw.toFixed(1)}% of reviews (${num(t[c.dataIndex].mentions)})` } } },
+      scales:{ x:{ ticks:{ callback: v => v + "%" } } } } });
+  const c = t.filter(x => x.mentions >= 10).sort((a, b) => b.complaints / b.mentions - a.complaints / a.mentions);
+  chart("cComplaints", { type:"bar", data:{ labels: c.map(x => x.theme), datasets:[{ data: c.map(x => x.complaints / x.mentions * 100), backgroundColor:"#C2456B", borderRadius:4 }] },
+    options:{ indexAxis:"y", maintainAspectRatio:false, plugins:{ legend:{ display:false }, tooltip:{ callbacks:{ label: k => `${k.raw.toFixed(1)}% of mentions (${num(c[k.dataIndex].complaints)} reviews)` } } },
+      scales:{ x:{ ticks:{ callback: v => v + "%" } } } } });
+  document.getElementById("gNote").textContent = `${num(n)} reviews from the last 24 months${sub ? " in " + sub : ""}. Topics are found with plain word patterns, so read them as signals rather than exact counts. Reviewer names are never loaded.`;
+}
+
+/* ---------- owner report ---------- */
+function renderReport() {
+  const sel = document.getElementById("rOwner");
+  if (!sel.options.length) sel.innerHTML = [...new Set(D.portfolio.map(p => p.owner))].sort().map(o => `<option>${esc(o)}</option>`).join("");
+  const owner = sel.value, rows = portfolioRows().filter(r => r.owner === owner);
+  const fwd = D.forward_by_month.filter(x => rows.some(r => r.suburb === x.suburb)).slice(0, 40);
+  const rev = rows.reduce((a, r) => a + r.revenue, 0), up = rows.reduce((a, r) => a + r.upside, 0), fee = rows.reduce((a, r) => a + r.fee, 0);
+  document.getElementById("reportBody").innerHTML = `
+    <p class="sub" style="margin:0">Table Bay Stays · owner report · market data from the ${fmtDate(D.meta.release)} release</p>
+    <h2 style="font-size:22px;margin:6px 0 4px">${esc(owner)}</h2>
+    <p>${rows.length} ${rows.length === 1 ? "property" : "properties"} under management. At today's rates and the occupancy typical for comparable listings, they would earn about <b>${money(rev)}</b> a year, of which our fee is ${money(fee)}.${up ? ` Moving the underpriced ${rows.filter(r => r.upside).length > 1 ? "properties" : "property"} into the market range would add about <b>${money(up)}</b> a year.` : ""}</p>
+    ${rows.map(r => `<h3>${esc(r.name)} <span class="pill ${r.pos.cls}">${r.pos.label}</span></h3>
+      <table><tr><td>Suburb · size</td><td class="r">${esc(r.suburb)} · ${r.bedrooms} bedrooms</td></tr>
+      <tr><td>Our nightly rate</td><td class="r">${money(r.rate)}</td></tr>
+      <tr><td>Comparable listings (${r.comps}, ${r.comp_level})</td><td class="r">median ${money(r.comp_p50)}, middle half ${money(r.comp_p25)} – ${money(r.comp_p75)}</td></tr>
+      <tr><td>Suburb: next 90 days already booked</td><td class="r">${pct(r.forward_unavailable_90)}</td></tr>
+      <tr><td>Recommendation</td><td class="r">${r.pos.cls === "under" ? `Raise toward ${money(r.comp_p25)}–${money(r.comp_p50)}` : r.pos.cls === "over" ? `Bring down toward ${money(r.comp_p75)} or add value (photos, amenities) to justify` : "Hold; review again with the next release"}</td></tr></table>`).join("")}
+    <h3>Guest themes in these suburbs</h3>
+    ${[...new Set(rows.map(r => r.suburb))].map(s => { const t = D.review_themes.filter(x => x.suburb === s && x.mentions >= 10).sort((a, b) => b.complaints / b.mentions - a.complaints / a.mentions)[0];
+      return t ? `<p>${esc(s)}: the most common complaint is <b>${t.theme.toLowerCase()}</b> (${pct(t.complaints / t.mentions)} of mentions).</p>` : ""; }).join("")}
+    <p class="sub">Comparable listings are active Cape Town listings of the same type and size on Inside Airbnb (CC BY 4.0). Revenue uses the median nights booked for those listings; it is an estimate, not a forecast.</p>`;
+}
+
+/* ---------- data ---------- */
+function renderData() {
+  sortable("tQuality", D.meta.quality, [{ h:"Rule", k:"rule" }, { h:"Severity", k:"severity", f:x => `<span class="pill ${x.severity === "error" ? "err" : "warn"}">${x.severity}</span>` },
+    { h:"Rows", k:"failures", r:1, f:x => x.failures ? `<b>${num(x.failures)}</b>` : '<span class="pill ok">pass</span>' }]);
+  const fx = D.fx;
+  chart("cFx", { type:"line", data:{ labels: fx.map(x => x.date), datasets: ["USD", "EUR", "GBP"].map((k, i) => ({ label:k, data: fx.map(x => x[k]), borderColor:["#1F7A8C", "#C2456B", "#0F2A3A"][i], pointRadius: fx.length > 20 ? 0 : 3 })) },
+    options:{ maintainAspectRatio:false } });
+  const h = D.listing_history;
+  document.getElementById("histNote").textContent = h.length ? `${num(new Set(h.map(x => x.listing_id)).size)} listings changed price, type, size, minimum stay, host or licence between releases.`
+    : `History starts with the ${fmtDate(D.meta.release)} release: changes appear here from the next Inside Airbnb release, which the pipeline picks up on its own.`;
+  sortable("tHistory", h, [{ h:"Listing", k:"listing_id" }, { h:"Version", k:"version", r:1 }, { h:"From", k:"valid_from" }, { h:"To", k:"valid_to", f:x => x.valid_to || "current" },
+    { h:"Price", k:"price_zar", r:1, f:x => money(x.price_zar) }, { h:"Type", k:"room_type" }, { h:"Beds", k:"bedrooms", r:1 }, { h:"Min nights", k:"minimum_nights", r:1 }]);
+  const m = D.meta;
+  document.getElementById("sources").innerHTML = Object.values(m.sources).map(s => esc(s)).join("<br>") +
+    `<br><br>Releases archived: ${m.releases_available.join(", ")}. Calendar covers ${fmtDate(m.calendar_from)} to ${fmtDate(m.calendar_to)} (${num(m.calendar_nights)} listing-nights). ${num(m.reviews)} reviews loaded.`;
+}
+
+/* ---------- shell ---------- */
+const renderers = { overview: renderOverview, map: renderMap, pricing: renderPricing, portfolio: renderPortfolio, leads: renderLeads, tasks: renderTasks, guests: renderGuests, report: renderReport, data: renderData };
+function counts() {
+  const st = leadState();
+  document.getElementById("nPortfolio").textContent = D.portfolio.length;
+  document.getElementById("nLeads").textContent = Object.values(st).filter(v => ["Contacted", "Proposal sent"].includes(v.stage)).length + " open";
+  document.getElementById("nTasks").textContent = (store.get("tasks", []) || []).filter(t => !t.done).length;
+}
+function route() {
+  const s = (location.hash || "#overview").slice(1).split("?")[0];
+  const id = SECTIONS[s] ? s : "overview";
+  document.querySelectorAll("section").forEach(x => x.classList.toggle("on", x.id === "s-" + id));
+  document.querySelectorAll("nav a").forEach(a => a.classList.toggle("on", a.dataset.s === id));
+  document.getElementById("title").textContent = SECTIONS[id];
+  closeDrawer();
+  renderers[id]();
+}
+async function init() {
+  await Promise.all(files.map(async f => { D[f] = await (await fetch(`data/${f}.json`)).json(); }));
+  const m = D.meta, fx = D.fx.at(-1);
+  document.getElementById("subtitle").textContent = `Cape Town · ${num(m.listings)} listings · Inside Airbnb release of ${fmtDate(m.release)}`;
+  document.getElementById("fresh").innerHTML = `<b style="color:#fff">Data</b><br>Market release: ${fmtDate(m.release)}<br>Pipeline run: ${new Date(m.built_at).toLocaleString("en-ZA")}<br>Exchange rates: ${fmtDate(fx.date)}<br>Quality: ${m.quality.filter(q => q.severity === "error" && q.failures).length ? "failed" : "all error checks pass"}`;
+  const ccySel = document.getElementById("ccy"); ccySel.value = ccy;
+  ccySel.onchange = () => { ccy = ccySel.value; store.set("ccy", ccy); document.getElementById("fxnote").textContent = ccy === "ZAR" ? "" : `R1 = ${sym[ccy]}${rate().toFixed(4)}`; route(); };
+  ccySel.onchange();
+  const subs = [...D.suburbs].filter(s => s.active_listings >= 5).map(s => s.suburb).sort();
+  document.getElementById("pSuburb").innerHTML = subs.map(s => `<option>${esc(s)}</option>`).join(""); document.getElementById("pSuburb").value = "Sea Point";
+  document.getElementById("lSuburb").innerHTML += [...new Set(D.opportunities.map(o => o.suburb))].sort().map(s => `<option>${esc(s)}</option>`).join("");
+  document.getElementById("gSuburb").innerHTML += subs.map(s => `<option>${esc(s)}</option>`).join("");
+  ["pSuburb", "pType", "pBeds", "pRate"].forEach(id => document.getElementById(id).oninput = renderPricing);
+  ["lSuburb", "lSearch", "lLimit"].forEach(id => document.getElementById(id).oninput = renderLeads);
+  document.getElementById("gSuburb").onchange = renderGuests;
+  document.getElementById("rOwner").onchange = renderReport;
+  document.getElementById("rPrint").onclick = () => window.print();
+  document.getElementById("tAdd").onclick = () => {
+    const text = document.getElementById("tText").value.trim(); if (!text) return;
+    const t = store.get("tasks", []); t.push({ id: "t" + Date.now(), text, link: document.getElementById("tLink").value, due: document.getElementById("tDue").value, done: false });
+    store.set("tasks", t); document.getElementById("tText").value = ""; renderTasks();
+  };
+  if (!store.get("leads", null)) {
+    const now = Date.now(), seed = {};
+    D.opportunities.slice(3, 9).forEach((o, i) => { const stage = ["Contacted", "Contacted", "Contacted", "Proposal sent", "Proposal sent", "Signed"][i];
+      seed[o.listing_id] = { stage, notes: [{ at: new Date(now - (6 - i) * 864e5).toISOString(), text: `Moved to ${stage}` }] }; });
+    store.set("leads", seed);
+  }
+  if (!store.get("tasks", null)) store.set("tasks", seedTasks());
+  window.onhashchange = route; counts(); route();
+}
+init();
+</script>
+</body>
+</html>
