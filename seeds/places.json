@@ -1,0 +1,3013 @@
+{
+ "source": "GeoNames (CC BY 4.0), https://www.geonames.org",
+ "places": [
+  {
+   "name": "Abbotsdale",
+   "kind": "PPL",
+   "lat": -33.48694,
+   "lon": 18.67583,
+   "population": 4507,
+   "geonameid": 12718864
+  },
+  {
+   "name": "Alphen",
+   "kind": "PPLX",
+   "lat": -34.01238,
+   "lon": 18.44618,
+   "population": 0,
+   "geonameid": 3370496
+  },
+  {
+   "name": "An-de-Waterkant",
+   "kind": "PPL",
+   "lat": -34.04672,
+   "lon": 18.36205,
+   "population": 0,
+   "geonameid": 3370478
+  },
+  {
+   "name": "Athlone",
+   "kind": "PPLX",
+   "lat": -33.96722,
+   "lon": 18.50214,
+   "population": 237414,
+   "geonameid": 3370356
+  },
+  {
+   "name": "Atlantis",
+   "kind": "PPL",
+   "lat": -33.56668,
+   "lon": 18.48335,
+   "population": 82736,
+   "geonameid": 3370352
+  },
+  {
+   "name": "Avonwood",
+   "kind": "PPLX",
+   "lat": -33.92535,
+   "lon": 18.57553,
+   "population": 0,
+   "geonameid": 11428490
+  },
+  {
+   "name": "Bailey\u2019s Cottage",
+   "kind": "PPL",
+   "lat": -34.11216,
+   "lon": 18.46613,
+   "population": 0,
+   "geonameid": 3370288
+  },
+  {
+   "name": "Bakoven",
+   "kind": "PPL",
+   "lat": -33.96045,
+   "lon": 18.38167,
+   "population": 0,
+   "geonameid": 3370234
+  },
+  {
+   "name": "Banghoek",
+   "kind": "PPL",
+   "lat": -33.91667,
+   "lon": 18.91667,
+   "population": 0,
+   "geonameid": 3370221
+  },
+  {
+   "name": "Bantry Bay",
+   "kind": "PPLX",
+   "lat": -33.928,
+   "lon": 18.379,
+   "population": 0,
+   "geonameid": 3370202
+  },
+  {
+   "name": "Belhar",
+   "kind": "PPL",
+   "lat": -33.94481,
+   "lon": 18.62701,
+   "population": 0,
+   "geonameid": 3370147
+  },
+  {
+   "name": "Belle Ombre",
+   "kind": "PPLX",
+   "lat": -34.01183,
+   "lon": 18.42965,
+   "population": 0,
+   "geonameid": 3370145
+  },
+  {
+   "name": "Bellville",
+   "kind": "PPL",
+   "lat": -33.90022,
+   "lon": 18.62847,
+   "population": 0,
+   "geonameid": 3370141
+  },
+  {
+   "name": "Bellville South",
+   "kind": "PPLX",
+   "lat": -33.92001,
+   "lon": 18.64282,
+   "population": 0,
+   "geonameid": 3370139
+  },
+  {
+   "name": "Belthorn",
+   "kind": "PPLX",
+   "lat": -33.98048,
+   "lon": 18.51244,
+   "population": 0,
+   "geonameid": 3370136
+  },
+  {
+   "name": "Belville",
+   "kind": "PPLX",
+   "lat": -33.89404,
+   "lon": 18.63486,
+   "population": 0,
+   "geonameid": 11054649
+  },
+  {
+   "name": "Bergvliet",
+   "kind": "PPLX",
+   "lat": -34.04746,
+   "lon": 18.4525,
+   "population": 3902,
+   "geonameid": 3370105
+  },
+  {
+   "name": "Betty\u2019s Bay",
+   "kind": "PPL",
+   "lat": -34.3535,
+   "lon": 18.91268,
+   "population": 1653,
+   "geonameid": 3370086
+  },
+  {
+   "name": "Big Bay",
+   "kind": "PPLX",
+   "lat": -33.79142,
+   "lon": 18.4584,
+   "population": 0,
+   "geonameid": 7506754
+  },
+  {
+   "name": "Bishop Lavis",
+   "kind": "PPLX",
+   "lat": -33.94728,
+   "lon": 18.57513,
+   "population": 0,
+   "geonameid": 3370046
+  },
+  {
+   "name": "Bishopscourt",
+   "kind": "PPLX",
+   "lat": -33.99109,
+   "lon": 18.44422,
+   "population": 0,
+   "geonameid": 3370045
+  },
+  {
+   "name": "Bloekombos",
+   "kind": "PPLX",
+   "lat": -33.84441,
+   "lon": 18.74988,
+   "population": 0,
+   "geonameid": 11204681
+  },
+  {
+   "name": "Blommendal",
+   "kind": "PPLX",
+   "lat": -33.888,
+   "lon": 18.652,
+   "population": 0,
+   "geonameid": 11205139
+  },
+  {
+   "name": "Blomtuin",
+   "kind": "PPL",
+   "lat": -33.88268,
+   "lon": 18.65207,
+   "population": 0,
+   "geonameid": 3369906
+  },
+  {
+   "name": "Blouberg",
+   "kind": "PPL",
+   "lat": -33.82672,
+   "lon": 18.51025,
+   "population": 0,
+   "geonameid": 7304326
+  },
+  {
+   "name": "Blouberg Strand",
+   "kind": "PPLX",
+   "lat": -33.82447,
+   "lon": 18.49779,
+   "population": 0,
+   "geonameid": 11054650
+  },
+  {
+   "name": "Bloubergstrand",
+   "kind": "PPL",
+   "lat": -33.803,
+   "lon": 18.465,
+   "population": 0,
+   "geonameid": 3369897
+  },
+  {
+   "name": "Bloubergsvlei",
+   "kind": "PPL",
+   "lat": -33.76667,
+   "lon": 18.5,
+   "population": 0,
+   "geonameid": 3369896
+  },
+  {
+   "name": "Blue Downs",
+   "kind": "PPL",
+   "lat": -33.98,
+   "lon": 18.687,
+   "population": 0,
+   "geonameid": 11205114
+  },
+  {
+   "name": "Bo Oakdale",
+   "kind": "PPL",
+   "lat": -33.88891,
+   "lon": 18.63692,
+   "population": 0,
+   "geonameid": 11398138
+  },
+  {
+   "name": "Bo-Kaap",
+   "kind": "PPL",
+   "lat": -33.92106,
+   "lon": 18.41508,
+   "population": 0,
+   "geonameid": 8030057
+  },
+  {
+   "name": "Bomakierie",
+   "kind": "PPLX",
+   "lat": -33.95,
+   "lon": 18.51667,
+   "population": 0,
+   "geonameid": 3369707
+  },
+  {
+   "name": "Bontheuwel",
+   "kind": "PPLX",
+   "lat": -33.95016,
+   "lon": 18.55445,
+   "population": 0,
+   "geonameid": 3369684
+  },
+  {
+   "name": "Bothasig",
+   "kind": "PPL",
+   "lat": -33.86042,
+   "lon": 18.54461,
+   "population": 0,
+   "geonameid": 3369576
+  },
+  {
+   "name": "Brackenfell",
+   "kind": "PPL",
+   "lat": -33.88427,
+   "lon": 18.69961,
+   "population": 0,
+   "geonameid": 3369536
+  },
+  {
+   "name": "Brakkefontein",
+   "kind": "PPL",
+   "lat": -33.63524,
+   "lon": 18.48193,
+   "population": 0,
+   "geonameid": 3369479
+  },
+  {
+   "name": "Bridgetown",
+   "kind": "PPLX",
+   "lat": -33.957,
+   "lon": 18.533,
+   "population": 0,
+   "geonameid": 3369317
+  },
+  {
+   "name": "Brightwater",
+   "kind": "PPL",
+   "lat": -34.2951,
+   "lon": 18.40085,
+   "population": 0,
+   "geonameid": 3369315
+  },
+  {
+   "name": "Briza",
+   "kind": "PPL",
+   "lat": -33.82264,
+   "lon": 18.48897,
+   "population": 0,
+   "geonameid": 11204814
+  },
+  {
+   "name": "Brooklands",
+   "kind": "PPL",
+   "lat": -34.17286,
+   "lon": 18.40072,
+   "population": 0,
+   "geonameid": 3369302
+  },
+  {
+   "name": "Brooklyn",
+   "kind": "PPLX",
+   "lat": -33.90982,
+   "lon": 18.48198,
+   "population": 0,
+   "geonameid": 3369300
+  },
+  {
+   "name": "Brookwood",
+   "kind": "PPL",
+   "lat": -34.1,
+   "lon": 18.4,
+   "population": 0,
+   "geonameid": 3369299
+  },
+  {
+   "name": "Browns Farms",
+   "kind": "PPL",
+   "lat": -34.00694,
+   "lon": 18.56682,
+   "population": 0,
+   "geonameid": 11203898
+  },
+  {
+   "name": "Burgundy Estate",
+   "kind": "PPL",
+   "lat": -33.83705,
+   "lon": 18.54742,
+   "population": 0,
+   "geonameid": 13665206
+  },
+  {
+   "name": "Cafda Village",
+   "kind": "PPLX",
+   "lat": -34.05998,
+   "lon": 18.4857,
+   "population": 0,
+   "geonameid": 3369183
+  },
+  {
+   "name": "Camphill Village",
+   "kind": "PPL",
+   "lat": -33.59156,
+   "lon": 18.5672,
+   "population": 0,
+   "geonameid": 3369171
+  },
+  {
+   "name": "Camps Bay",
+   "kind": "PPLX",
+   "lat": -33.95166,
+   "lon": 18.38437,
+   "population": 0,
+   "geonameid": 3369169
+  },
+  {
+   "name": "Cape Gate",
+   "kind": "PPLX",
+   "lat": -33.85231,
+   "lon": 18.69684,
+   "population": 0,
+   "geonameid": 7871282
+  },
+  {
+   "name": "Cape Town",
+   "kind": "PPLA",
+   "lat": -33.92584,
+   "lon": 18.42322,
+   "population": 4772846,
+   "geonameid": 3369157
+  },
+  {
+   "name": "Cape Winelands",
+   "kind": "PPL",
+   "lat": -33.5,
+   "lon": 19.0,
+   "population": 0,
+   "geonameid": 7668050
+  },
+  {
+   "name": "Century City",
+   "kind": "PPL",
+   "lat": -33.89115,
+   "lon": 18.51274,
+   "population": 4239,
+   "geonameid": 6942527
+  },
+  {
+   "name": "Chantecler",
+   "kind": "PPL",
+   "lat": -33.86214,
+   "lon": 18.65881,
+   "population": 0,
+   "geonameid": 11405427
+  },
+  {
+   "name": "Charleston Hill",
+   "kind": "PPLX",
+   "lat": -33.72458,
+   "lon": 18.98707,
+   "population": 0,
+   "geonameid": 3369117
+  },
+  {
+   "name": "Chatsworth",
+   "kind": "PPL",
+   "lat": -33.54778,
+   "lon": 18.58201,
+   "population": 4854,
+   "geonameid": 3369115
+  },
+  {
+   "name": "Chemory",
+   "kind": "PPL",
+   "lat": -34.11667,
+   "lon": 18.38333,
+   "population": 0,
+   "geonameid": 3369111
+  },
+  {
+   "name": "Claremont",
+   "kind": "PPL",
+   "lat": -33.98056,
+   "lon": 18.46528,
+   "population": 14531,
+   "geonameid": 3369098
+  },
+  {
+   "name": "Clareport",
+   "kind": "PPL",
+   "lat": -34.36667,
+   "lon": 18.88333,
+   "population": 0,
+   "geonameid": 3369096
+  },
+  {
+   "name": "Clifton",
+   "kind": "PPL",
+   "lat": -33.93684,
+   "lon": 18.37914,
+   "population": 0,
+   "geonameid": 3369090
+  },
+  {
+   "name": "Cloetesville",
+   "kind": "PPLX",
+   "lat": -33.91239,
+   "lon": 18.85507,
+   "population": 0,
+   "geonameid": 3369086
+  },
+  {
+   "name": "Clovelly",
+   "kind": "PPL",
+   "lat": -34.12487,
+   "lon": 18.43276,
+   "population": 0,
+   "geonameid": 3369083
+  },
+  {
+   "name": "Conradie",
+   "kind": "PPLX",
+   "lat": -33.93333,
+   "lon": 18.51667,
+   "population": 0,
+   "geonameid": 3369060
+  },
+  {
+   "name": "Constantia",
+   "kind": "PPL",
+   "lat": -34.03139,
+   "lon": 18.41833,
+   "population": 6922,
+   "geonameid": 3369056
+  },
+  {
+   "name": "Constantia Heights",
+   "kind": "PPL",
+   "lat": -34.0027,
+   "lon": 18.43497,
+   "population": 0,
+   "geonameid": 8181806
+  },
+  {
+   "name": "Cravenby",
+   "kind": "PPLX",
+   "lat": -33.92637,
+   "lon": 18.59358,
+   "population": 0,
+   "geonameid": 3369040
+  },
+  {
+   "name": "Crawford",
+   "kind": "PPLX",
+   "lat": -33.97856,
+   "lon": 18.50413,
+   "population": 0,
+   "geonameid": 3369039
+  },
+  {
+   "name": "Crawley",
+   "kind": "PPL",
+   "lat": -34.13333,
+   "lon": 18.38333,
+   "population": 0,
+   "geonameid": 3369037
+  },
+  {
+   "name": "Crossroads",
+   "kind": "PPLX",
+   "lat": -33.99445,
+   "lon": 18.59598,
+   "population": 0,
+   "geonameid": 3369035
+  },
+  {
+   "name": "Da Gama Park",
+   "kind": "PPL",
+   "lat": -34.15893,
+   "lon": 18.40221,
+   "population": 0,
+   "geonameid": 3369004
+  },
+  {
+   "name": "Dagbreek",
+   "kind": "PPL",
+   "lat": -34.13576,
+   "lon": 18.38357,
+   "population": 0,
+   "geonameid": 3368997
+  },
+  {
+   "name": "Dalsig",
+   "kind": "PPLX",
+   "lat": -33.9491,
+   "lon": 18.85846,
+   "population": 0,
+   "geonameid": 3368989
+  },
+  {
+   "name": "Danga",
+   "kind": "PPLX",
+   "lat": -33.95,
+   "lon": 18.51667,
+   "population": 0,
+   "geonameid": 3368978
+  },
+  {
+   "name": "De Grendel",
+   "kind": "PPL",
+   "lat": -33.84388,
+   "lon": 18.5682,
+   "population": 0,
+   "geonameid": 3368886
+  },
+  {
+   "name": "De Novo",
+   "kind": "PPL",
+   "lat": -33.84181,
+   "lon": 18.77091,
+   "population": 0,
+   "geonameid": 3368822
+  },
+  {
+   "name": "De Waterkant",
+   "kind": "PPL",
+   "lat": -33.91528,
+   "lon": 18.41667,
+   "population": 0,
+   "geonameid": 7302538
+  },
+  {
+   "name": "Delft South",
+   "kind": "PPLX",
+   "lat": -33.98918,
+   "lon": 18.6271,
+   "population": 0,
+   "geonameid": 11205081
+  },
+  {
+   "name": "Dido Valley",
+   "kind": "PPL",
+   "lat": -34.16687,
+   "lon": 18.41751,
+   "population": 0,
+   "geonameid": 3368750
+  },
+  {
+   "name": "Die Rand",
+   "kind": "PPLX",
+   "lat": -33.92421,
+   "lon": 18.85519,
+   "population": 0,
+   "geonameid": 11256876
+  },
+  {
+   "name": "Diep River",
+   "kind": "PPLX",
+   "lat": -34.03445,
+   "lon": 18.4651,
+   "population": 0,
+   "geonameid": 7871283
+  },
+  {
+   "name": "Dieprivier",
+   "kind": "PPLX",
+   "lat": -34.03829,
+   "lon": 18.46204,
+   "population": 0,
+   "geonameid": 3368643
+  },
+  {
+   "name": "Doordrift",
+   "kind": "PPLX",
+   "lat": -34.01915,
+   "lon": 18.45572,
+   "population": 0,
+   "geonameid": 3368538
+  },
+  {
+   "name": "Drieankerbaai",
+   "kind": "PPLX",
+   "lat": -33.90907,
+   "lon": 18.39574,
+   "population": 0,
+   "geonameid": 3368439
+  },
+  {
+   "name": "Dunoon",
+   "kind": "PPL",
+   "lat": -33.81842,
+   "lon": 18.54218,
+   "population": 0,
+   "geonameid": 3368255
+  },
+  {
+   "name": "Durbanville",
+   "kind": "PPL",
+   "lat": -33.83079,
+   "lon": 18.6486,
+   "population": 54286,
+   "geonameid": 3368254
+  },
+  {
+   "name": "Durbanville Hills",
+   "kind": "PPL",
+   "lat": -33.85,
+   "lon": 18.63333,
+   "population": 0,
+   "geonameid": 3368253
+  },
+  {
+   "name": "Edgemead",
+   "kind": "PPL",
+   "lat": -33.87241,
+   "lon": 18.53977,
+   "population": 0,
+   "geonameid": 3368192
+  },
+  {
+   "name": "Eersterivier",
+   "kind": "PPL",
+   "lat": -34.01243,
+   "lon": 18.72395,
+   "population": 0,
+   "geonameid": 3368155
+  },
+  {
+   "name": "Eersterivier",
+   "kind": "PPL",
+   "lat": -33.99925,
+   "lon": 18.73469,
+   "population": 0,
+   "geonameid": 3368156
+  },
+  {
+   "name": "Eindhoven",
+   "kind": "PPLX",
+   "lat": -33.98233,
+   "lon": 18.64289,
+   "population": 0,
+   "geonameid": 11205118
+  },
+  {
+   "name": "Elsenburg",
+   "kind": "PPL",
+   "lat": -33.8457,
+   "lon": 18.84375,
+   "population": 0,
+   "geonameid": 3368047
+  },
+  {
+   "name": "Elsiesrivier",
+   "kind": "PPL",
+   "lat": -33.93073,
+   "lon": 18.58541,
+   "population": 0,
+   "geonameid": 3368039
+  },
+  {
+   "name": "Endhoven",
+   "kind": "PPLX",
+   "lat": -33.98233,
+   "lon": 18.64289,
+   "population": 0,
+   "geonameid": 11205117
+  },
+  {
+   "name": "Epping",
+   "kind": "PPL",
+   "lat": -33.91667,
+   "lon": 18.55,
+   "population": 0,
+   "geonameid": 3368015
+  },
+  {
+   "name": "Epping Forest",
+   "kind": "PPLX",
+   "lat": -33.93508,
+   "lon": 18.57756,
+   "population": 0,
+   "geonameid": 3368014
+  },
+  {
+   "name": "Erica Township",
+   "kind": "PPLX",
+   "lat": -33.9408,
+   "lon": 18.616,
+   "population": 0,
+   "geonameid": 11204191
+  },
+  {
+   "name": "Eureka",
+   "kind": "PPLX",
+   "lat": -33.93676,
+   "lon": 18.59158,
+   "population": 0,
+   "geonameid": 3367977
+  },
+  {
+   "name": "Eversdal",
+   "kind": "PPLX",
+   "lat": -33.86135,
+   "lon": 18.65015,
+   "population": 0,
+   "geonameid": 3367976
+  },
+  {
+   "name": "Factreton",
+   "kind": "PPLX",
+   "lat": -33.91214,
+   "lon": 18.5206,
+   "population": 0,
+   "geonameid": 3367945
+  },
+  {
+   "name": "Far Forest",
+   "kind": "PPL",
+   "lat": -34.03333,
+   "lon": 18.35,
+   "population": 0,
+   "geonameid": 3367936
+  },
+  {
+   "name": "Faure",
+   "kind": "PPL",
+   "lat": -34.0278,
+   "lon": 18.74853,
+   "population": 0,
+   "geonameid": 3367931
+  },
+  {
+   "name": "Fernwood",
+   "kind": "PPLX",
+   "lat": -33.98333,
+   "lon": 18.45,
+   "population": 0,
+   "geonameid": 3367929
+  },
+  {
+   "name": "Fisantekraal",
+   "kind": "PPL",
+   "lat": -33.78545,
+   "lon": 18.71406,
+   "population": 14819,
+   "geonameid": 12718867
+  },
+  {
+   "name": "Fish Hoek",
+   "kind": "PPL",
+   "lat": -34.13419,
+   "lon": 18.42484,
+   "population": 0,
+   "geonameid": 7289301
+  },
+  {
+   "name": "Flat Acres",
+   "kind": "PPL",
+   "lat": -34.1,
+   "lon": 18.36667,
+   "population": 0,
+   "geonameid": 3367913
+  },
+  {
+   "name": "Foreshore",
+   "kind": "PPLX",
+   "lat": -33.92278,
+   "lon": 18.4409,
+   "population": 0,
+   "geonameid": 7871284
+  },
+  {
+   "name": "Forest Heights",
+   "kind": "PPL",
+   "lat": -34.00222,
+   "lon": 18.70811,
+   "population": 0,
+   "geonameid": 11427333
+  },
+  {
+   "name": "Fresnaye",
+   "kind": "PPLX",
+   "lat": -33.92402,
+   "lon": 18.38717,
+   "population": 0,
+   "geonameid": 3367859
+  },
+  {
+   "name": "Garden Village",
+   "kind": "PPLX",
+   "lat": -33.93624,
+   "lon": 18.48749,
+   "population": 0,
+   "geonameid": 3367791
+  },
+  {
+   "name": "Gardens",
+   "kind": "PPLX",
+   "lat": -33.93605,
+   "lon": 18.40495,
+   "population": 0,
+   "geonameid": 3367792
+  },
+  {
+   "name": "Gardens",
+   "kind": "PPL",
+   "lat": -33.93143,
+   "lon": 18.41043,
+   "population": 0,
+   "geonameid": 7306510
+  },
+  {
+   "name": "Gatesville",
+   "kind": "PPLX",
+   "lat": -33.97558,
+   "lon": 18.52306,
+   "population": 0,
+   "geonameid": 11204961
+  },
+  {
+   "name": "Gaylee",
+   "kind": "PPL",
+   "lat": -33.97482,
+   "lon": 18.70135,
+   "population": 0,
+   "geonameid": 3367779
+  },
+  {
+   "name": "Glen Dirk",
+   "kind": "PPL",
+   "lat": -33.99433,
+   "lon": 18.44351,
+   "population": 0,
+   "geonameid": 3367634
+  },
+  {
+   "name": "Glen Marine",
+   "kind": "PPL",
+   "lat": -34.16662,
+   "lon": 18.42682,
+   "population": 0,
+   "geonameid": 8299795
+  },
+  {
+   "name": "Glencairn",
+   "kind": "PPL",
+   "lat": -34.15591,
+   "lon": 18.41995,
+   "population": 0,
+   "geonameid": 3367640
+  },
+  {
+   "name": "Glencairn Heights",
+   "kind": "PPL",
+   "lat": -34.1519,
+   "lon": 18.42714,
+   "population": 0,
+   "geonameid": 3367637
+  },
+  {
+   "name": "Goede Hoop",
+   "kind": "PPL",
+   "lat": -33.60401,
+   "lon": 18.97077,
+   "population": 0,
+   "geonameid": 3367615
+  },
+  {
+   "name": "Good Hope",
+   "kind": "PPL",
+   "lat": -34.09871,
+   "lon": 18.38562,
+   "population": 0,
+   "geonameid": 3367578
+  },
+  {
+   "name": "Goodwood",
+   "kind": "PPL",
+   "lat": -33.90492,
+   "lon": 18.54881,
+   "population": 0,
+   "geonameid": 3367573
+  },
+  {
+   "name": "Gordons Bay",
+   "kind": "PPL",
+   "lat": -34.15102,
+   "lon": 18.87726,
+   "population": 0,
+   "geonameid": 6692437
+  },
+  {
+   "name": "Gordons Bay Central",
+   "kind": "PPLX",
+   "lat": -34.1535,
+   "lon": 18.84298,
+   "population": 0,
+   "geonameid": 11204999
+  },
+  {
+   "name": "Gordon\u2019s Bay",
+   "kind": "PPL",
+   "lat": -34.15559,
+   "lon": 18.87678,
+   "population": 0,
+   "geonameid": 3367559
+  },
+  {
+   "name": "Gordon\u2019s Camp",
+   "kind": "PPL",
+   "lat": -34.15488,
+   "lon": 18.42202,
+   "population": 0,
+   "geonameid": 3367558
+  },
+  {
+   "name": "Grassy Park",
+   "kind": "PPLX",
+   "lat": -34.0472,
+   "lon": 18.49863,
+   "population": 0,
+   "geonameid": 3367458
+  },
+  {
+   "name": "Green Point",
+   "kind": "PPLX",
+   "lat": -33.90504,
+   "lon": 18.40725,
+   "population": 0,
+   "geonameid": 3367445
+  },
+  {
+   "name": "Groot Silwermyn",
+   "kind": "PPL",
+   "lat": -34.10967,
+   "lon": 18.40533,
+   "population": 0,
+   "geonameid": 3367199
+  },
+  {
+   "name": "Grottobaai",
+   "kind": "PPL",
+   "lat": -33.50533,
+   "lon": 18.31833,
+   "population": 0,
+   "geonameid": 11282179
+  },
+  {
+   "name": "Guguletu",
+   "kind": "PPLX",
+   "lat": -33.98351,
+   "lon": 18.5706,
+   "population": 0,
+   "geonameid": 3367112
+  },
+  {
+   "name": "Hanover Park",
+   "kind": "PPLX",
+   "lat": -33.99461,
+   "lon": 18.52978,
+   "population": 0,
+   "geonameid": 3367050
+  },
+  {
+   "name": "Harare",
+   "kind": "PPL",
+   "lat": -34.0583,
+   "lon": 18.6725,
+   "population": 0,
+   "geonameid": 11467772
+  },
+  {
+   "name": "Harmony",
+   "kind": "PPL",
+   "lat": -34.11667,
+   "lon": 18.38333,
+   "population": 0,
+   "geonameid": 3367006
+  },
+  {
+   "name": "Heathfield",
+   "kind": "PPLX",
+   "lat": -34.04765,
+   "lon": 18.46808,
+   "population": 0,
+   "geonameid": 3366939
+  },
+  {
+   "name": "Heideveld",
+   "kind": "PPLX",
+   "lat": -33.96477,
+   "lon": 18.54844,
+   "population": 0,
+   "geonameid": 3366930
+  },
+  {
+   "name": "Helderberg",
+   "kind": "PPL",
+   "lat": -34.03048,
+   "lon": 18.83113,
+   "population": 0,
+   "geonameid": 3366920
+  },
+  {
+   "name": "Hiddingh",
+   "kind": "PPLX",
+   "lat": -33.96667,
+   "lon": 18.46667,
+   "population": 0,
+   "geonameid": 3366835
+  },
+  {
+   "name": "Higgovale",
+   "kind": "PPLX",
+   "lat": -33.93333,
+   "lon": 18.4,
+   "population": 0,
+   "geonameid": 3366833
+  },
+  {
+   "name": "High Riding",
+   "kind": "PPL",
+   "lat": -34.10133,
+   "lon": 18.38941,
+   "population": 0,
+   "geonameid": 3366827
+  },
+  {
+   "name": "Hillrise",
+   "kind": "PPLX",
+   "lat": -33.8968,
+   "lon": 18.64131,
+   "population": 0,
+   "geonameid": 6941028
+  },
+  {
+   "name": "Hoheizen",
+   "kind": "PPL",
+   "lat": -33.88702,
+   "lon": 18.6208,
+   "population": 0,
+   "geonameid": 7290720
+  },
+  {
+   "name": "Hout Bay",
+   "kind": "PPL",
+   "lat": -34.0331,
+   "lon": 18.34837,
+   "population": 0,
+   "geonameid": 3366639
+  },
+  {
+   "name": "Idasvallei",
+   "kind": "PPLX",
+   "lat": -33.92271,
+   "lon": 18.88381,
+   "population": 0,
+   "geonameid": 3366593
+  },
+  {
+   "name": "Ikwezi Park",
+   "kind": "PPL",
+   "lat": -34.01232,
+   "lon": 18.6446,
+   "population": 0,
+   "geonameid": 11204009
+  },
+  {
+   "name": "Imhoff\u2019s Gift",
+   "kind": "PPL",
+   "lat": -34.14271,
+   "lon": 18.34997,
+   "population": 0,
+   "geonameid": 3366591
+  },
+  {
+   "name": "Jamestown",
+   "kind": "PPL",
+   "lat": -33.97898,
+   "lon": 18.84888,
+   "population": 0,
+   "geonameid": 3366500
+  },
+  {
+   "name": "Kalbaskraal",
+   "kind": "PPL",
+   "lat": -33.57316,
+   "lon": 18.64887,
+   "population": 2888,
+   "geonameid": 3366317
+  },
+  {
+   "name": "Kalkbaai",
+   "kind": "PPL",
+   "lat": -34.12752,
+   "lon": 18.44819,
+   "population": 0,
+   "geonameid": 3366314
+  },
+  {
+   "name": "Kalkoond",
+   "kind": "PPL",
+   "lat": -33.78333,
+   "lon": 18.45,
+   "population": 0,
+   "geonameid": 3366284
+  },
+  {
+   "name": "Katzenberg",
+   "kind": "PPL",
+   "lat": -33.53333,
+   "lon": 18.51667,
+   "population": 0,
+   "geonameid": 3366046
+  },
+  {
+   "name": "Kayamnandi",
+   "kind": "PPLX",
+   "lat": -33.91735,
+   "lon": 18.84664,
+   "population": 0,
+   "geonameid": 3366041
+  },
+  {
+   "name": "Kenilworth",
+   "kind": "PPL",
+   "lat": -33.99466,
+   "lon": 18.47789,
+   "population": 0,
+   "geonameid": 8030538
+  },
+  {
+   "name": "Kenridge",
+   "kind": "PPL",
+   "lat": -33.85918,
+   "lon": 18.63633,
+   "population": 0,
+   "geonameid": 3365999
+  },
+  {
+   "name": "Kensington",
+   "kind": "PPLX",
+   "lat": -33.91544,
+   "lon": 18.50174,
+   "population": 0,
+   "geonameid": 3365998
+  },
+  {
+   "name": "Khayelitsha",
+   "kind": "PPL",
+   "lat": -34.03932,
+   "lon": 18.67916,
+   "population": 0,
+   "geonameid": 3365957
+  },
+  {
+   "name": "Khayelitsha T3-V2",
+   "kind": "PPLX",
+   "lat": -34.06046,
+   "lon": 18.68605,
+   "population": 0,
+   "geonameid": 11204430
+  },
+  {
+   "name": "Khayelitsha T3-V5",
+   "kind": "PPLX",
+   "lat": -34.04225,
+   "lon": 18.6681,
+   "population": 0,
+   "geonameid": 11204662
+  },
+  {
+   "name": "Kilfinan",
+   "kind": "PPL",
+   "lat": -34.20404,
+   "lon": 18.40157,
+   "population": 0,
+   "geonameid": 3365944
+  },
+  {
+   "name": "Killarney Gardens",
+   "kind": "PPLX",
+   "lat": -33.82713,
+   "lon": 18.53296,
+   "population": 0,
+   "geonameid": 7302798
+  },
+  {
+   "name": "Kirstenhof",
+   "kind": "PPL",
+   "lat": -34.07167,
+   "lon": 18.4506,
+   "population": 0,
+   "geonameid": 11398202
+  },
+  {
+   "name": "Klaasjagersberg",
+   "kind": "PPL",
+   "lat": -34.23686,
+   "lon": 18.41469,
+   "population": 0,
+   "geonameid": 3365933
+  },
+  {
+   "name": "Klapmuts",
+   "kind": "PPL",
+   "lat": -33.8111,
+   "lon": 18.86421,
+   "population": 9229,
+   "geonameid": 8555959
+  },
+  {
+   "name": "Klein Silwermyn",
+   "kind": "PPL",
+   "lat": -34.1119,
+   "lon": 18.41062,
+   "population": 0,
+   "geonameid": 3365704
+  },
+  {
+   "name": "Klein Slangkop",
+   "kind": "PPLX",
+   "lat": -34.13106,
+   "lon": 18.34026,
+   "population": 0,
+   "geonameid": 11351954
+  },
+  {
+   "name": "Klein Steenberg",
+   "kind": "PPL",
+   "lat": -34.07579,
+   "lon": 18.4263,
+   "population": 0,
+   "geonameid": 3365692
+  },
+  {
+   "name": "Kleinvlei",
+   "kind": "PPL",
+   "lat": -33.98784,
+   "lon": 18.71024,
+   "population": 0,
+   "geonameid": 3365671
+  },
+  {
+   "name": "Klipfontein",
+   "kind": "PPL",
+   "lat": -34.24166,
+   "lon": 18.42874,
+   "population": 0,
+   "geonameid": 3365576
+  },
+  {
+   "name": "Klipheuwel",
+   "kind": "PPL",
+   "lat": -33.70096,
+   "lon": 18.69886,
+   "population": 2748,
+   "geonameid": 3365533
+  },
+  {
+   "name": "Kogelfontein",
+   "kind": "PPL",
+   "lat": -34.2,
+   "lon": 18.38333,
+   "population": 0,
+   "geonameid": 3365307
+  },
+  {
+   "name": "Kommetjie",
+   "kind": "PPL",
+   "lat": -34.14019,
+   "lon": 18.32919,
+   "population": 0,
+   "geonameid": 3365272
+  },
+  {
+   "name": "Kraaifontein",
+   "kind": "PPL",
+   "lat": -33.84808,
+   "lon": 18.71723,
+   "population": 57911,
+   "geonameid": 3365083
+  },
+  {
+   "name": "Kuils River",
+   "kind": "PPL",
+   "lat": -33.94208,
+   "lon": 18.70663,
+   "population": 46685,
+   "geonameid": 3364937
+  },
+  {
+   "name": "Kylemore",
+   "kind": "PPL",
+   "lat": -33.91515,
+   "lon": 18.95025,
+   "population": 5185,
+   "geonameid": 3364872
+  },
+  {
+   "name": "Lakeside",
+   "kind": "PPL",
+   "lat": -34.08446,
+   "lon": 18.45583,
+   "population": 0,
+   "geonameid": 7910441
+  },
+  {
+   "name": "Langa",
+   "kind": "PPLX",
+   "lat": -33.94506,
+   "lon": 18.53431,
+   "population": 0,
+   "geonameid": 3364823
+  },
+  {
+   "name": "Languedoc",
+   "kind": "PPL",
+   "lat": -33.8973,
+   "lon": 18.96726,
+   "population": 5138,
+   "geonameid": 12718865
+  },
+  {
+   "name": "Lansdowne",
+   "kind": "PPLX",
+   "lat": -33.98735,
+   "lon": 18.49746,
+   "population": 17399,
+   "geonameid": 3364682
+  },
+  {
+   "name": "Lavender Hill",
+   "kind": "PPLX",
+   "lat": -34.07346,
+   "lon": 18.48657,
+   "population": 0,
+   "geonameid": 3364665
+  },
+  {
+   "name": "Lentegeur",
+   "kind": "PPL",
+   "lat": -34.02827,
+   "lon": 18.61454,
+   "population": 0,
+   "geonameid": 11239667
+  },
+  {
+   "name": "Llandudno",
+   "kind": "PPL",
+   "lat": -34.01027,
+   "lon": 18.34318,
+   "population": 0,
+   "geonameid": 3364518
+  },
+  {
+   "name": "Loch Venus",
+   "kind": "PPL",
+   "lat": -34.11667,
+   "lon": 18.38333,
+   "population": 0,
+   "geonameid": 3364510
+  },
+  {
+   "name": "Loevenstein",
+   "kind": "PPL",
+   "lat": -33.88392,
+   "lon": 18.60818,
+   "population": 0,
+   "geonameid": 7303244
+  },
+  {
+   "name": "Lotus River",
+   "kind": "PPL",
+   "lat": -34.03783,
+   "lon": 18.51706,
+   "population": 0,
+   "geonameid": 3364454
+  },
+  {
+   "name": "Lwandle",
+   "kind": "PPL",
+   "lat": -34.1208,
+   "lon": 18.86415,
+   "population": 0,
+   "geonameid": 11204399
+  },
+  {
+   "name": "Macassar",
+   "kind": "PPL",
+   "lat": -34.06405,
+   "lon": 18.76334,
+   "population": 0,
+   "geonameid": 3364387
+  },
+  {
+   "name": "Maitland",
+   "kind": "PPLX",
+   "lat": -33.92173,
+   "lon": 18.4903,
+   "population": 0,
+   "geonameid": 3364369
+  },
+  {
+   "name": "Malan",
+   "kind": "PPL",
+   "lat": -33.57825,
+   "lon": 18.98204,
+   "population": 0,
+   "geonameid": 12901290
+  },
+  {
+   "name": "Malay Quarter",
+   "kind": "PPLX",
+   "lat": -33.92344,
+   "lon": 18.41358,
+   "population": 0,
+   "geonameid": 3364360
+  },
+  {
+   "name": "Malibu Village",
+   "kind": "PPLX",
+   "lat": -33.99618,
+   "lon": 18.69255,
+   "population": 0,
+   "geonameid": 11288066
+  },
+  {
+   "name": "Malkopvlei",
+   "kind": "PPL",
+   "lat": -34.35,
+   "lon": 18.88333,
+   "population": 0,
+   "geonameid": 3364348
+  },
+  {
+   "name": "Malmesbury",
+   "kind": "PPLA3",
+   "lat": -33.4608,
+   "lon": 18.72714,
+   "population": 43009,
+   "geonameid": 3364346
+  },
+  {
+   "name": "Mamre",
+   "kind": "PPL",
+   "lat": -33.51273,
+   "lon": 18.47374,
+   "population": 10840,
+   "geonameid": 3364343
+  },
+  {
+   "name": "Mandalay",
+   "kind": "PPLX",
+   "lat": -34.01365,
+   "lon": 18.62724,
+   "population": 0,
+   "geonameid": 3364341
+  },
+  {
+   "name": "Mandela Park",
+   "kind": "PPLX",
+   "lat": -34.04914,
+   "lon": 18.66609,
+   "population": 0,
+   "geonameid": 11353143
+  },
+  {
+   "name": "Manenberg",
+   "kind": "PPLX",
+   "lat": -33.98972,
+   "lon": 18.55627,
+   "population": 0,
+   "geonameid": 3364333
+  },
+  {
+   "name": "Marconi Beam",
+   "kind": "PPLX",
+   "lat": -33.87319,
+   "lon": 18.51604,
+   "population": 0,
+   "geonameid": 11427383
+  },
+  {
+   "name": "Marina da Gama",
+   "kind": "PPLX",
+   "lat": -34.09047,
+   "lon": 18.47689,
+   "population": 0,
+   "geonameid": 3364313
+  },
+  {
+   "name": "Matroosfontein",
+   "kind": "PPLX",
+   "lat": -33.9406,
+   "lon": 18.57447,
+   "population": 0,
+   "geonameid": 3364261
+  },
+  {
+   "name": "Mbekweni",
+   "kind": "PPLX",
+   "lat": -33.68398,
+   "lon": 18.97337,
+   "population": 0,
+   "geonameid": 11475810
+  },
+  {
+   "name": "Meadowridge",
+   "kind": "PPLX",
+   "lat": -34.0328,
+   "lon": 18.45291,
+   "population": 0,
+   "geonameid": 3364244
+  },
+  {
+   "name": "Melkbosstrand",
+   "kind": "PPL",
+   "lat": -33.72614,
+   "lon": 18.44286,
+   "population": 13542,
+   "geonameid": 3364208
+  },
+  {
+   "name": "Mfuleni",
+   "kind": "PPL",
+   "lat": -33.99806,
+   "lon": 18.67291,
+   "population": 0,
+   "geonameid": 3364171
+  },
+  {
+   "name": "Milnerton",
+   "kind": "PPL",
+   "lat": -33.88445,
+   "lon": 18.49317,
+   "population": 0,
+   "geonameid": 3364059
+  },
+  {
+   "name": "Mispah",
+   "kind": "PPL",
+   "lat": -34.21048,
+   "lon": 18.99425,
+   "population": 0,
+   "geonameid": 3364051
+  },
+  {
+   "name": "Mitchells Plain",
+   "kind": "PPL",
+   "lat": -34.05341,
+   "lon": 18.62365,
+   "population": 0,
+   "geonameid": 3364047
+  },
+  {
+   "name": "Montague Gardens",
+   "kind": "PPLX",
+   "lat": -33.86352,
+   "lon": 18.52032,
+   "population": 0,
+   "geonameid": 3363983
+  },
+  {
+   "name": "Montaque Gardens",
+   "kind": "PPLX",
+   "lat": -33.86479,
+   "lon": 18.52432,
+   "population": 0,
+   "geonameid": 7871285
+  },
+  {
+   "name": "Monte Vista",
+   "kind": "PPLX",
+   "lat": -33.87925,
+   "lon": 18.55385,
+   "population": 0,
+   "geonameid": 3363978
+  },
+  {
+   "name": "Monteray",
+   "kind": "PPL",
+   "lat": -34.01667,
+   "lon": 18.35,
+   "population": 0,
+   "geonameid": 3363980
+  },
+  {
+   "name": "Morelig",
+   "kind": "PPL",
+   "lat": -33.52007,
+   "lon": 18.81401,
+   "population": 0,
+   "geonameid": 3363951
+  },
+  {
+   "name": "Mouille Point",
+   "kind": "PPLX",
+   "lat": -33.90027,
+   "lon": 18.40531,
+   "population": 0,
+   "geonameid": 3363913
+  },
+  {
+   "name": "Mowbray",
+   "kind": "PPLX",
+   "lat": -33.94802,
+   "lon": 18.47333,
+   "population": 0,
+   "geonameid": 3363901
+  },
+  {
+   "name": "Muizenberg",
+   "kind": "PPL",
+   "lat": -34.09702,
+   "lon": 18.47969,
+   "population": 36857,
+   "geonameid": 3363882
+  },
+  {
+   "name": "Murdoch Valley",
+   "kind": "PPL",
+   "lat": -34.20751,
+   "lon": 18.45762,
+   "population": 0,
+   "geonameid": 3363871
+  },
+  {
+   "name": "Neptune\u2019s Corner",
+   "kind": "PPLX",
+   "lat": -34.10453,
+   "lon": 18.47204,
+   "population": 0,
+   "geonameid": 3363717
+  },
+  {
+   "name": "New Crossroads",
+   "kind": "PPLX",
+   "lat": -33.99556,
+   "lon": 18.58222,
+   "population": 0,
+   "geonameid": 11204414
+  },
+  {
+   "name": "Newlands",
+   "kind": "PPL",
+   "lat": -33.97846,
+   "lon": 18.4481,
+   "population": 5343,
+   "geonameid": 7506857
+  },
+  {
+   "name": "Nieuwe Drift",
+   "kind": "PPL",
+   "lat": -33.67918,
+   "lon": 18.97406,
+   "population": 0,
+   "geonameid": 3363692
+  },
+  {
+   "name": "Nomzamo",
+   "kind": "PPLX",
+   "lat": -34.11395,
+   "lon": 18.85202,
+   "population": 0,
+   "geonameid": 11204518
+  },
+  {
+   "name": "Nooitgedacht",
+   "kind": "PPLX",
+   "lat": -33.95532,
+   "lon": 18.58157,
+   "population": 0,
+   "geonameid": 3363620
+  },
+  {
+   "name": "Noordhoek",
+   "kind": "PPL",
+   "lat": -34.10071,
+   "lon": 18.36501,
+   "population": 0,
+   "geonameid": 3363610
+  },
+  {
+   "name": "Northern Paarl",
+   "kind": "PPL",
+   "lat": -33.70468,
+   "lon": 18.96552,
+   "population": 0,
+   "geonameid": 3363613
+  },
+  {
+   "name": "Northpine",
+   "kind": "PPLX",
+   "lat": -33.86739,
+   "lon": 18.71591,
+   "population": 0,
+   "geonameid": 11280264
+  },
+  {
+   "name": "Norwood",
+   "kind": "PPLX",
+   "lat": -33.92644,
+   "lon": 18.57808,
+   "population": 0,
+   "geonameid": 3363574
+  },
+  {
+   "name": "Nuweland",
+   "kind": "PPLX",
+   "lat": -33.97634,
+   "lon": 18.44999,
+   "population": 0,
+   "geonameid": 3363486
+  },
+  {
+   "name": "Nyanga",
+   "kind": "PPLX",
+   "lat": -33.98747,
+   "lon": 18.58546,
+   "population": 0,
+   "geonameid": 3363455
+  },
+  {
+   "name": "Oakdale",
+   "kind": "PPL",
+   "lat": -33.88906,
+   "lon": 18.63653,
+   "population": 0,
+   "geonameid": 3363453
+  },
+  {
+   "name": "Oakglen",
+   "kind": "PPLX",
+   "lat": -33.88828,
+   "lon": 18.66234,
+   "population": 0,
+   "geonameid": 11429462
+  },
+  {
+   "name": "Oaklands",
+   "kind": "PPL",
+   "lat": -34.15835,
+   "lon": 18.3973,
+   "population": 0,
+   "geonameid": 3363451
+  },
+  {
+   "name": "Oatlands",
+   "kind": "PPL",
+   "lat": -34.2,
+   "lon": 18.45,
+   "population": 0,
+   "geonameid": 3363449
+  },
+  {
+   "name": "Observatory",
+   "kind": "PPLX",
+   "lat": -33.93613,
+   "lon": 18.46787,
+   "population": 0,
+   "geonameid": 3363444
+  },
+  {
+   "name": "Ocean View",
+   "kind": "PPL",
+   "lat": -34.14861,
+   "lon": 18.35365,
+   "population": 0,
+   "geonameid": 3363441
+  },
+  {
+   "name": "Onder-Papegaaiberg",
+   "kind": "PPL",
+   "lat": -33.93682,
+   "lon": 18.83178,
+   "population": 0,
+   "geonameid": 3363349
+  },
+  {
+   "name": "Oranjezicht",
+   "kind": "PPLX",
+   "lat": -33.94253,
+   "lon": 18.40898,
+   "population": 0,
+   "geonameid": 3363257
+  },
+  {
+   "name": "Ottery",
+   "kind": "PPLX",
+   "lat": -34.01678,
+   "lon": 18.50504,
+   "population": 0,
+   "geonameid": 3363222
+  },
+  {
+   "name": "Oude Bosch",
+   "kind": "PPL",
+   "lat": -34.32468,
+   "lon": 18.96583,
+   "population": 0,
+   "geonameid": 3363187
+  },
+  {
+   "name": "Oude Raapkraal",
+   "kind": "PPL",
+   "lat": -34.08333,
+   "lon": 18.43333,
+   "population": 0,
+   "geonameid": 3363171
+  },
+  {
+   "name": "Oudekraal",
+   "kind": "PPL",
+   "lat": -33.98358,
+   "lon": 18.35826,
+   "population": 0,
+   "geonameid": 3363179
+  },
+  {
+   "name": "Outside",
+   "kind": "PPLX",
+   "lat": -34.12602,
+   "lon": 18.36506,
+   "population": 0,
+   "geonameid": 11351955
+  },
+  {
+   "name": "Paarden Eiland",
+   "kind": "PPLX",
+   "lat": -33.9163,
+   "lon": 18.47265,
+   "population": 0,
+   "geonameid": 7871286
+  },
+  {
+   "name": "Paardeneiland",
+   "kind": "PPLX",
+   "lat": -33.91638,
+   "lon": 18.47107,
+   "population": 0,
+   "geonameid": 3363104
+  },
+  {
+   "name": "Paarl",
+   "kind": "PPLA3",
+   "lat": -33.73378,
+   "lon": 18.97523,
+   "population": 236910,
+   "geonameid": 3363094
+  },
+  {
+   "name": "Paradyskloof",
+   "kind": "PPL",
+   "lat": -33.96728,
+   "lon": 18.84876,
+   "population": 0,
+   "geonameid": 7626702
+  },
+  {
+   "name": "Parkwood",
+   "kind": "PPLX",
+   "lat": -34.02886,
+   "lon": 18.4955,
+   "population": 0,
+   "geonameid": 3363019
+  },
+  {
+   "name": "Parow",
+   "kind": "PPL",
+   "lat": -33.89723,
+   "lon": 18.59992,
+   "population": 0,
+   "geonameid": 3363018
+  },
+  {
+   "name": "Parowvallei",
+   "kind": "PPL",
+   "lat": -33.91203,
+   "lon": 18.59685,
+   "population": 0,
+   "geonameid": 3363016
+  },
+  {
+   "name": "Peerless Park East",
+   "kind": "PPLX",
+   "lat": -33.84476,
+   "lon": 18.72169,
+   "population": 0,
+   "geonameid": 11204602
+  },
+  {
+   "name": "Pelikan Park",
+   "kind": "PPLX",
+   "lat": -34.063,
+   "lon": 18.525,
+   "population": 0,
+   "geonameid": 11238965
+  },
+  {
+   "name": "Pella WC",
+   "kind": "PPL",
+   "lat": -33.53957,
+   "lon": 18.52149,
+   "population": 2014,
+   "geonameid": 12718860
+  },
+  {
+   "name": "Penhill",
+   "kind": "PPL",
+   "lat": -33.9931,
+   "lon": 18.73348,
+   "population": 0,
+   "geonameid": 3362952
+  },
+  {
+   "name": "Philadelphia",
+   "kind": "PPL",
+   "lat": -33.66584,
+   "lon": 18.58123,
+   "population": 570,
+   "geonameid": 3362900
+  },
+  {
+   "name": "Philippi",
+   "kind": "PPLX",
+   "lat": -34.00875,
+   "lon": 18.54272,
+   "population": 0,
+   "geonameid": 3362899
+  },
+  {
+   "name": "Phoenix",
+   "kind": "PPL",
+   "lat": -33.87417,
+   "lon": 18.50066,
+   "population": 0,
+   "geonameid": 11496405
+  },
+  {
+   "name": "Pinelands",
+   "kind": "PPL",
+   "lat": -33.94222,
+   "lon": 18.50681,
+   "population": 0,
+   "geonameid": 3362864
+  },
+  {
+   "name": "Plattekloof",
+   "kind": "PPL",
+   "lat": -33.87255,
+   "lon": 18.582,
+   "population": 0,
+   "geonameid": 8555956
+  },
+  {
+   "name": "Plattekloof Glen",
+   "kind": "PPLX",
+   "lat": -33.88763,
+   "lon": 18.55964,
+   "population": 0,
+   "geonameid": 11395725
+  },
+  {
+   "name": "Plumstead",
+   "kind": "PPLX",
+   "lat": -34.01909,
+   "lon": 18.47835,
+   "population": 0,
+   "geonameid": 3362764
+  },
+  {
+   "name": "Pniel",
+   "kind": "PPL",
+   "lat": -33.89314,
+   "lon": 18.95931,
+   "population": 2366,
+   "geonameid": 3362762
+  },
+  {
+   "name": "Portlands",
+   "kind": "PPL",
+   "lat": -34.05725,
+   "lon": 18.60783,
+   "population": 0,
+   "geonameid": 11205322
+  },
+  {
+   "name": "Pringle Bay",
+   "kind": "PPL",
+   "lat": -34.34818,
+   "lon": 18.82706,
+   "population": 0,
+   "geonameid": 3362671
+  },
+  {
+   "name": "Protea Hoogte",
+   "kind": "PPL",
+   "lat": -33.88674,
+   "lon": 18.69766,
+   "population": 0,
+   "geonameid": 11353117
+  },
+  {
+   "name": "Proteaville",
+   "kind": "PPL",
+   "lat": -33.81986,
+   "lon": 18.65408,
+   "population": 0,
+   "geonameid": 11204381
+  },
+  {
+   "name": "Raapkraal",
+   "kind": "PPLX",
+   "lat": -34.07753,
+   "lon": 18.45007,
+   "population": 0,
+   "geonameid": 3362626
+  },
+  {
+   "name": "Ravensmead",
+   "kind": "PPLX",
+   "lat": -33.92136,
+   "lon": 18.60908,
+   "population": 0,
+   "geonameid": 3362557
+  },
+  {
+   "name": "Retreat",
+   "kind": "PPL",
+   "lat": -34.05515,
+   "lon": 18.47617,
+   "population": 25745,
+   "geonameid": 8604596
+  },
+  {
+   "name": "Riverlands",
+   "kind": "PPL",
+   "lat": -33.52464,
+   "lon": 18.59493,
+   "population": 0,
+   "geonameid": 3362368
+  },
+  {
+   "name": "Riverside",
+   "kind": "PPL",
+   "lat": -34.14027,
+   "lon": 18.88203,
+   "population": 0,
+   "geonameid": 3362365
+  },
+  {
+   "name": "Rocklands",
+   "kind": "PPL",
+   "lat": -34.21682,
+   "lon": 18.46365,
+   "population": 0,
+   "geonameid": 3362340
+  },
+  {
+   "name": "Roggebaai",
+   "kind": "PPLX",
+   "lat": -33.91667,
+   "lon": 18.43333,
+   "population": 0,
+   "geonameid": 3362324
+  },
+  {
+   "name": "Rondebosch",
+   "kind": "PPL",
+   "lat": -33.96333,
+   "lon": 18.47639,
+   "population": 15158,
+   "geonameid": 7302802
+  },
+  {
+   "name": "Rondebosch East",
+   "kind": "PPL",
+   "lat": -33.97694,
+   "lon": 18.49849,
+   "population": 0,
+   "geonameid": 8183525
+  },
+  {
+   "name": "Rooiels",
+   "kind": "PPL",
+   "lat": -34.30085,
+   "lon": 18.81518,
+   "population": 0,
+   "geonameid": 3362149
+  },
+  {
+   "name": "Rosebank",
+   "kind": "PPL",
+   "lat": -33.95556,
+   "lon": 18.47417,
+   "population": 10000,
+   "geonameid": 3362024
+  },
+  {
+   "name": "Rosendal",
+   "kind": "PPL",
+   "lat": -33.83333,
+   "lon": 18.51667,
+   "population": 0,
+   "geonameid": 3362018
+  },
+  {
+   "name": "Rugby",
+   "kind": "PPLX",
+   "lat": -33.89572,
+   "lon": 18.49011,
+   "population": 0,
+   "geonameid": 3362001
+  },
+  {
+   "name": "Ruyterwacht",
+   "kind": "PPL",
+   "lat": -33.91937,
+   "lon": 18.55428,
+   "population": 0,
+   "geonameid": 11204439
+  },
+  {
+   "name": "Rylands Estate",
+   "kind": "PPLX",
+   "lat": -33.971,
+   "lon": 18.52908,
+   "population": 0,
+   "geonameid": 3361979
+  },
+  {
+   "name": "Saint James",
+   "kind": "PPL",
+   "lat": -34.11799,
+   "lon": 18.45829,
+   "population": 0,
+   "geonameid": 3361940
+  },
+  {
+   "name": "Salt River",
+   "kind": "PPLX",
+   "lat": -33.93339,
+   "lon": 18.4572,
+   "population": 0,
+   "geonameid": 3361272
+  },
+  {
+   "name": "Sanddrift",
+   "kind": "PPLX",
+   "lat": -33.88329,
+   "lon": 18.50421,
+   "population": 0,
+   "geonameid": 3361894
+  },
+  {
+   "name": "Sarepta",
+   "kind": "PPLX",
+   "lat": -33.9327,
+   "lon": 18.66667,
+   "population": 0,
+   "geonameid": 11287515
+  },
+  {
+   "name": "Saxonsea",
+   "kind": "PPL",
+   "lat": -33.55074,
+   "lon": 18.47975,
+   "population": 0,
+   "geonameid": 11204561
+  },
+  {
+   "name": "Scarborough",
+   "kind": "PPL",
+   "lat": -34.197,
+   "lon": 18.375,
+   "population": 0,
+   "geonameid": 3361769
+  },
+  {
+   "name": "Schoongezicht",
+   "kind": "PPLX",
+   "lat": -33.81863,
+   "lon": 18.65161,
+   "population": 0,
+   "geonameid": 3361745
+  },
+  {
+   "name": "Schotschekloof",
+   "kind": "PPLX",
+   "lat": -33.92253,
+   "lon": 18.4161,
+   "population": 0,
+   "geonameid": 3361739
+  },
+  {
+   "name": "Scottsville",
+   "kind": "PPL",
+   "lat": -33.85538,
+   "lon": 18.70371,
+   "population": 0,
+   "geonameid": 3361721
+  },
+  {
+   "name": "Sea Point",
+   "kind": "PPLX",
+   "lat": -33.91858,
+   "lon": 18.38968,
+   "population": 0,
+   "geonameid": 3361711
+  },
+  {
+   "name": "Seaforth",
+   "kind": "PPLX",
+   "lat": -34.1966,
+   "lon": 18.44891,
+   "population": 0,
+   "geonameid": 3361719
+  },
+  {
+   "name": "Shoebury Heights",
+   "kind": "PPLX",
+   "lat": -34.0,
+   "lon": 18.41667,
+   "population": 0,
+   "geonameid": 3361651
+  },
+  {
+   "name": "Sidneyvale",
+   "kind": "PPLX",
+   "lat": -33.95,
+   "lon": 18.6,
+   "population": 0,
+   "geonameid": 3361650
+  },
+  {
+   "name": "Silver Sands",
+   "kind": "PPL",
+   "lat": -34.36922,
+   "lon": 18.8916,
+   "population": 0,
+   "geonameid": 3361640
+  },
+  {
+   "name": "Silver Sands",
+   "kind": "PPL",
+   "lat": -33.97975,
+   "lon": 18.67422,
+   "population": 0,
+   "geonameid": 3361641
+  },
+  {
+   "name": "Silverglade",
+   "kind": "PPLX",
+   "lat": -34.12772,
+   "lon": 18.41352,
+   "population": 0,
+   "geonameid": 11203995
+  },
+  {
+   "name": "Silverhurst",
+   "kind": "PPLX",
+   "lat": -34.02003,
+   "lon": 18.43269,
+   "population": 0,
+   "geonameid": 3361643
+  },
+  {
+   "name": "Silvertown",
+   "kind": "PPLX",
+   "lat": -33.96365,
+   "lon": 18.5301,
+   "population": 0,
+   "geonameid": 3361633
+  },
+  {
+   "name": "Simon's Town",
+   "kind": "PPL",
+   "lat": -34.1934,
+   "lon": 18.43585,
+   "population": 6569,
+   "geonameid": 3361618
+  },
+  {
+   "name": "Simondium",
+   "kind": "PPL",
+   "lat": -33.84019,
+   "lon": 18.95279,
+   "population": 0,
+   "geonameid": 7290715
+  },
+  {
+   "name": "Sir Lowry's Pass",
+   "kind": "PPL",
+   "lat": -34.12054,
+   "lon": 18.90996,
+   "population": 0,
+   "geonameid": 8555955
+  },
+  {
+   "name": "Snake Park",
+   "kind": "PPLX",
+   "lat": -34.16317,
+   "lon": 18.989,
+   "population": 0,
+   "geonameid": 11204588
+  },
+  {
+   "name": "Somerset West",
+   "kind": "PPL",
+   "lat": -34.08401,
+   "lon": 18.82113,
+   "population": 225289,
+   "geonameid": 6951112
+  },
+  {
+   "name": "Sonnendal",
+   "kind": "PPL",
+   "lat": -33.88215,
+   "lon": 18.58045,
+   "population": 0,
+   "geonameid": 11288055
+  },
+  {
+   "name": "Sonstraal",
+   "kind": "PPL",
+   "lat": -33.84469,
+   "lon": 18.66324,
+   "population": 0,
+   "geonameid": 3361350
+  },
+  {
+   "name": "Sonstraal Heights",
+   "kind": "PPLX",
+   "lat": -33.84158,
+   "lon": 18.66894,
+   "population": 0,
+   "geonameid": 11239758
+  },
+  {
+   "name": "Southfield",
+   "kind": "PPLX",
+   "lat": -34.03387,
+   "lon": 18.48593,
+   "population": 0,
+   "geonameid": 3361324
+  },
+  {
+   "name": "Springbok",
+   "kind": "PPL",
+   "lat": -33.61667,
+   "lon": 18.51667,
+   "population": 0,
+   "geonameid": 3361141
+  },
+  {
+   "name": "Square Hill",
+   "kind": "PPLX",
+   "lat": -34.06675,
+   "lon": 18.46599,
+   "population": 0,
+   "geonameid": 3361101
+  },
+  {
+   "name": "Steelwater",
+   "kind": "PPL",
+   "lat": -33.69935,
+   "lon": 18.58848,
+   "population": 0,
+   "geonameid": 3361079
+  },
+  {
+   "name": "Steenberg",
+   "kind": "PPL",
+   "lat": -34.07442,
+   "lon": 18.47023,
+   "population": 0,
+   "geonameid": 3361077
+  },
+  {
+   "name": "Steenbras",
+   "kind": "PPL",
+   "lat": -34.1933,
+   "lon": 18.81932,
+   "population": 0,
+   "geonameid": 3361055
+  },
+  {
+   "name": "Stellenberg",
+   "kind": "PPLX",
+   "lat": -33.86609,
+   "lon": 18.65992,
+   "population": 0,
+   "geonameid": 3361026
+  },
+  {
+   "name": "Stellenbosch",
+   "kind": "PPLA3",
+   "lat": -33.93462,
+   "lon": 18.86676,
+   "population": 96228,
+   "geonameid": 3361025
+  },
+  {
+   "name": "Stellenbosch Central",
+   "kind": "PPLX",
+   "lat": -33.93341,
+   "lon": 18.8439,
+   "population": 0,
+   "geonameid": 11257188
+  },
+  {
+   "name": "Stellenbosch NU",
+   "kind": "PPLX",
+   "lat": -33.99231,
+   "lon": 18.78681,
+   "population": 0,
+   "geonameid": 11205045
+  },
+  {
+   "name": "Strand",
+   "kind": "PPL",
+   "lat": -34.10687,
+   "lon": 18.82751,
+   "population": 0,
+   "geonameid": 3360934
+  },
+  {
+   "name": "Strandfontein",
+   "kind": "PPL",
+   "lat": -34.0731,
+   "lon": 18.56119,
+   "population": 0,
+   "geonameid": 3360925
+  },
+  {
+   "name": "Suider-Paarl",
+   "kind": "PPL",
+   "lat": -33.76817,
+   "lon": 18.96635,
+   "population": 0,
+   "geonameid": 3360893
+  },
+  {
+   "name": "Sun Valley",
+   "kind": "PPL",
+   "lat": -34.12286,
+   "lon": 18.39755,
+   "population": 0,
+   "geonameid": 3360873
+  },
+  {
+   "name": "Sunny Seas",
+   "kind": "PPL",
+   "lat": -34.36042,
+   "lon": 18.95928,
+   "population": 0,
+   "geonameid": 3360879
+  },
+  {
+   "name": "Sunnyacres",
+   "kind": "PPL",
+   "lat": -34.13333,
+   "lon": 18.38333,
+   "population": 0,
+   "geonameid": 3360885
+  },
+  {
+   "name": "Sunnycroft",
+   "kind": "PPL",
+   "lat": -34.13333,
+   "lon": 18.38333,
+   "population": 0,
+   "geonameid": 3360883
+  },
+  {
+   "name": "Sunnyside",
+   "kind": "PPLX",
+   "lat": -33.96999,
+   "lon": 18.51751,
+   "population": 0,
+   "geonameid": 3360877
+  },
+  {
+   "name": "Sunset Beach",
+   "kind": "PPLX",
+   "lat": -33.85395,
+   "lon": 18.49231,
+   "population": 2000,
+   "geonameid": 6942529
+  },
+  {
+   "name": "Surrey Estates",
+   "kind": "PPLX",
+   "lat": -33.97571,
+   "lon": 18.5448,
+   "population": 0,
+   "geonameid": 3360867
+  },
+  {
+   "name": "Swartklip",
+   "kind": "PPL",
+   "lat": -34.08333,
+   "lon": 18.68333,
+   "population": 0,
+   "geonameid": 3360797
+  },
+  {
+   "name": "Sweet Valley",
+   "kind": "PPLX",
+   "lat": -34.0481,
+   "lon": 18.44251,
+   "population": 0,
+   "geonameid": 3360735
+  },
+  {
+   "name": "Table View",
+   "kind": "PPL",
+   "lat": -33.81913,
+   "lon": 18.4881,
+   "population": 0,
+   "geonameid": 3360687
+  },
+  {
+   "name": "Tafelsig",
+   "kind": "PPLX",
+   "lat": -34.05815,
+   "lon": 18.63837,
+   "population": 0,
+   "geonameid": 11281896
+  },
+  {
+   "name": "Tamboerskloof",
+   "kind": "PPL",
+   "lat": -33.92765,
+   "lon": 18.40467,
+   "population": 0,
+   "geonameid": 3360647
+  },
+  {
+   "name": "The Boulders",
+   "kind": "PPLX",
+   "lat": -34.19795,
+   "lon": 18.44924,
+   "population": 0,
+   "geonameid": 3360595
+  },
+  {
+   "name": "The Homestead",
+   "kind": "PPL",
+   "lat": -34.0,
+   "lon": 18.73333,
+   "population": 0,
+   "geonameid": 3360571
+  },
+  {
+   "name": "The Lakes",
+   "kind": "PPLX",
+   "lat": -34.11998,
+   "lon": 18.3785,
+   "population": 0,
+   "geonameid": 11351956
+  },
+  {
+   "name": "Thornton",
+   "kind": "PPLX",
+   "lat": -33.92245,
+   "lon": 18.5362,
+   "population": 0,
+   "geonameid": 3360549
+  },
+  {
+   "name": "Three Anchor Bay",
+   "kind": "PPL",
+   "lat": -33.908,
+   "lon": 18.397,
+   "population": 0,
+   "geonameid": 7290087
+  },
+  {
+   "name": "Tokai",
+   "kind": "PPL",
+   "lat": -34.06667,
+   "lon": 18.43333,
+   "population": 0,
+   "geonameid": 3360456
+  },
+  {
+   "name": "Townsend Estate",
+   "kind": "PPLX",
+   "lat": -33.90724,
+   "lon": 18.53299,
+   "population": 0,
+   "geonameid": 11205150
+  },
+  {
+   "name": "Tyger Valley",
+   "kind": "PPLX",
+   "lat": -33.87134,
+   "lon": 18.63324,
+   "population": 0,
+   "geonameid": 7871287
+  },
+  {
+   "name": "Tygerberg Hills",
+   "kind": "PPLX",
+   "lat": -33.88333,
+   "lon": 18.6,
+   "population": 0,
+   "geonameid": 3360310
+  },
+  {
+   "name": "Uitsig",
+   "kind": "PPLX",
+   "lat": -33.93579,
+   "lon": 18.59907,
+   "population": 0,
+   "geonameid": 11287143
+  },
+  {
+   "name": "Van Riebeeckstrand",
+   "kind": "PPL",
+   "lat": -33.70123,
+   "lon": 18.44311,
+   "population": 0,
+   "geonameid": 3360074
+  },
+  {
+   "name": "Vasco",
+   "kind": "PPL",
+   "lat": -33.90577,
+   "lon": 18.56064,
+   "population": 0,
+   "geonameid": 3360027
+  },
+  {
+   "name": "Vergelegen",
+   "kind": "PPL",
+   "lat": -34.07691,
+   "lon": 18.88824,
+   "population": 0,
+   "geonameid": 7729754
+  },
+  {
+   "name": "Vergesig",
+   "kind": "PPLX",
+   "lat": -33.83835,
+   "lon": 18.62807,
+   "population": 0,
+   "geonameid": 11204599
+  },
+  {
+   "name": "Vetkoekheuwel",
+   "kind": "PPL",
+   "lat": -33.52204,
+   "lon": 18.60335,
+   "population": 0,
+   "geonameid": 3359975
+  },
+  {
+   "name": "Victor Verster",
+   "kind": "PPL",
+   "lat": -33.84088,
+   "lon": 18.99893,
+   "population": 3387,
+   "geonameid": 12718862
+  },
+  {
+   "name": "Victoria Merge",
+   "kind": "PPLX",
+   "lat": -34.02288,
+   "lon": 18.65647,
+   "population": 0,
+   "geonameid": 11204131
+  },
+  {
+   "name": "Victory Hill",
+   "kind": "PPL",
+   "lat": -33.89903,
+   "lon": 18.69678,
+   "population": 0,
+   "geonameid": 3359966
+  },
+  {
+   "name": "Vierlanden",
+   "kind": "PPL",
+   "lat": -33.81229,
+   "lon": 18.65727,
+   "population": 1157,
+   "geonameid": 8184439
+  },
+  {
+   "name": "Vishoek",
+   "kind": "PPL",
+   "lat": -34.13564,
+   "lon": 18.42854,
+   "population": 0,
+   "geonameid": 3359933
+  },
+  {
+   "name": "Vissershok",
+   "kind": "PPL",
+   "lat": -33.78124,
+   "lon": 18.55602,
+   "population": 0,
+   "geonameid": 3359926
+  },
+  {
+   "name": "Vlottenburg",
+   "kind": "PPL",
+   "lat": -33.95952,
+   "lon": 18.79834,
+   "population": 0,
+   "geonameid": 7576587
+  },
+  {
+   "name": "Vredehoek",
+   "kind": "PPL",
+   "lat": -33.94099,
+   "lon": 18.4213,
+   "population": 0,
+   "geonameid": 3359747
+  },
+  {
+   "name": "Vredekloof",
+   "kind": "PPL",
+   "lat": -33.86272,
+   "lon": 18.67998,
+   "population": 0,
+   "geonameid": 11238393
+  },
+  {
+   "name": "Vygeboom",
+   "kind": "PPL",
+   "lat": -33.84602,
+   "lon": 18.65118,
+   "population": 0,
+   "geonameid": 8014928
+  },
+  {
+   "name": "Wattle Park",
+   "kind": "PPL",
+   "lat": -34.1,
+   "lon": 18.38333,
+   "population": 0,
+   "geonameid": 3359555
+  },
+  {
+   "name": "Welgelee",
+   "kind": "PPLX",
+   "lat": -33.86037,
+   "lon": 18.68646,
+   "population": 0,
+   "geonameid": 11204141
+  },
+  {
+   "name": "Welgelegen",
+   "kind": "PPL",
+   "lat": -33.86966,
+   "lon": 18.56157,
+   "population": 0,
+   "geonameid": 7932341
+  },
+  {
+   "name": "Welgemoed",
+   "kind": "PPLX",
+   "lat": -33.87707,
+   "lon": 18.61714,
+   "population": 0,
+   "geonameid": 3359520
+  },
+  {
+   "name": "Weltevreden",
+   "kind": "PPL",
+   "lat": -34.17979,
+   "lon": 18.99892,
+   "population": 0,
+   "geonameid": 3359487
+  },
+  {
+   "name": "Weltevreden",
+   "kind": "PPLX",
+   "lat": -34.12438,
+   "lon": 18.83979,
+   "population": 0,
+   "geonameid": 11205734
+  },
+  {
+   "name": "Weltevreden Valley",
+   "kind": "PPLX",
+   "lat": -34.03509,
+   "lon": 18.58505,
+   "population": 0,
+   "geonameid": 11204098
+  },
+  {
+   "name": "Weltevreder",
+   "kind": "PPL",
+   "lat": -34.15,
+   "lon": 18.33333,
+   "population": 0,
+   "geonameid": 3359486
+  },
+  {
+   "name": "Welton",
+   "kind": "PPLX",
+   "lat": -33.99913,
+   "lon": 18.50899,
+   "population": 0,
+   "geonameid": 3359484
+  },
+  {
+   "name": "Wesbank",
+   "kind": "PPLX",
+   "lat": -33.99102,
+   "lon": 18.70472,
+   "population": 0,
+   "geonameid": 11239742
+  },
+  {
+   "name": "Wesbank",
+   "kind": "PPLX",
+   "lat": -33.46363,
+   "lon": 18.70667,
+   "population": 0,
+   "geonameid": 11427433
+  },
+  {
+   "name": "West Beach",
+   "kind": "PPL",
+   "lat": -33.8096,
+   "lon": 18.47677,
+   "population": 0,
+   "geonameid": 7302347
+  },
+  {
+   "name": "Westlake",
+   "kind": "PPLX",
+   "lat": -34.07607,
+   "lon": 18.43792,
+   "population": 0,
+   "geonameid": 3359461
+  },
+  {
+   "name": "Wildeschutsbrand",
+   "kind": "PPL",
+   "lat": -34.20643,
+   "lon": 18.40977,
+   "population": 0,
+   "geonameid": 3359413
+  },
+  {
+   "name": "Windermere",
+   "kind": "PPLX",
+   "lat": -33.90831,
+   "lon": 18.52022,
+   "population": 0,
+   "geonameid": 3359382
+  },
+  {
+   "name": "Windmeul",
+   "kind": "PPL",
+   "lat": -33.67349,
+   "lon": 18.90954,
+   "population": 0,
+   "geonameid": 3359354
+  },
+  {
+   "name": "Windsor Park",
+   "kind": "PPLX",
+   "lat": -33.84593,
+   "lon": 18.70698,
+   "population": 0,
+   "geonameid": 3359348
+  },
+  {
+   "name": "Wittebome",
+   "kind": "PPLX",
+   "lat": -34.01945,
+   "lon": 18.4216,
+   "population": 0,
+   "geonameid": 3359215
+  },
+  {
+   "name": "Woodlands",
+   "kind": "PPL",
+   "lat": -34.03133,
+   "lon": 18.58942,
+   "population": 0,
+   "geonameid": 3359048
+  },
+  {
+   "name": "Woodstock",
+   "kind": "PPLX",
+   "lat": -33.93156,
+   "lon": 18.4448,
+   "population": 0,
+   "geonameid": 3359046
+  },
+  {
+   "name": "Wynberg",
+   "kind": "PPLX",
+   "lat": -34.00824,
+   "lon": 18.46635,
+   "population": 0,
+   "geonameid": 3359020
+  },
+  {
+   "name": "Wynberg",
+   "kind": "PPL",
+   "lat": -33.98333,
+   "lon": 18.4,
+   "population": 0,
+   "geonameid": 3359021
+  },
+  {
+   "name": "Wynberg Hill",
+   "kind": "PPLX",
+   "lat": -33.98333,
+   "lon": 18.45,
+   "population": 0,
+   "geonameid": 3359017
+  },
+  {
+   "name": "Wyndover",
+   "kind": "PPLX",
+   "lat": -33.97971,
+   "lon": 18.48608,
+   "population": 0,
+   "geonameid": 3359016
+  },
+  {
+   "name": "Ysterplaat",
+   "kind": "PPLX",
+   "lat": -33.90636,
+   "lon": 18.49078,
+   "population": 0,
+   "geonameid": 3358981
+  },
+  {
+   "name": "Zonnekus",
+   "kind": "PPLX",
+   "lat": -33.88909,
+   "lon": 18.49136,
+   "population": 0,
+   "geonameid": 3358908
+  }
+ ]
+}
