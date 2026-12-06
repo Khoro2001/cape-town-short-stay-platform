@@ -1,0 +1,13 @@
+rule,severity,failures
+listing ids unique in latest release,error,0
+listings with coordinates outside Cape Town,error,0
+listings without a suburb,error,0
+listings more than 8 km from their suburb centre,warn,1
+listings without a price,warn,2808
+"prices outside R150 to R100,000 a night (excluded from stats)",warn,19
+ratings outside 0 to 5,error,0
+calendar nights for unknown listings,error,0
+reviews for listings never seen,warn,0
+reviews dated after the release,error,0
+more than one current version per listing,error,0
+"fewer than 5,000 active listings",error,0
