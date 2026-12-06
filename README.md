@@ -161,4 +161,4 @@ The `bronze` branch holds `snapshots/<release date>/` with the raw `listings.csv
 - Suburb names and locations: [GeoNames](https://www.geonames.org), licensed under CC BY 4.0
 - Exchange rates: European Central Bank reference rates via [Frankfurter](https://frankfurter.dev)
 - Hotels, guest houses, beaches and attractions: © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, licensed under the ODbL, via the Overpass API
-- Map tiles: © OpenStreetMap contributors, © CARTO
+- Map tiles: © OpenStreetMap contributors
